@@ -1,6 +1,6 @@
 import { type CSSProperties, useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "~/lib/hooks";
-import { mediaInfo, videoSource } from "~/lib/media";
+import { assetUrl, mediaInfo, videoSource } from "~/lib/media";
 
 interface VideoProps {
   src: string;
@@ -24,7 +24,7 @@ export function Video({ src, label, poster, className, style }: VideoProps) {
   useEffect(() => {
     const video = ref.current;
     if (!video || !near || video.src) return;
-    video.src = videoSource(src, video.getBoundingClientRect().width * devicePixelRatio) ?? src;
+    video.src = videoSource(src, video.getBoundingClientRect().width * devicePixelRatio) ?? assetUrl(src);
     if (reduce) video.load();
   }, [near, src, reduce]);
 
@@ -38,8 +38,8 @@ export function Video({ src, label, poster, className, style }: VideoProps) {
   return (
     <video
       ref={ref}
-      data-original={src}
-      poster={poster}
+      data-original={assetUrl(src)}
+      poster={poster && assetUrl(poster)}
       width={info?.width}
       height={info?.height}
       muted

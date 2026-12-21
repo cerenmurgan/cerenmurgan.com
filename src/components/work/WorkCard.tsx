@@ -19,7 +19,13 @@ export function WorkCard({ work, featured }: { work: Work; featured?: boolean })
       aria-label={`${work.name}: ${work.summary}. ${work.info}, ${work.years}`}
     >
       <span className={styles.logo}>
-        <Image src={card.logo} alt="" load="eager" className={card.logoIsWhite ? undefined : styles.whiten} sizes={sizes({ base: 1, sm: 1 / 2, md: 1 / 3 })} />
+        <Image
+          src={card.logo}
+          alt=""
+          load="eager"
+          className={card.logoIsWhite ? undefined : styles.whiten}
+          sizes={sizes({ base: 1, sm: 1 / 2, md: 1 / 3 })}
+        />
       </span>
       {featured && work.showcase && <Showcase bg={work.showcase.bg} slides={work.showcase.slides} />}
       <span className={`${styles.band} type-small weight-medium`}>

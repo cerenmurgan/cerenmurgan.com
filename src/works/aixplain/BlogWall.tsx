@@ -9,7 +9,12 @@ export function BlogWall() {
     <div className={styles.wall}>
       <div className={`${styles.blog} rounded-xl clip`} role="img" aria-label="A wall of aiXplain blog covers">
         {Array.from({ length: 8 }, (_, i) => (
-          <Image key={i} src={`/assets/aix/social/blog-${i + 1}.jpg`} alt="" sizes={sizes({ base: 1 / 2, md: 1 / 4 })} />
+          <Image
+            key={i}
+            src={`/assets/aix/social/blog-${i + 1}.jpg`}
+            alt=""
+            sizes={sizes({ base: 1 / 2, md: 1 / 4 })}
+          />
         ))}
       </div>
     </div>

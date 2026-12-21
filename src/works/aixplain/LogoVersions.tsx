@@ -16,9 +16,21 @@ export function LogoVersions() {
     <ul className="columns-2 md:columns-4 gap-3">
       {(["logo", "brandmark"] as const).flatMap((mark) =>
         VERSIONS.map((version) => (
-          <li key={mark + version.name} className={cx(styles.tile, styles[version.ground], styles[mark], "rounded-lg shadow-card type-caption weight-medium")}>
+          <li
+            key={mark + version.name}
+            className={cx(
+              styles.tile,
+              styles[version.ground],
+              styles[mark],
+              "rounded-lg shadow-card type-caption weight-medium",
+            )}
+          >
             <span aria-hidden="true">{version.name}</span>
-            <Image src={`/assets/aix/v-${mark}-${version.name.toLowerCase()}.png`} alt={`aiXplain ${mark}, ${version.name.toLowerCase()} version`} sizes={sizes({ base: 1 / 2, md: 1 / 4 })} />
+            <Image
+              src={`/assets/aix/v-${mark}-${version.name.toLowerCase()}.png`}
+              alt={`aiXplain ${mark}, ${version.name.toLowerCase()} version`}
+              sizes={sizes({ base: 1 / 2, md: 1 / 4 })}
+            />
           </li>
         )),
       )}

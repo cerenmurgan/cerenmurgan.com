@@ -22,11 +22,15 @@ type Size = [number, number] | null;
 const SIZE: Record<string, (b: Buffer) => Size> = {
   ".png": (b) => (b.toString("latin1", 12, 16) === "IHDR" ? [b.readUInt32BE(16), b.readUInt32BE(20)] : null),
   ".jpg": (b) => {
-    for (let i = 2; i + 9 < b.length; ) {
+    for (let i = 2; i + 9 < b.length;) {
       if (b[i] !== 0xff) return null;
       const m = b[i + 1];
-      if (m === 0xff) { i++; continue; } // padding
-      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; // start of frame
+      if (m === 0xff) {
+        i++;
+        continue;
+      } // padding
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc)
+        return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; // start of frame
       i += 2 + b.readUInt16BE(i + 2);
     }
     return null;
@@ -36,27 +40,36 @@ const SIZE: Record<string, (b: Buffer) => Size> = {
     const kind = b.toString("latin1", 12, 16);
     if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
     if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
-    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+    if (kind === "VP8L") {
+      const n = b.readUInt32LE(21);
+      return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)];
+    }
     return null;
   },
   ".svg": (b) => {
     const tag = b.toString("utf8", 0, 2000).match(/<svg[^>]*>/)?.[0] ?? "";
     const box = tag.match(/viewBox="[\d.\s-]*?([\d.]+)[\s,]+([\d.]+)"/);
-    const w = tag.match(/\swidth="([\d.]+)(px)?"/), h = tag.match(/\sheight="([\d.]+)(px)?"/);
+    const w = tag.match(/\swidth="([\d.]+)(px)?"/),
+      h = tag.match(/\sheight="([\d.]+)(px)?"/);
     return w && h ? [Number(w[1]), Number(h[1])] : box ? [Number(box[1]), Number(box[2])] : null;
   },
-  ".mp4": (b) => { // the H.264 sample entry inside the stsd box
-    const stsd = b.indexOf("stsd", 0, "latin1"), i = stsd < 0 ? -1 : b.indexOf("avc1", stsd, "latin1");
+  ".mp4": (b) => {
+    // the H.264 sample entry inside the stsd box
+    const stsd = b.indexOf("stsd", 0, "latin1"),
+      i = stsd < 0 ? -1 : b.indexOf("avc1", stsd, "latin1");
     return i < 0 || i - stsd > 64 ? null : [b.readUInt16BE(i + 28), b.readUInt16BE(i + 30)];
   },
 };
 SIZE[".jpeg"] = SIZE[".jpg"];
 
 const walk = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+  );
 
 function mediaList(): Plugin {
-  const id = "virtual:media", resolved = "\0" + id;
+  const id = "virtual:media",
+    resolved = "\0" + id;
   return {
     name: "media-list",
     resolveId: (source) => (source === id ? resolved : null),
@@ -66,9 +79,14 @@ function mediaList(): Plugin {
       for (const file of walk(ASSETS).sort()) {
         const read = SIZE[extname(file).toLowerCase()];
         if (!read) continue;
-        const buf = readFileSync(file), size = read(buf);
+        const buf = readFileSync(file),
+          size = read(buf);
         if (size && size[0] && size[1])
-          media[relative(ASSETS, file).split("\\").join("/")] = [size[0], size[1], createHash("sha1").update(buf).digest("hex").slice(0, 8)];
+          media[relative(ASSETS, file).split("\\").join("/")] = [
+            size[0],
+            size[1],
+            createHash("sha1").update(buf).digest("hex").slice(0, 8),
+          ];
       }
       return `export default ${JSON.stringify(media)};`;
     },

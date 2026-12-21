@@ -1,7 +1,10 @@
 import { Link } from "react-router";
 import { pageMeta } from "~/lib/meta";
 
-export const meta = () => [...pageMeta({ title: "Page not found", description: "This page doesn't exist.", path: "/" }), { name: "robots", content: "noindex" }];
+export const meta = () => [
+  ...pageMeta({ title: "Page not found", description: "This page doesn't exist.", path: "/" }),
+  { name: "robots", content: "noindex" },
+];
 
 export default function NotFound() {
   return (

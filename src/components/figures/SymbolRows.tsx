@@ -17,7 +17,12 @@ export function SymbolRows({ rows }: Props) {
           <ul className="columns-4">
             {row.symbols.map((symbol) => (
               <li key={symbol.src} className={styles.symbol}>
-                <Image src={symbol.src} alt="" sizes={sizes(1 / 8)} style={{ "--scale": symbol.scale } as React.CSSProperties} />
+                <Image
+                  src={symbol.src}
+                  alt=""
+                  sizes={sizes(1 / 8)}
+                  style={{ "--scale": symbol.scale } as React.CSSProperties}
+                />
                 <span className="type-caption text-weak">{symbol.name}</span>
               </li>
             ))}

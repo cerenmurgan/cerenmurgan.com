@@ -22,7 +22,12 @@ export function Browser({ url, video, poster, alt, ratio, bg }: Props) {
         <i />
         <span className="type-caption text-weak">{url}</span>
       </div>
-      <Video src={video} poster={poster} label={alt} style={{ aspectRatio: ratio ?? "16 / 10", background: bg ?? "#fff" }} />
+      <Video
+        src={video}
+        poster={poster}
+        label={alt}
+        style={{ aspectRatio: ratio ?? "16 / 10", background: bg ?? "#fff" }}
+      />
     </div>
   );
 }

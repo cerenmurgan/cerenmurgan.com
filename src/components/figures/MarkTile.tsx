@@ -20,8 +20,14 @@ interface Props {
     Every work's opener uses two of them side by side (MarkPair). */
 export function MarkTile({ bg, label, name, tag, className, onClick, ref, children }: Props) {
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- a click only steps a decorative loop forward
-    <div ref={ref} className={cx(styles.tile, className)} role="img" aria-label={label} style={{ "--tile-bg": bg, cursor: onClick ? "pointer" : undefined } as React.CSSProperties} onClick={onClick}>
+    <div
+      ref={ref}
+      className={cx(styles.tile, className)}
+      role="img"
+      aria-label={label}
+      style={{ "--tile-bg": bg, cursor: onClick ? "pointer" : undefined } as React.CSSProperties}
+      onClick={onClick}
+    >
       {children}
       {name && (
         <p className={styles.caption} aria-hidden="true">
@@ -33,7 +39,7 @@ export function MarkTile({ bg, label, name, tag, className, onClick, ref, childr
   );
 }
 
-/** Two mark tiles side by side; one under the other below 768px. */
+/** Two mark tiles side by side; one under the other on phones. */
 export function MarkPair({ children }: { children: React.ReactNode }) {
-  return <div className="columns-1 md:columns-2">{children}</div>;
+  return <div className="columns-1 sm:columns-2">{children}</div>;
 }

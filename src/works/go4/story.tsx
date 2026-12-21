@@ -13,7 +13,12 @@ export const story: Story = {
     ],
   },
   opener: [
-    { kind: "image", frame: "bleed", src: "/assets/go4/opener.jpg", alt: "The GO4 logo above Pilates + Workout Studio, on near-black" },
+    {
+      kind: "image",
+      frame: "bleed",
+      src: "/assets/go4/opener.jpg",
+      alt: "The GO4 logo above Pilates + Workout Studio, on near-black",
+    },
     { kind: "custom", node: <Marks /> },
   ],
   chapters: [
@@ -47,7 +52,12 @@ export const story: Story = {
         {
           kind: "specimens",
           rows: [
-            [{ src: "/assets/go4/specimen-metropolis.png", alt: "Metropolis specimen: ExtraBold, SemiBold, Regular and Light" }],
+            [
+              {
+                src: "/assets/go4/specimen-metropolis.png",
+                alt: "Metropolis specimen: ExtraBold, SemiBold, Regular and Light",
+              },
+            ],
             [{ src: "/assets/go4/specimen-barlowc.png", alt: "Barlow Condensed specimen, Medium" }],
           ],
           caption: "Metropolis and Barlow Condensed.",
@@ -96,15 +106,26 @@ export const story: Story = {
               src: "/assets/go4/social/fayda-1.jpg",
               alt: "Post: with regular work, Pilates strengthens the body and gives flexibility and endurance",
             },
-            { src: "/assets/go4/social/fayda-3.jpg", alt: "Post: Pilates in pregnancy eases pain and speeds recovery after birth" },
-            { src: "/assets/go4/social/fayda-4.jpg", alt: "Post: Pilates raises flexibility, strength and balance and prevents injuries" },
+            {
+              src: "/assets/go4/social/fayda-3.jpg",
+              alt: "Post: Pilates in pregnancy eases pain and speeds recovery after birth",
+            },
+            {
+              src: "/assets/go4/social/fayda-4.jpg",
+              alt: "Post: Pilates raises flexibility, strength and balance and prevents injuries",
+            },
             { src: "/assets/go4/social/ilham-1.jpg", alt: "Quote post: Usain Bolt" },
             { src: "/assets/go4/social/ilham-2.jpg", alt: "Quote post: Joseph Pilates" },
             { src: "/assets/go4/social/ilham-muhammed-ali.jpg", alt: "Quote post: Muhammad Ali" },
             { src: "/assets/go4/social/motivasyon-1.jpg", alt: "Post: Stop. Breathe. And start!" },
-            { src: "/assets/go4/social/ovgu-1.jpg", alt: "A member's message across two slides, ending on the GO4 Pilates logo", span: 2 },
+            {
+              src: "/assets/go4/social/ovgu-1.jpg",
+              alt: "A member's message across two slides, ending on the GO4 Pilates logo",
+              span: 2,
+            },
           ],
-          caption: "Benefits, quotes, a motivation post and a member's message across two slides. In Turkish, as they ran.",
+          caption:
+            "Benefits, quotes, a motivation post and a member's message across two slides. In Turkish, as they ran.",
         },
       ],
     },

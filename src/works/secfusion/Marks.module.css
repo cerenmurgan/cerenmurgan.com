@@ -41,18 +41,52 @@
     animation: wave2 3s infinite;
   }
   @keyframes wave1 {
-    0%, 12% { opacity: 0; transform: scale(0.76); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    18% { opacity: 1; }
-    26% { transform: none; }
-    26%, 66% { opacity: 1; animation-timing-function: ease-in; }
-    76%, 100% { opacity: 0; transform: none; }
+    0%,
+    12% {
+      opacity: 0;
+      transform: scale(0.76);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    18% {
+      opacity: 1;
+    }
+    26% {
+      transform: none;
+    }
+    26%,
+    66% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
   @keyframes wave2 {
-    0%, 19% { opacity: 0; transform: scale(0.76); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    25% { opacity: 1; }
-    33% { transform: none; }
-    33%, 66% { opacity: 1; animation-timing-function: ease-in; }
-    76%, 100% { opacity: 0; transform: none; }
+    0%,
+    19% {
+      opacity: 0;
+      transform: scale(0.76);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    25% {
+      opacity: 1;
+    }
+    33% {
+      transform: none;
+    }
+    33%,
+    66% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   /* cf: both letters set off together and cover the first 94% of the road fast; then they catch, creep a little as if stuck,
@@ -68,22 +102,72 @@
     animation: clickRight 3s infinite;
   }
   @keyframes clickLeft {
-    0%, 6% { opacity: 0; transform: translateX(-170%); animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1); }
-    9% { opacity: 1; }
-    18% { transform: translateX(-10%); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-    21.5% { transform: translateX(-6.5%); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
-    22% { transform: translateX(1.5%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    25.5%, 63% { opacity: 1; transform: none; animation-timing-function: ease-in; }
-    73%, 100% { opacity: 0; transform: none; }
+    0%,
+    6% {
+      opacity: 0;
+      transform: translateX(-170%);
+      animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+    9% {
+      opacity: 1;
+    }
+    18% {
+      transform: translateX(-10%);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    21.5% {
+      transform: translateX(-6.5%);
+      animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+    }
+    22% {
+      transform: translateX(1.5%);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    25.5%,
+    63% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: ease-in;
+    }
+    73%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
   @keyframes clickRight {
-    0%, 6% { opacity: 0; transform: translateX(170%); animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1); }
-    9% { opacity: 1; }
-    18% { transform: translateX(10%); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-    21.5% { transform: translateX(6.5%); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
-    22% { transform: translateX(-1.5%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    25.5%, 63% { opacity: 1; transform: none; animation-timing-function: ease-in; }
-    73%, 100% { opacity: 0; transform: none; }
+    0%,
+    6% {
+      opacity: 0;
+      transform: translateX(170%);
+      animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+    9% {
+      opacity: 1;
+    }
+    18% {
+      transform: translateX(10%);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    21.5% {
+      transform: translateX(6.5%);
+      animation-timing-function: cubic-bezier(0.6, 0, 1, 1);
+    }
+    22% {
+      transform: translateX(-1.5%);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    25.5%,
+    63% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: ease-in;
+    }
+    73%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

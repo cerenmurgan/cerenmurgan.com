@@ -135,7 +135,8 @@ export const story: Story = {
               },
             ],
           ],
-          caption: "The three scores side by side: the technical rating, the financial impact and the compliance rating.",
+          caption:
+            "The three scores side by side: the technical rating, the financial impact and the compliance rating.",
         },
         {
           kind: "boxes",
@@ -254,7 +255,8 @@ export const story: Story = {
             { src: "/assets/bk/rsi-3.jpg", alt: "Ransomware Susceptibility Index, automotive companies" },
             { src: "/assets/bk/rsi-4.jpg", alt: "Ransomware Susceptibility Index, software vendors" },
           ],
-          caption: "The Ransomware Susceptibility Index, one curve per industry, with the average and the critical threshold.",
+          caption:
+            "The Ransomware Susceptibility Index, one curve per industry, with the average and the critical threshold.",
         },
       ],
     },
@@ -420,8 +422,18 @@ export const story: Story = {
         {
           kind: "beforeAfter",
           items: [
-            { label: "Before", src: "/assets/bk/web-old.jpg", alt: "The platform overview page, before its redesign", ratio: 1.2308 },
-            { label: "After", src: "/assets/bk/web-new.jpg", alt: "The platform overview page, after its redesign", ratio: 1.4739 },
+            {
+              label: "Before",
+              src: "/assets/bk/web-old.jpg",
+              alt: "The platform overview page, before its redesign",
+              ratio: 1.2308,
+            },
+            {
+              label: "After",
+              src: "/assets/bk/web-new.jpg",
+              alt: "The platform overview page, after its redesign",
+              ratio: 1.4739,
+            },
           ],
           caption: "The platform overview, before and after its redesign.",
         },
@@ -429,7 +441,10 @@ export const story: Story = {
           kind: "grid",
           columns: 3,
           items: [
-            { src: "/assets/bk/about-mission.jpg", alt: "Our mission: a hand reaching into green rings around the bird" },
+            {
+              src: "/assets/bk/about-mission.jpg",
+              alt: "Our mission: a hand reaching into green rings around the bird",
+            },
             { src: "/assets/bk/about-strategy.jpg", alt: "Our strategy: a rising green chart over an open hand" },
             { src: "/assets/bk/about-vision.jpg", alt: "Our vision: a green ring of icons over an open hand" },
           ],
@@ -459,7 +474,12 @@ export const story: Story = {
               { src: "/assets/bk/cover-2.jpg", alt: "Cyber risk in financial terms cover", ratio: 2, bg: "#0D0D0D" },
             ],
             [
-              { src: "/assets/bk/cover-3.jpg", alt: "Questionnaire and compliance correlation cover", ratio: 2, bg: "#0D0D0D" },
+              {
+                src: "/assets/bk/cover-3.jpg",
+                alt: "Questionnaire and compliance correlation cover",
+                ratio: 2,
+                bg: "#0D0D0D",
+              },
               { src: "/assets/bk/cover-4.jpg", alt: "Technical cyber risk score cover", ratio: 2, bg: "#0D0D0D" },
             ],
             [
@@ -531,17 +551,40 @@ export const story: Story = {
           rows: [
             [
               { src: "/assets/bk/kit-1.jpg", alt: "Geographic hotspots of ransomware", ratio: 1.1797, bg: "#0D0D0D" },
-              { src: "/assets/bk/kit-2.jpg", alt: "Ransomware perpetrators unmasked", ratio: 0.9984, bg: "#0D0D0D", pad: "6%" },
+              {
+                src: "/assets/bk/kit-2.jpg",
+                alt: "Ransomware perpetrators unmasked",
+                ratio: 0.9984,
+                bg: "#0D0D0D",
+                pad: "6%",
+              },
               { src: "/assets/bk/kit-3.jpg", alt: "Industry breakdown", ratio: 1.0145, bg: "#0D0D0D" },
-              { src: "/assets/bk/kit-4.jpg", alt: "RSI breakdown for the IT industry", ratio: 0.9987, bg: "#0D0D0D", pad: "6%" },
+              {
+                src: "/assets/bk/kit-4.jpg",
+                alt: "RSI breakdown for the IT industry",
+                ratio: 0.9987,
+                bg: "#0D0D0D",
+                pad: "6%",
+              },
             ],
             [
               { src: "/assets/bk/kit-5.jpg", alt: "Spotlight on ransomware indicators", ratio: 1.9347, bg: "#0D0D0D" },
               { src: "/assets/bk/kit-6.jpg", alt: "Ransomware strikes industry-wide", ratio: 1.9347, bg: "#0D0D0D" },
             ],
             [
-              { src: "/assets/bk/kit-7.jpg", alt: "Geographical preferences of ransomware groups", ratio: 2.1333, bg: "#0D0D0D" },
-              { src: "/assets/bk/kit-8.jpg", alt: "Industry-wide RSI breakdown", ratio: 2.108, bg: "#0D0D0D", pad: "2.4% 3%" },
+              {
+                src: "/assets/bk/kit-7.jpg",
+                alt: "Geographical preferences of ransomware groups",
+                ratio: 2.1333,
+                bg: "#0D0D0D",
+              },
+              {
+                src: "/assets/bk/kit-8.jpg",
+                alt: "Industry-wide RSI breakdown",
+                ratio: 2.108,
+                bg: "#0D0D0D",
+                pad: "2.4% 3%",
+              },
             ],
           ],
           caption: "The data kit: every chart of a report, on black, ready to share.",

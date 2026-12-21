@@ -7,11 +7,20 @@ import styles from "./BeforeAfter.module.css";
 export function BeforeAfter({ items }: { items: (Picture & { label: string; ratio: number })[] }) {
   const total = items.reduce((sum, item) => sum + item.ratio, 0);
   return (
-    <div className={styles.pair} style={{ "--columns": items.map((item) => `minmax(0, ${item.ratio}fr)`).join(" ") } as React.CSSProperties}>
+    <div
+      className={styles.pair}
+      style={{ "--columns": items.map((item) => `minmax(0, ${item.ratio}fr)`).join(" ") } as React.CSSProperties}
+    >
       {items.map((item) => (
         <div key={item.src} className="stack gap-3">
           <span className="type-small weight-medium text-weak">{item.label}</span>
-          <Image src={item.src} alt={item.alt} sizes={sizes({ base: 1, sm: item.ratio / total })} className="rounded-md shadow-card" style={{ aspectRatio: item.ratio }} />
+          <Image
+            src={item.src}
+            alt={item.alt}
+            sizes={sizes({ base: 1, sm: item.ratio / total })}
+            className="rounded-md shadow-card"
+            style={{ aspectRatio: item.ratio }}
+          />
         </div>
       ))}
     </div>

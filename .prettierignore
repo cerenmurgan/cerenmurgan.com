@@ -1,0 +1,10 @@
+dist
+.react-router
+public
+_resources
+node_modules
+package-lock.json
+.wrangler
+src/styles/utilities.css
+src/works/*/artwork.ts
+*.md

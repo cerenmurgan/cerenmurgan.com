@@ -3,23 +3,32 @@
 ## How it works
 
 1. A change is committed and pushed to the `main` branch on GitHub (`github.com/cerenmurgan/cerenmurgan.com`).
-2. Cloudflare sees the push and builds the site: `npm run build` checks the code (TypeScript) and builds it with Vite into `dist/`.
-3. Cloudflare publishes `dist/` (`npx wrangler deploy`). The site is updated in about a minute.
+2. Cloudflare sees the push and builds the site: `npm run build` checks the code (TypeScript), renders every page to HTML and writes the site into `dist/client/`.
+3. Cloudflare publishes `dist/client/` (`npx wrangler deploy`). The site is updated in about a minute.
 
 Nobody deploys by hand. Hosting is on Cloudflare's free plan and the site never sleeps.
 
-Only what the build puts in `dist/` is published: the page, its code and styles (`app/`), and the images and videos (`assets/`, copied from `public/assets/`). `_resources/` is never in git and never published.
+Only what the build puts in `dist/client/` is published: the pages (`index.html`, `aixplain/index.html`, ...), their code and styles (`app/`), the images and videos (`assets/`, copied from `public/assets/`), `404.html`, `sitemap.xml` and `robots.txt`. `_resources/` is never in git and never published.
 
 Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurgan.com` is registered).
 
+## Addresses
+
+- Home is `/`. Each work is `/<id>` (`/aixplain`, `/blackkite`). A chapter is `/<id>#<chapter>` (`/aixplain#identity`).
+- The old addresses (`/#aixplain`, `/#aixplain/identity`) still work: the page sends them to the new ones.
+- An address that isn't a page shows the "Page not found" page with a real 404 answer (`wrangler.jsonc`).
+- `/styleguide` shows every predefined style and component. It isn't linked from the site and search engines are told to skip it.
+
 ## Images and videos (Cloudinary)
 
-- The original files are in `public/assets/` and are published with the site (as `assets/...`).
-- On the live site, the page asks Cloudinary (free plan, cloud name `tslewu1b`) for each lazy image and each video at the size of its slot. Cloudinary fetches the file from the live site the first time, resizes it, and keeps the result. Nothing is uploaded by hand and no resized copies are in the project.
-- To add or replace an image or video: put the file in `public/assets/` and push. That is all. A replaced file gets a new version tag by itself, so Cloudinary never shows the old one.
-- There is no fallback: if Cloudinary fails, or its monthly credits run out, the lazy images and the resized videos don't load until it is back (Ceren, 2026-12-21: a fallback is not necessary). Images that load at once (logos, first slides) are always the original files.
+- The original files are in `public/assets/` and are published with the site (as `/assets/...`).
+- In the builds Cloudflare makes, each image gets a list of Cloudinary addresses in several sizes (free plan, cloud name `tslewu1b`), and the browser takes the smallest one that is still sharp. Videos take a smaller Cloudinary copy when their place on the page is much smaller than the file. Cloudinary fetches each file from the live site the first time, resizes it, and keeps the result. Nothing is uploaded by hand and no resized copies are in the project.
+- To add or replace an image or video: put the file in `public/assets/` and push. That is all. A replaced file gets a new version tag by itself, so nobody sees the old one.
+- **Fallback (Ceren, 2026-12-21):** if Cloudinary fails, or its monthly credits run out, or a browser can't show its format, the image or video loads the original file instead. The small script for this is in `src/root.tsx`.
+- Small things that must be there at once (logos, the animated marks) are always the original files.
 - Usage: console.cloudinary.com, or `cld admin usage` in Terminal. The free plan has 25 credits a month.
-- On this Mac (`npm run serve`) Cloudinary is off and every file is the original.
+- On this Mac Cloudinary is off and every file is the original. To try it locally: `CLOUDINARY=1 npm run build`.
+- Browsers may keep images, videos, code and styles for a year (`public/_headers`). That is safe because their addresses change whenever their content changes.
 
 ## Where to see whether a deploy worked
 
@@ -34,8 +43,8 @@ Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurga
 
 ## Run it on this Mac
 
-- Build and see the site locally: `npm run build`, then `npm run serve`, then open `http://localhost:8791`.
-- While working on the code: `npm run dev` gives a live preview that reloads on every save (Vite shows its address, usually `http://localhost:5173`). Check the built site before pushing.
+- While working on the code: `npm run dev` gives a live preview that updates on every save (`http://localhost:5173`).
+- Build and see the site as it will be live: `npm run build`, then `npm run serve`, then open `http://localhost:8791`. Restart `npm run serve` after every build.
 - Check all pages (while it is being served): `node _resources/tools/check-pages.js` (must say "All pages clean").
 - Use `npm run serve` for the page check, not `python3 -m http.server`. Python's server drops connections under load and the check then reports images as broken when they are fine.
 
@@ -43,6 +52,6 @@ Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurga
 
 - Cloudflare Worker name: `cerenmurgan` (must match `name` in `wrangler.jsonc`).
 - Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Production branch: `main`.
-- Domain: `cerenmurgan.com`, to be registered and managed in the same Cloudflare account. When it is live, nothing changes in the code: the page already accepts `cerenmurgan.com` and `www.cerenmurgan.com` (`MEDIA_HOSTS` in `src/media.ts`).
-- Technology: Vite + TypeScript (since 2026-12-21). Node 22 or newer (`.node-version`).
+- Domain: `cerenmurgan.com`, to be registered and managed in the same Cloudflare account. When it is live, change one line: `url` in `src/content/site.ts` (it is used for link previews, the sitemap, and as the place Cloudinary fetches the originals from). Cloudinary then makes its sizes once more for the new address (about 3 credits).
+- Technology: React + React Router on Vite + TypeScript (since 2026-12-21). Node 22 or newer (`.node-version`).
 - Deploy by hand, if ever needed: `npm run deploy` (needs `npx wrangler login` once).

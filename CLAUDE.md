@@ -6,7 +6,9 @@ Ceren Murgan's portfolio site. She directs, Claude builds.
 
 Read `_resources/README.md` first, then `_resources/ABOUT-CEREN.md`, `_resources/RULES.md` and `_resources/SITE-GUIDE.md` before any change. Run `_resources/tools/check-pages.js` before every commit.
 
-To run the check: `npm run build`, then `npm run serve` (serves `dist/` at `http://localhost:8791`), then `node _resources/tools/check-pages.js`. Don't use `python3 -m http.server` for it: it drops connections under load and the check reports false broken images.
+To run the check: `npm run build`, then `npm run serve` (the built site at `http://localhost:8791`, served the way Cloudflare serves it), then `node _resources/tools/check-pages.js`. Restart `npm run serve` after every build. Don't use `python3 -m http.server` for it: it drops connections under load and the check reports false broken images.
+
+While working: `npm run dev` (live preview that updates on save). `npm run typecheck` checks the types.
 
 ## `_resources/` is private
 
@@ -18,11 +20,23 @@ To run the check: `npm run build`, then `npm run serve` (serves `dist/` at `http
 
 When Ceren gives a new standing rule or a new fact about herself or her work, add it in the same session to the matching file in `_resources/` (`RULES.md`, `ABOUT-CEREN.md`, `CONTENT.md`, `PROJECTS.md`), and add standing rules here too.
 
+## How the site is built (map: `_resources/SITE-GUIDE.md`)
+
+- React + React Router on Vite + TypeScript (strict). Every page is rendered to static HTML at build time; there is no server.
+- `src/styles/`: the design system. `tokens.css` holds every predefined value (colors, the 4px space scale, type sizes, radii, shadows). `layout.css`, `typography.css` and `utilities.css` hold the classes that apply them.
+- `src/components/`: one component per repeating element. `site/` (nav, footer), `work/` (work card, story page), `figures/` (one per figure kind), `media/` (Image, Video).
+- `src/content/`: the works list, the site facts, the content types. `src/works/<id>/`: one folder per work, with its story (text and figures), its route, and the pieces made only for it.
+- `src/routes/`: Home, the style guide (`/styleguide`), not found. `src/routes.ts` lists the pages.
+- `public/assets/`: every image and video, served at `/assets/...`.
+
 ## Standing rules (short list; the full list is `_resources/RULES.md`)
 
 - Do exactly the change she asked for. No extra changes, no taste decisions on her behalf.
-- Check visual changes yourself at 1280 px and 390 px before saying it's done.
+- Check visual changes yourself before saying it's done: at 1280 px and 390 px always, and at 640, 768, 1024 and 1536 px when the layout is touched.
 - Write to her in plain, short sentences. Say what changed, not how.
-- The site is a Vite + TypeScript project: page markup in `index.html`, code and content in `src/`, styles in `src/styles/` (import order in `src/main.ts` matters), images and videos in `public/assets/` (served as `assets/...`). Map: `_resources/SITE-GUIDE.md`.
+- **Use the system (Ceren, 2026-12-21).** No raw sizes, colors or radii in components: use the tokens and the classes. Only the five breakpoints (640, 768, 1024, 1280, 1536). If a value isn't on a scale, pick the nearest step or ask her; say what a new value is based on. The measured geometry inside illustrations (mark animations, mockups, walls) is the one exception.
+- **A repeating element is a component.** Before writing markup, look for the component; if something repeats and has none, make one.
+- **Semantic, minimal HTML (Ceren, 2026-12-21).** The right element for the job; no wrapper that exists only for styling when the element itself can carry the style.
+- When a token, a class or a component is added or changed, the style guide page (`src/routes/styleguide.tsx`) shows it.
 - Hosting must stay free. Every push to `main` deploys the site (see `DEPLOY.md`).
-- Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository. How it works: the comment at the top of `src/media.ts`, and `DEPLOY.md`. No fallback code for Cloudinary (Ceren, 2026-12-21: not necessary).
+- Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository. If Cloudinary fails, the page falls back to the original files (Ceren, 2026-12-21: "there is no need to risk it"). How it works: `src/lib/media.ts`, and `DEPLOY.md`.

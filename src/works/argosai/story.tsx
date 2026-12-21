@@ -45,7 +45,14 @@ export const story: Story = {
         },
         {
           kind: "specimens",
-          rows: [[{ src: "/assets/ag/specimen-barlow.png", alt: "Barlow Semi Condensed specimen, Semibold, Medium and Regular" }]],
+          rows: [
+            [
+              {
+                src: "/assets/ag/specimen-barlow.png",
+                alt: "Barlow Semi Condensed specimen, Semibold, Medium and Regular",
+              },
+            ],
+          ],
           caption: "Barlow Semi Condensed, in Semibold, Medium and Regular.",
         },
       ],
@@ -68,8 +75,18 @@ export const story: Story = {
           kind: "grid",
           columns: 2,
           items: [
-            { src: "/assets/ag/lockup-acam.jpg", alt: "The A-CAM lockup in blue", name: "A-CAM", detail: "Continuous Airside Monitoring" },
-            { src: "/assets/ag/lockup-afod.jpg", alt: "The A-FOD lockup in red", name: "A-FOD", detail: "Foreign Object Detection" },
+            {
+              src: "/assets/ag/lockup-acam.jpg",
+              alt: "The A-CAM lockup in blue",
+              name: "A-CAM",
+              detail: "Continuous Airside Monitoring",
+            },
+            {
+              src: "/assets/ag/lockup-afod.jpg",
+              alt: "The A-FOD lockup in red",
+              name: "A-FOD",
+              detail: "Foreign Object Detection",
+            },
             {
               src: "/assets/ag/lockup-afodplus.jpg",
               alt: "The A-FOD+ lockup in orange",
@@ -130,7 +147,8 @@ export const story: Story = {
               ],
             },
           ],
-          caption: "Products; AI, monitoring, detection and customer; location, target and pointer; frame, quotation and carousel.",
+          caption:
+            "Products; AI, monitoring, detection and customer; location, target and pointer; frame, quotation and carousel.",
         },
       ],
     },
@@ -156,7 +174,8 @@ export const story: Story = {
           alt: "Screen recording of the ArgosAI website hero: a scanning circle marks a foreign object, a bird and water on a runway, then a plane crosses",
           ratio: "2880/1520",
           bg: "#181818",
-          caption: "The hero in motion: the scan finds foreign objects, birds and water on the runway, then a plane takes off.",
+          caption:
+            "The hero in motion: the scan finds foreign objects, birds and water on the runway, then a plane takes off.",
         },
       ],
     },

@@ -67,10 +67,18 @@
     .brand li {
       height: 152px;
     }
-    .brand li:nth-child(8) { order: 1; }
-    .brand li:nth-child(7) { order: 2; }
-    .brand li:nth-child(6) { order: 3; }
-    .brand li:nth-child(5) { order: 4; }
+    .brand li:nth-child(8) {
+      order: 1;
+    }
+    .brand li:nth-child(7) {
+      order: 2;
+    }
+    .brand li:nth-child(6) {
+      order: 3;
+    }
+    .brand li:nth-child(5) {
+      order: 4;
+    }
     /* a slim last row (Ceren, Dec 16) */
     .scale li {
       height: 44px;

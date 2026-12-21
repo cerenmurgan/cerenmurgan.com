@@ -10,7 +10,11 @@ const BG = "#212325"; // the studio's near-black
 export function Marks() {
   return (
     <MarkPair>
-      <MarkTile bg={BG} className={styles.logo} label="The GO4 logo: the G and the O roll in, then the electric green 4 springs up">
+      <MarkTile
+        bg={BG}
+        className={styles.logo}
+        label="The GO4 logo: the G and the O roll in, then the electric green 4 springs up"
+      >
         <svg viewBox="430 1165 3200 1671" aria-hidden="true">
           {/* the fade-out runs on the whole logo as one unit, so the G and O never show their overlap while fading */}
           <g className={styles.fade}>
@@ -20,7 +24,11 @@ export function Marks() {
           </g>
         </svg>
       </MarkTile>
-      <MarkTile bg={BG} className={styles.pose} label="The illustration of the studio's owner rises into the scorpion pose">
+      <MarkTile
+        bg={BG}
+        className={styles.pose}
+        label="The illustration of the studio's owner rises into the scorpion pose"
+      >
         <Image src="/assets/go4/pose.png" alt="" load="eager" sizes={sizes({ base: 1, md: 1 / 2 })} />
       </MarkTile>
     </MarkPair>

@@ -22,7 +22,10 @@ export function luminance(hex: string): number {
 function Chip({ hex, name }: Swatch) {
   const light = luminance(hex);
   return (
-    <li className={cx(styles.chip, light > 0.8 && styles.outlined)} style={{ background: hex, color: light > 0.45 ? "var(--color-ink)" : "#fff" }}>
+    <li
+      className={cx(styles.chip, light > 0.8 && styles.outlined)}
+      style={{ background: hex, color: light > 0.45 ? "var(--color-ink)" : "#fff" }}
+    >
       {name && <b>{name}</b>}
       {hex}
     </li>
@@ -34,22 +37,38 @@ export function Swatches({ main, scale, helpers, gradients }: Props) {
   return (
     <div className={`${styles.swatches} type-caption tabular`}>
       <ul className={styles.main} style={{ "--n": main.length } as React.CSSProperties}>
-        {main.map((s) => <Chip key={s.hex + s.name} {...s} />)}
+        {main.map((s) => (
+          <Chip key={s.hex + s.name} {...s} />
+        ))}
       </ul>
       {scale && (
         <ul className={styles.scale} style={{ "--n": scale.length } as React.CSSProperties}>
-          {scale.map((s) => <Chip key={s.hex} {...s} />)}
+          {scale.map((s) => (
+            <Chip key={s.hex} {...s} />
+          ))}
         </ul>
       )}
       {helpers && (
         <ul className={styles.helpers} style={{ "--n": helpers.length } as React.CSSProperties}>
-          {helpers.map((s) => <Chip key={s.hex + s.name} {...s} />)}
+          {helpers.map((s) => (
+            <Chip key={s.hex + s.name} {...s} />
+          ))}
         </ul>
       )}
       {gradients && (
-        <ul className={`${styles.helpers} ${styles.gradients}`} style={{ "--n": gradients.length } as React.CSSProperties}>
+        <ul
+          className={`${styles.helpers} ${styles.gradients}`}
+          style={{ "--n": gradients.length } as React.CSSProperties}
+        >
           {gradients.map((g) => (
-            <li key={g.name} className={styles.chip} style={{ background: `linear-gradient(${g.from}, ${g.to})`, color: luminance(g.from) > 0.45 ? "var(--color-ink)" : "#fff" }}>
+            <li
+              key={g.name}
+              className={styles.chip}
+              style={{
+                background: `linear-gradient(${g.from}, ${g.to})`,
+                color: luminance(g.from) > 0.45 ? "var(--color-ink)" : "#fff",
+              }}
+            >
               <b>{g.name}</b>
               {g.from} to {g.to}
             </li>

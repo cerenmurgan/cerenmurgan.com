@@ -84,21 +84,43 @@
   }
 
   /* color */
-  .text-ink { color: var(--color-ink); }
-  .text-default { color: var(--color-text); }
-  .text-weak { color: var(--color-text-weak); }
+  .text-ink {
+    color: var(--color-ink);
+  }
+  .text-default {
+    color: var(--color-text);
+  }
+  .text-weak {
+    color: var(--color-text-weak);
+  }
 
   /* weight */
-  .weight-regular { font-weight: var(--weight-regular); }
-  .weight-medium { font-weight: var(--weight-medium); }
-  .weight-semibold { font-weight: var(--weight-semibold); }
+  .weight-regular {
+    font-weight: var(--weight-regular);
+  }
+  .weight-medium {
+    font-weight: var(--weight-medium);
+  }
+  .weight-semibold {
+    font-weight: var(--weight-semibold);
+  }
 
   /* details */
-  .tabular { font-variant-numeric: tabular-nums; }
-  .balance { text-wrap: balance; }
-  .pretty { text-wrap: pretty; }
-  .nowrap { white-space: nowrap; }
-  .text-center { text-align: center; }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .balance {
+    text-wrap: balance;
+  }
+  .pretty {
+    text-wrap: pretty;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .text-center {
+    text-align: center;
+  }
 
   /* a text link: ink, with the cyan underline that turns magenta on hover */
   .link {

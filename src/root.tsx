@@ -5,12 +5,13 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal
 import { Footer } from "~/components/site/Footer";
 import { Nav } from "~/components/site/Nav";
 import { works } from "~/content/works";
+import { assetUrl } from "~/lib/media";
 import styles from "./root.module.css";
 import type { Route } from "./+types/root";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preload", href: interLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
-  { rel: "icon", href: "/assets/avatar.png", type: "image/png" },
+  { rel: "icon", href: assetUrl("/assets/avatar.png"), type: "image/png" },
 ];
 
 /* Two small scripts that must run before anything else.

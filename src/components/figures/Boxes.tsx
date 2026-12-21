@@ -10,11 +10,18 @@ export function Boxes({ rows }: { rows: Box[][] }) {
   const all = rows.map((row, r) => {
     const total = row.reduce((sum, box) => sum + box.ratio, 0);
     return (
-      <div key={r} className={styles.row} style={{ gridTemplateColumns: row.map((box) => `minmax(0, ${box.ratio}fr)`).join(" ") }}>
+      <div
+        key={r}
+        className={styles.row}
+        style={{ gridTemplateColumns: row.map((box) => `minmax(0, ${box.ratio}fr)`).join(" ") }}
+      >
         {row.map((box, i) => {
           const style = { aspectRatio: box.ratio, background: box.bg, padding: box.pad };
           const share = sizes(box.ratio / total);
-          if ("video" in box) return <Video key={i} src={box.video} poster={box.poster} label={box.alt} className={styles.box} style={style} />;
+          if ("video" in box)
+            return (
+              <Video key={i} src={box.video} poster={box.poster} label={box.alt} className={styles.box} style={style} />
+            );
           if ("images" in box)
             return (
               <div key={i} className={`${styles.box} ${styles.set}`} style={style}>

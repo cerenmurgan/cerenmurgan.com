@@ -23,6 +23,11 @@ export function pageMeta({ title, description, path, image }: PageMeta) {
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: description },
     { property: "og:url", content: url || site.url },
-    ...(image ? [{ property: "og:image", content: site.url + image }, { name: "twitter:card", content: "summary_large_image" }] : []),
+    ...(image
+      ? [
+          { property: "og:image", content: site.url + image },
+          { name: "twitter:card", content: "summary_large_image" },
+        ]
+      : []),
   ];
 }

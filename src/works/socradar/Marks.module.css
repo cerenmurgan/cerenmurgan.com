@@ -34,18 +34,52 @@
     animation: sendOuter 3s infinite;
   }
   @keyframes sendInner {
-    0%, 12% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    17% { opacity: 1; }
-    26% { transform: none; }
-    26%, 66% { opacity: 1; animation-timing-function: ease-in; }
-    76%, 100% { opacity: 0; transform: none; }
+    0%,
+    12% {
+      opacity: 0;
+      transform: scale(0.8);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    17% {
+      opacity: 1;
+    }
+    26% {
+      transform: none;
+    }
+    26%,
+    66% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
   @keyframes sendOuter {
-    0%, 19% { opacity: 0; transform: scale(0.84); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    24% { opacity: 1; }
-    33% { transform: none; }
-    33%, 66% { opacity: 1; animation-timing-function: ease-in; }
-    76%, 100% { opacity: 0; transform: none; }
+    0%,
+    19% {
+      opacity: 0;
+      transform: scale(0.84);
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    24% {
+      opacity: 1;
+    }
+    33% {
+      transform: none;
+    }
+    33%,
+    66% {
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   /* without the navy icon shape the signs read small; enlarged to sit at the radar's size */

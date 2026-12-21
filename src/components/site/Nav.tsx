@@ -19,9 +19,16 @@ const SWAP_MS = 160;
     Past the work's header the current section joins it ("aiXplain / Identity"), with a menu of all sections.
     The width springs to fit the words. */
 export function Nav() {
-  const handle = useMatches().map((m) => m.handle as WorkHandle | undefined).find((h) => h?.work);
+  const handle = useMatches()
+    .map((m) => m.handle as WorkHandle | undefined)
+    .find((h) => h?.work);
   const work = handle && works.find((w) => w.id === handle.work);
   const sections = handle?.sections;
+  // the last work stays in the pill while it closes on the way back to Home, so its name can fade out
+  const [last, setLast] = useState(handle);
+  if (handle && handle !== last) setLast(handle);
+  const shownWork = work ?? (last && works.find((w) => w.id === last.work));
+  const shownSections = sections ?? last?.sections;
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
 
@@ -53,7 +60,9 @@ export function Nav() {
       if (k >= 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = sections.length - 1;
       setCurrent(k);
     };
-    const soon = () => { frame ||= requestAnimationFrame(read); };
+    const soon = () => {
+      frame ||= requestAnimationFrame(read);
+    };
     read();
     addEventListener("scroll", soon, { passive: true });
     addEventListener("resize", soon);
@@ -102,7 +111,8 @@ export function Nav() {
       sectionButton.current?.focus();
     };
     const onClick = (e: MouseEvent) => {
-      if (!menu.current?.contains(e.target as Node) && !sectionButton.current?.contains(e.target as Node)) setMenuAt(null);
+      if (!menu.current?.contains(e.target as Node) && !sectionButton.current?.contains(e.target as Node))
+        setMenuAt(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -114,7 +124,8 @@ export function Nav() {
 
   const toggleMenu = () => {
     if (menuAt !== null) return setMenuAt(null);
-    const button = sectionButton.current!.getBoundingClientRect(), wrap = pill.current!.parentElement!.getBoundingClientRect();
+    const button = sectionButton.current!.getBoundingClientRect(),
+      wrap = pill.current!.parentElement!.getBoundingClientRect();
     setMenuAt(Math.max(0, Math.min(button.left - wrap.left - 10, innerWidth - 200 - wrap.left)));
   };
   const jumpTo = (slug: string) => {
@@ -127,7 +138,7 @@ export function Nav() {
   };
   const toTop = () => {
     setMenuAt(null);
-    history.replaceState(history.state, "", pathname);
+    history.replaceState(history.state, "", location.pathname);
     scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
@@ -137,24 +148,29 @@ export function Nav() {
       <nav className={`${styles.wrap} container`} aria-label="Site">
         <div
           ref={pill}
-          className={cx(styles.pill, "type-body weight-medium", work && styles.hasWork, hasSection && styles.hasSection)}
+          className={cx(
+            styles.pill,
+            "type-body weight-medium",
+            work && styles.hasWork,
+            hasSection && styles.hasSection,
+          )}
           style={{ width: width ?? undefined }}
         >
           <Link className={styles.avatar} to="/" aria-label="Ceren Murgan, all work">
             <Image src="/assets/avatar.png" alt="" load="eager" />
           </Link>
-          {work && sections && (
-            <div className={styles.where}>
+          {shownWork && shownSections && (
+            <div className={styles.where} inert={!work}>
               <a
                 ref={workLink}
-                href={pathname}
+                href={"/" + shownWork.id}
                 aria-current="page"
                 onClick={(e) => {
                   e.preventDefault();
                   toTop();
                 }}
               >
-                {work.name}
+                {shownWork.name}
               </a>
               <span ref={separator} className={styles.separator} aria-hidden="true">
                 /
@@ -165,14 +181,21 @@ export function Nav() {
                 className={cx(styles.section, swapping && styles.swap)}
                 aria-expanded={menuAt !== null}
                 aria-controls="section-menu"
-                aria-label={hasSection ? `Section: ${sections[shown].name}. Show all sections` : undefined}
+                aria-label={hasSection ? `Section: ${shownSections[shown]?.name}. Show all sections` : undefined}
                 aria-hidden={!hasSection || undefined}
                 tabIndex={hasSection ? 0 : -1}
                 onClick={toggleMenu}
               >
-                {hasSection && sections[shown].name}
+                {hasSection && shownSections[shown]?.name}
                 <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path
+                    d="M2 3.5 5 6.5 8 3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
             </div>

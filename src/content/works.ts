@@ -1,5 +1,5 @@
 // The works, in Ceren's order. Home shows them as cards in this order; "Next work" follows it too.
-import type { Work } from "./types";
+import type { Work } from "./types.ts";
 
 export const works: Work[] = [
   {

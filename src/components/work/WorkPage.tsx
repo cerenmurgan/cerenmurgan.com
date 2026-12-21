@@ -19,7 +19,8 @@ export function workHandle(id: string, story: Story): WorkHandle {
 export function workMeta(id: string, story: Story) {
   const work = find(id);
   const first = story.opener.find((f) => f.kind === "image");
-  const lede = story.hero.lede, cut = lede.indexOf(". ", 110);
+  const lede = story.hero.lede,
+    cut = lede.indexOf(". ", 110);
   return pageMeta({
     title: work.name,
     description: cut > 0 && cut < 220 ? lede.slice(0, cut + 1) : lede,
@@ -31,7 +32,9 @@ export function workMeta(id: string, story: Story) {
 /** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, next work. */
 export function WorkPage({ id, story }: { id: string; story: Story }) {
   const at = works.findIndex((w) => w.id === id);
-  const next = [1, 2].map((step) => works[(at + step) % works.length]).filter((w, i, all) => w.id !== id && all.indexOf(w) === i);
+  const next = [1, 2]
+    .map((step) => works[(at + step) % works.length])
+    .filter((w, i, all) => w.id !== id && all.indexOf(w) === i);
   const last = story.chapters.length - 1;
   return (
     <article className="container">
@@ -52,7 +55,7 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
         </dl>
       </header>
 
-      {story.opener.length > 0 && <Figures figures={story.opener} className="mt-16" />}
+      {story.opener.length > 0 && <Figures figures={story.opener} className="mt-16" opener />}
 
       {story.chapters.map((chapter, k) => (
         <Chapter key={chapter.slug} chapter={chapter} credit={k === last ? story.credit : undefined} />

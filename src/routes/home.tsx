@@ -1,7 +1,7 @@
 import { WorkGrid } from "~/components/work/WorkGrid";
 import { site } from "~/content/site";
 import { works } from "~/content/works";
-import { imageSrcSet, sizes } from "~/lib/media";
+import { assetUrl, imageSrcSet, sizes } from "~/lib/media";
 import { pageMeta } from "~/lib/meta";
 
 export const meta = () => pageMeta({ description: site.description, path: "/" });
@@ -14,7 +14,7 @@ export const links = () =>
         {
           rel: "preload",
           as: "image",
-          href: firstSlide,
+          href: assetUrl(firstSlide),
           imageSrcSet: imageSrcSet(firstSlide),
           imageSizes: sizes({ base: 1, sm: 1 / 2 }),
           media: "(min-width: 640px)",

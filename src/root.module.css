@@ -16,6 +16,11 @@
     inset: 100% 0 auto;
     height: var(--space-20);
     pointer-events: none;
-    background: linear-gradient(rgb(24 24 27 / 0.08), rgb(24 24 27 / 0.044) 25%, rgb(24 24 27 / 0.016) 60%, rgb(24 24 27 / 0));
+    background: linear-gradient(
+      rgb(24 24 27 / 0.08),
+      rgb(24 24 27 / 0.044) 25%,
+      rgb(24 24 27 / 0.016) 60%,
+      rgb(24 24 27 / 0)
+    );
   }
 }

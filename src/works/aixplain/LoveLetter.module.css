@@ -34,7 +34,10 @@
     }
     .row {
       grid-template-columns:
-        calc(((100cqw - var(--gap)) * (var(--poem) + var(--carousel)) + var(--gap)) / (var(--letter) + var(--poem) + var(--carousel)))
+        calc(
+          ((100cqw - var(--gap)) * (var(--poem) + var(--carousel)) + var(--gap)) /
+            (var(--letter) + var(--poem) + var(--carousel))
+        )
         minmax(0, 1fr);
       align-items: start;
       max-width: none;

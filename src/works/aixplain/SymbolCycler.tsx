@@ -12,7 +12,8 @@ const half = sizes({ base: 1, md: 1 / 2 });
 /** aiXplain's pair: the legacy symbols and the new ones, each tile showing its family one symbol at a time.
     The two tiles are half a beat apart. A click steps a tile forward. */
 export function SymbolCycler() {
-  const legacyTile = useRef<HTMLDivElement>(null), newTile = useRef<HTMLDivElement>(null);
+  const legacyTile = useRef<HTMLDivElement>(null),
+    newTile = useRef<HTMLDivElement>(null);
   const legacy = useCycler(legacyTile, legacySymbols.length, HOLD, 900);
   const fresh = useCycler(newTile, newSymbols.length, HOLD, 900, HOLD / 2);
   return (
@@ -27,7 +28,14 @@ export function SymbolCycler() {
         onClick={legacy.next}
       >
         {legacySymbols.map((symbol, i) => (
-          <Image key={symbol.file} src={symbol.src} alt="" load="eager" sizes={half} className={cx(i === legacy.at && styles.on, i === legacy.leaving && styles.off)} />
+          <Image
+            key={symbol.file}
+            src={symbol.src}
+            alt=""
+            load="eager"
+            sizes={half}
+            className={cx(i === legacy.at && styles.on, i === legacy.leaving && styles.off)}
+          />
         ))}
       </MarkTile>
       <MarkTile

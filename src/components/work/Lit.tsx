@@ -3,7 +3,11 @@ import styles from "./WorkPage.module.css";
 
 /** A chapter headline starts dimmed and comes up to full once it is 12.5% up from the bottom of the screen,
     and dims again below that line (Ceren, Dec 15). Wraps one element and adds the classes to it. */
-export function Lit({ children }: { children: React.ReactElement<{ className?: string; ref?: React.Ref<HTMLElement> }> }) {
+export function Lit({
+  children,
+}: {
+  children: React.ReactElement<{ className?: string; ref?: React.Ref<HTMLElement> }>;
+}) {
   const ref = useRef<HTMLElement>(null);
   const [lit, setLit] = useState(false);
   useEffect(() => {
@@ -16,5 +20,8 @@ export function Lit({ children }: { children: React.ReactElement<{ className?: s
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  return cloneElement(children, { ref, className: `${children.props.className ?? ""} ${styles.dim} ${lit ? styles.lit : ""}` });
+  return cloneElement(children, {
+    ref,
+    className: `${children.props.className ?? ""} ${styles.dim} ${lit ? styles.lit : ""}`,
+  });
 }

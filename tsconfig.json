@@ -9,6 +9,7 @@
     "rootDirs": [".", "./.react-router/types"],
     "paths": { "~/*": ["./src/*"] },
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "noEmit": true,
     "skipLibCheck": true,

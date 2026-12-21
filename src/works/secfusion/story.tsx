@@ -13,7 +13,12 @@ export const story: Story = {
     ],
   },
   opener: [
-    { kind: "image", frame: "bleed", src: "/assets/secfusion-preview.jpg", alt: "The SecFusion beacon and logo on red" },
+    {
+      kind: "image",
+      frame: "bleed",
+      src: "/assets/secfusion-preview.jpg",
+      alt: "The SecFusion beacon and logo on red",
+    },
     { kind: "custom", node: <Marks /> },
   ],
   chapters: [
@@ -32,7 +37,11 @@ export const story: Story = {
         {
           kind: "tiles",
           tiles: [
-            { src: "/assets/sf/brandmark.png", alt: "The SecFusion brandmark: a beacon sending two signal arcs", bg: "#FFFFFF" },
+            {
+              src: "/assets/sf/brandmark.png",
+              alt: "The SecFusion brandmark: a beacon sending two signal arcs",
+              bg: "#FFFFFF",
+            },
             {
               src: "/assets/sf/logo-join-trace.svg",
               alt: "The c and the f of the wordmark traced in a white dashed outline: the crossbar of the f reaches into the c and ends in a dot",

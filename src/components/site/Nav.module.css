@@ -68,6 +68,15 @@
   .where a {
     transition: opacity 0.25s ease 0.15s;
   }
+  /* on Home the words are gone: they fade out first, then leave */
+  .pill:not(.hasWork) .where {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+  }
+  .pill:not(.hasWork) .where a {
+    opacity: 0;
+    transition-delay: 0s;
+  }
   .separator {
     padding: 0 var(--space-2);
     color: var(--color-faint);

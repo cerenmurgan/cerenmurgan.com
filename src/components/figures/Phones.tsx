@@ -19,13 +19,16 @@ export function Phones({ screens }: { screens: Picture[] }) {
     const start = () => {
       images.forEach((image) => image.getAnimations().forEach((a) => a.cancel()));
       if (reduce || !images.every((image) => image.complete && image.naturalWidth)) return;
-      const travel = images.map((image) => Math.max(0, image.getBoundingClientRect().height - image.parentElement!.clientHeight));
+      const travel = images.map((image) =>
+        Math.max(0, image.getBoundingClientRect().height - image.parentElement!.clientHeight),
+      );
       const longest = (Math.max(...travel) / SPEED) * 1000;
       if (!longest) return;
       const total = HOLD + longest + longest / 10;
       images.forEach((image, i) => {
         if (!travel[i]) return;
-        const down = (travel[i] / SPEED) * 1000, end = `translateY(${-travel[i]}px)`;
+        const down = (travel[i] / SPEED) * 1000,
+          end = `translateY(${-travel[i]}px)`;
         image.animate(
           [
             { transform: "translateY(0)", offset: 0 },

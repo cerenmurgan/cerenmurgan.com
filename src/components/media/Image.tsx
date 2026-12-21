@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { imageSrcSet, mediaInfo, sizes as defaultSizes } from "~/lib/media";
+import { assetUrl, imageSrcSet, mediaInfo, sizes as defaultSizes } from "~/lib/media";
 
 interface ImageProps {
   src: string;
@@ -7,27 +7,28 @@ interface ImageProps {
   alt: string;
   /** how wide the image is on screen (see `sizes` in lib/media). Defaults to the whole column */
   sizes?: string;
-  /** "eager": an image that is on screen when the page opens. "high": that, and ahead of everything else. Default: lazy */
-  load?: "lazy" | "eager" | "high";
+  /** When the image loads. Default "lazy": when it comes near the screen.
+      "first": a large image near the top of the page, loaded at once.
+      "eager": a small thing that must be there at once (a logo, a mark); always the original file. */
+  load?: "lazy" | "first" | "eager";
   className?: string;
   style?: CSSProperties;
 }
 
 /** Every image on the site. It knows its file's width and height (so the page doesn't jump while it loads),
-    loads lazily unless told otherwise, and offers the browser Cloudinary's sizes when they are on. */
+    loads lazily unless told otherwise, and a lazy image offers the browser Cloudinary's sizes when they are on. */
 export function Image({ src, alt, sizes, load = "lazy", className, style }: ImageProps) {
   const info = mediaInfo(src);
-  const srcSet = imageSrcSet(src);
+  const srcSet = load === "eager" ? undefined : imageSrcSet(src);
   return (
     <img
-      src={src}
+      src={assetUrl(src)}
       srcSet={srcSet}
       sizes={srcSet ? (sizes ?? defaultSizes()) : undefined}
       width={info?.width}
       height={info?.height}
       alt={alt}
       loading={load === "lazy" ? "lazy" : "eager"}
-      fetchPriority={load === "high" ? "high" : undefined}
       decoding="async"
       className={className}
       style={style}

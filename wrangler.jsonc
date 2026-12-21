@@ -9,6 +9,6 @@
     // /aixplain serves aixplain/index.html; /aixplain/ redirects to /aixplain
     "html_handling": "drop-trailing-slash",
     // an unknown address gets 404.html with a real 404 status
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+  },
 }

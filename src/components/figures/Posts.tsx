@@ -16,7 +16,11 @@ export function Posts({ account, posts }: { account: Account; posts: Post[] }) {
     <Stage>
       <div className={cx(styles.posts, posts.length === 2 ? styles.pair : styles.stagger)}>
         {posts.map((post) =>
-          "slides" in post ? <PostCarousel key={post.label} account={account} {...post} /> : <PostImage key={post.src} account={account} {...post} />,
+          "slides" in post ? (
+            <PostCarousel key={post.label} account={account} {...post} />
+          ) : (
+            <PostImage key={post.src} account={account} {...post} />
+          ),
         )}
       </div>
     </Stage>
@@ -41,9 +45,15 @@ function PostFrame({ account, bare, children }: { account: Account; bare?: boole
       {children}
       {!bare && (
         <div className={styles.actions} aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20z" /></svg>
-          <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.6-3.3" /></svg>
-          <svg viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3zM10 13l11-10" /></svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 20s-7.5-4.6-9-9.3C2 7.4 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.9 4.3 6.2C19.5 15.4 12 20 12 20z" />
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M20.5 11.5a8.5 8.5 0 1 1-4-7.2 8.5 8.5 0 0 1 4 7.2zM20.5 20.5l-2.6-3.3" />
+          </svg>
+          <svg viewBox="0 0 24 24">
+            <path d="M21 3L3 10.5l7 2.5 2.5 7L21 3zM10 13l11-10" />
+          </svg>
         </div>
       )}
     </article>
@@ -79,7 +89,17 @@ function onBeat(step: () => void) {
 
 /** A post with several slides. No arrows, dots or counters: the slides play by themselves, a slide every 1.2s while on screen,
     and from the last slide straight back to the first (Ceren, Dec 16). It can also be swiped. Still under reduced motion. */
-export function PostCarousel({ account, bare, label, slides }: { account: Account; bare?: boolean; label: string; slides: string[] }) {
+export function PostCarousel({
+  account,
+  bare,
+  label,
+  slides,
+}: {
+  account: Account;
+  bare?: boolean;
+  label: string;
+  slides: string[];
+}) {
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -101,7 +121,13 @@ export function PostCarousel({ account, bare, label, slides }: { account: Accoun
   }, [reduce, slides.length]);
   return (
     <PostFrame account={account} bare={bare}>
-      <div ref={track} className={styles.track} tabIndex={0} role="group" aria-label={`${label}, ${slides.length} slides`}>
+      <div
+        ref={track}
+        className={styles.track}
+        tabIndex={0}
+        role="group"
+        aria-label={`${label}, ${slides.length} slides`}
+      >
         {slides.map((src, i) => (
           <Image key={src} src={src} alt={`${label}, slide ${i + 1} of ${slides.length}`} sizes={postSizes} />
         ))}

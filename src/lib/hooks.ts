@@ -10,7 +10,11 @@ const subscribeReduce = (notify: () => void) => {
 
 /** true when the visitor asked for less motion: show the final state instead of the animation. */
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(subscribeReduce, () => matchMedia(REDUCE).matches, () => false);
+  return useSyncExternalStore(
+    subscribeReduce,
+    () => matchMedia(REDUCE).matches,
+    () => false,
+  );
 }
 
 /** true while the element is on screen (by `threshold`, the share of it that must be visible). */

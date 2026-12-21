@@ -30,6 +30,13 @@ export function mediaInfo(src: string): MediaInfo | undefined {
   return entry && { width: entry[0], height: entry[1], version: entry[2] };
 }
 
+/** The address of a file under /assets with its version added (?v=...). The address changes whenever the file's content does,
+    so browsers can keep every file for a year (public/_headers) and still never show an old one. */
+export function assetUrl(src: string): string {
+  const info = mediaInfo(src);
+  return info ? `${src}?v=${info.version}` : src;
+}
+
 function cloudinary(kind: "image" | "video", src: string, version: string, width?: number) {
   const format = kind === "image" ? "f_avif,q_90:444" : "f_mp4,vc_h264,q_auto:best";
   return `https://res.cloudinary.com/${CLOUD}/${kind}/fetch/${format}${width ? `,w_${width},c_limit` : ""}/${site.url}${src}%3Fv=${version}`;
@@ -59,7 +66,8 @@ type Share = number | { base: number; sm?: number; md?: number };
     Pass { base, sm, md } when the share changes with the screen. Gaps are ignored; a slightly larger file is fine. */
 export function sizes(share: Share = 1): string {
   const s = typeof share === "number" ? { base: share } : share;
-  const sm = s.sm ?? s.base, md = s.md ?? sm;
+  const sm = s.sm ?? s.base,
+    md = s.md ?? sm;
   const of = (margin: number, f: number) => `calc((100vw - ${2 * margin}px) * ${+f.toFixed(4)})`;
   return [
     `(min-width: ${breakpoints.lg}px) ${Math.round(container * md)}px`,

@@ -13,7 +13,12 @@ export const story: Story = {
     ],
   },
   opener: [
-    { kind: "image", frame: "bleed", src: "/assets/soc/opener.jpg", alt: "The SOCRadar logo in white with its red radar arcs, on navy" },
+    {
+      kind: "image",
+      frame: "bleed",
+      src: "/assets/soc/opener.jpg",
+      alt: "The SOCRadar logo in white with its red radar arcs, on navy",
+    },
     { kind: "custom", node: <Marks /> },
   ],
   chapters: [
@@ -28,7 +33,13 @@ export const story: Story = {
           rows: [
             [
               { src: "/assets/soc/logo.png", alt: "The SOCRadar logo", ratio: 2.4, bg: "#FFFFFF", pad: "9% 12%" },
-              { src: "/assets/soc/brandmark.png", alt: "The SOCRadar brandmark: two red rings", ratio: 1, bg: "#FFFFFF", pad: "22%" },
+              {
+                src: "/assets/soc/brandmark.png",
+                alt: "The SOCRadar brandmark: two red rings",
+                ratio: 1,
+                bg: "#FFFFFF",
+                pad: "22%",
+              },
             ],
           ],
           caption: "The logo, and the radar on its own.",
@@ -51,13 +62,21 @@ export const story: Story = {
         {
           kind: "swatches",
           main: [{ hex: "#FF5462" }, { hex: "#424266" }],
-          scale: [{ hex: "#FF6E7A" }, { hex: "#FFE6E8" }, { hex: "#F5F5F7" }, { hex: "#D0D0D9" }, { hex: "#828299" }, { hex: "#606080" }],
+          scale: [
+            { hex: "#FF6E7A" },
+            { hex: "#FFE6E8" },
+            { hex: "#F5F5F7" },
+            { hex: "#D0D0D9" },
+            { hex: "#828299" },
+            { hex: "#606080" },
+          ],
           helpers: [
             { name: "ThreatFusion", hex: "#38FFF0" },
             { name: "RiskPrime", hex: "#AAFF4A" },
             { name: "AttackMapper", hex: "#FF72F0" },
           ],
-          caption: "The red of the signal and the navy of the name lead. Under them, their tints; set apart, the three product colors.",
+          caption:
+            "The red of the signal and the navy of the name lead. Under them, their tints; set apart, the three product colors.",
         },
         {
           kind: "specimens",
@@ -107,7 +126,10 @@ export const story: Story = {
                   { src: "/assets/soc/appicon-2.png", alt: "Application icon: a browser window with a shield" },
                   { src: "/assets/soc/appicon-3.png", alt: "Application icon: a browser window with a bug" },
                   { src: "/assets/soc/appicon-4.png", alt: "Application icon: a browser window with a cloud" },
-                  { src: "/assets/soc/appicon-5.png", alt: "Application icon: a browser window with a group of people" },
+                  {
+                    src: "/assets/soc/appicon-5.png",
+                    alt: "Application icon: a browser window with a group of people",
+                  },
                 ],
                 ratio: 4.5,
                 bg: "#FFFFFF",
@@ -219,11 +241,18 @@ export const story: Story = {
               alt: "A white paper on why to run a proof of value, two pages",
               pages: ["/assets/soc/docs/white-1.jpg", "/assets/soc/docs/white-2.jpg"],
             },
-            { alt: "The all-in-one solution brief, pages 4 and 9", pages: ["/assets/soc/docs/aio-4.jpg", "/assets/soc/docs/aio-9.jpg"] },
-            { alt: "A solution brief, two pages", pages: ["/assets/soc/docs/brief-1.jpg", "/assets/soc/docs/brief-2.jpg"] },
+            {
+              alt: "The all-in-one solution brief, pages 4 and 9",
+              pages: ["/assets/soc/docs/aio-4.jpg", "/assets/soc/docs/aio-9.jpg"],
+            },
+            {
+              alt: "A solution brief, two pages",
+              pages: ["/assets/soc/docs/brief-1.jpg", "/assets/soc/docs/brief-2.jpg"],
+            },
             { alt: "A case study, two pages", pages: ["/assets/soc/docs/case-1.jpg", "/assets/soc/docs/case-2.jpg"] },
           ],
-          caption: "A white paper on why to run a proof of value, then the all-in-one solution brief, a solution brief and a case study.",
+          caption:
+            "A white paper on why to run a proof of value, then the all-in-one solution brief, a solution brief and a case study.",
         },
       ],
     },

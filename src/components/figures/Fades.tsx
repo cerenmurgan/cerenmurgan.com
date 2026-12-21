@@ -14,7 +14,10 @@ interface Props {
     Still under reduced motion. */
 export function Fades({ columns, sets }: Props) {
   return (
-    <div className={row.row} style={{ "--columns": columns ?? `repeat(${sets.length}, minmax(0, 1fr))` } as React.CSSProperties}>
+    <div
+      className={row.row}
+      style={{ "--columns": columns ?? `repeat(${sets.length}, minmax(0, 1fr))` } as React.CSSProperties}
+    >
       {sets.map((set, i) => (
         <Fade key={set.pages[0]} {...set} delay={i * 300} share={1 / sets.length} />
       ))}

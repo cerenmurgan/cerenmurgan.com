@@ -34,9 +34,7 @@ export interface Swatch {
 
 /** One box in a row of boxes. `ratio` is width / height of the box; rows size their columns from it so heights match. */
 export type Box = { ratio: number; bg: string; pad?: string } & (
-  | { src: string; alt: string }
-  | { video: string; poster?: string; alt: string }
-  | { images: Picture[] }
+  { src: string; alt: string } | { video: string; poster?: string; alt: string } | { images: Picture[] }
 );
 
 export interface GridItem extends Picture {
@@ -51,47 +49,48 @@ export interface GridItem extends Picture {
 
 export type Post = { label: string; slides: string[] } | Picture;
 
-export type Figure = { caption?: string } & (
+export type Figure = { caption?: string } &
   /** one image. bleed: edge to edge in its card. padded: centred on a white card with whitespace.
       plain: straight on the page, no card (tall: a tall piece, kept within the screen's height) */
-  | { kind: "image"; frame: "bleed" | "padded" | "plain"; tall?: boolean; src: string; alt: string }
-  /** rows of boxes with equal heights */
-  | { kind: "boxes"; rows: Box[][] }
-  /** equal columns. set: a set of small pieces (social posts). padded: white cards with whitespace.
+  (
+    | { kind: "image"; frame: "bleed" | "padded" | "plain"; tall?: boolean; src: string; alt: string }
+    /** rows of boxes with equal heights */
+    | { kind: "boxes"; rows: Box[][] }
+    /** equal columns. set: a set of small pieces (social posts). padded: white cards with whitespace.
       cards: each piece on a card in its own color, name under it. pairs: stays two a row on phones */
-  | { kind: "grid"; columns: number; style?: "set" | "padded" | "cards" | "pairs"; items: GridItem[] }
-  /** square tiles (logo versions, app icons). wide: a square and a tile twice as wide */
-  | { kind: "tiles"; layout?: "wide"; tiles: (Picture & { bg: string; pad?: string; bleed?: boolean })[] }
-  | {
-      kind: "swatches";
-      main: Swatch[];
-      scale?: Swatch[];
-      helpers?: Swatch[];
-      gradients?: { name: string; from: string; to: string }[];
-    }
-  /** type specimens: always images. Each inner list is one row */
-  | { kind: "specimens"; rows: Picture[][] }
-  /** a screen recording in a light browser frame */
-  | { kind: "browser"; url: string; video: string; poster: string; alt: string; ratio?: string; bg?: string }
-  /** printed pages side by side, straight on the page */
-  | { kind: "row"; columns?: string; images: Picture[] }
-  /** documents side by side, each cross-fading through its pages */
-  | { kind: "fades"; columns?: string; sets: { alt: string; pages: string[] }[] }
-  /** wide banners, three a row */
-  | { kind: "banners"; images: Picture[] }
-  | { kind: "symbolRows"; rows: { label: string; symbols: { src: string; name: string; scale: number }[] }[] }
-  /** phone screens that scroll through their pages */
-  | { kind: "phones"; screens: Picture[] }
-  /** social posts on a dark stage */
-  | { kind: "posts"; account: { name: string; avatar: string }; posts: Post[] }
-  /** a square video beside a stack of images, ending on the same line */
-  | { kind: "videoWithImages"; video: string; poster: string; alt: string; images: Picture[] }
-  | { kind: "cardEnvelope"; cards: string[]; envelope: string; alt: string }
-  | { kind: "iconGrid"; icons: Picture[] }
-  | { kind: "beforeAfter"; items: (Picture & { label: string; ratio: number })[] }
-  /** a piece made for one work only (a mark animation, a wall). bare: the piece brings its own figure and caption */
-  | { kind: "custom"; node: ReactNode; bare?: boolean }
-);
+    | { kind: "grid"; columns: number; style?: "set" | "padded" | "cards" | "pairs"; items: GridItem[] }
+    /** square tiles (logo versions, app icons). wide: a square and a tile twice as wide */
+    | { kind: "tiles"; layout?: "wide"; tiles: (Picture & { bg: string; pad?: string; bleed?: boolean })[] }
+    | {
+        kind: "swatches";
+        main: Swatch[];
+        scale?: Swatch[];
+        helpers?: Swatch[];
+        gradients?: { name: string; from: string; to: string }[];
+      }
+    /** type specimens: always images. Each inner list is one row */
+    | { kind: "specimens"; rows: Picture[][] }
+    /** a screen recording in a light browser frame */
+    | { kind: "browser"; url: string; video: string; poster: string; alt: string; ratio?: string; bg?: string }
+    /** printed pages side by side, straight on the page */
+    | { kind: "row"; columns?: string; images: Picture[] }
+    /** documents side by side, each cross-fading through its pages */
+    | { kind: "fades"; columns?: string; sets: { alt: string; pages: string[] }[] }
+    /** wide banners, three a row */
+    | { kind: "banners"; images: Picture[] }
+    | { kind: "symbolRows"; rows: { label: string; symbols: { src: string; name: string; scale: number }[] }[] }
+    /** phone screens that scroll through their pages */
+    | { kind: "phones"; screens: Picture[] }
+    /** social posts on a dark stage */
+    | { kind: "posts"; account: { name: string; avatar: string }; posts: Post[] }
+    /** a square video beside a stack of images, ending on the same line */
+    | { kind: "videoWithImages"; video: string; poster: string; alt: string; images: Picture[] }
+    | { kind: "cardEnvelope"; cards: string[]; envelope: string; alt: string }
+    | { kind: "iconGrid"; icons: Picture[] }
+    | { kind: "beforeAfter"; items: (Picture & { label: string; ratio: number })[] }
+    /** a piece made for one work only (a mark animation, a wall). bare: the piece brings its own figure and caption */
+    | { kind: "custom"; node: ReactNode; bare?: boolean }
+  );
 
 export interface Chapter {
   /** the word in the nav and the tag above the headline */

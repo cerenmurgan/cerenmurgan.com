@@ -20,13 +20,27 @@
     grid-column: span 12;
     min-width: 0;
   }
-  .span-2 { grid-column: span 2; }
-  .span-3 { grid-column: span 3; }
-  .span-4 { grid-column: span 4; }
-  .span-6 { grid-column: span 6; }
-  .span-8 { grid-column: span 8; }
-  .span-9 { grid-column: span 9; }
-  .span-12 { grid-column: span 12; }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-3 {
+    grid-column: span 3;
+  }
+  .span-4 {
+    grid-column: span 4;
+  }
+  .span-6 {
+    grid-column: span 6;
+  }
+  .span-8 {
+    grid-column: span 8;
+  }
+  .span-9 {
+    grid-column: span 9;
+  }
+  .span-12 {
+    grid-column: span 12;
+  }
 
   /* equal columns, for sets of like things */
   .columns-1,
@@ -50,14 +64,30 @@
   .columns-8 > * {
     min-width: 0;
   }
-  .columns-1 { grid-template-columns: minmax(0, 1fr); }
-  .columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .columns-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .columns-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .columns-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .columns-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .columns-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .columns-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .columns-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .columns-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 
   /* a stack: things one under the other with one gap (set it with a gap-N class) */
   .stack {
@@ -76,35 +106,87 @@
   }
 
   @media (min-width: 640px) {
-    .sm\:span-3 { grid-column: span 3; }
-    .sm\:span-4 { grid-column: span 4; }
-    .sm\:span-6 { grid-column: span 6; }
-    .sm\:span-8 { grid-column: span 8; }
-    .sm\:span-12 { grid-column: span 12; }
-    .sm\:columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sm\:columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sm\:columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sm\:span-3 {
+      grid-column: span 3;
+    }
+    .sm\:span-4 {
+      grid-column: span 4;
+    }
+    .sm\:span-6 {
+      grid-column: span 6;
+    }
+    .sm\:span-8 {
+      grid-column: span 8;
+    }
+    .sm\:span-12 {
+      grid-column: span 12;
+    }
+    .sm\:columns-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:columns-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:columns-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
   @media (min-width: 768px) {
-    .md\:span-2 { grid-column: span 2; }
-    .md\:span-3 { grid-column: span 3; }
-    .md\:span-4 { grid-column: span 4; }
-    .md\:span-6 { grid-column: span 6; }
-    .md\:span-8 { grid-column: span 8; }
-    .md\:span-12 { grid-column: span 12; }
-    .md\:columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .md\:columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .md\:columns-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .md\:columns-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .md\:columns-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .md\:columns-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-    .md\:columns-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+    .md\:span-2 {
+      grid-column: span 2;
+    }
+    .md\:span-3 {
+      grid-column: span 3;
+    }
+    .md\:span-4 {
+      grid-column: span 4;
+    }
+    .md\:span-6 {
+      grid-column: span 6;
+    }
+    .md\:span-8 {
+      grid-column: span 8;
+    }
+    .md\:span-12 {
+      grid-column: span 12;
+    }
+    .md\:columns-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:columns-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .md\:columns-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .md\:columns-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .md\:columns-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .md\:columns-7 {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    .md\:columns-8 {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
   }
   @media (min-width: 1024px) {
-    .lg\:span-3 { grid-column: span 3; }
-    .lg\:span-4 { grid-column: span 4; }
-    .lg\:span-6 { grid-column: span 6; }
-    .lg\:span-8 { grid-column: span 8; }
-    .lg\:span-12 { grid-column: span 12; }
+    .lg\:span-3 {
+      grid-column: span 3;
+    }
+    .lg\:span-4 {
+      grid-column: span 4;
+    }
+    .lg\:span-6 {
+      grid-column: span 6;
+    }
+    .lg\:span-8 {
+      grid-column: span 8;
+    }
+    .lg\:span-12 {
+      grid-column: span 12;
+    }
   }
 }

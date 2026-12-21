@@ -4,7 +4,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const steps = [...readFileSync(join(root, "src/styles/tokens.css"), "utf8").matchAll(/--space-(\d+):/g)].map((m) => m[1]);
+const steps = [...readFileSync(join(root, "src/styles/tokens.css"), "utf8").matchAll(/--space-(\d+):/g)].map(
+  (m) => m[1],
+);
 const groups: [string, string[]][] = [
   ["gap", ["gap"]],
   ["m", ["margin"]],

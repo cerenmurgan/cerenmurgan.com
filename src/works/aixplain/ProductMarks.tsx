@@ -11,7 +11,11 @@ export function ProductMarks({ suite, note }: { suite: "legacy" | "new"; note: s
   return (
     <>
       <div className={`${styles.card} rounded-xl`}>
-        <ul className={cx(styles.row, styles[suite])} style={{ "--count": symbols.length } as React.CSSProperties} aria-label={title}>
+        <ul
+          className={cx(styles.row, styles[suite])}
+          style={{ "--count": symbols.length } as React.CSSProperties}
+          aria-label={title}
+        >
           {symbols.map((symbol) => (
             <li key={symbol.file} className="type-small weight-medium">
               <Image src={symbol.src} alt="" sizes="152px" />

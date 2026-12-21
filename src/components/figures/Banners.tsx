@@ -7,7 +7,12 @@ export function Banners({ images }: { images: Picture[] }) {
   return (
     <div className="columns-1 sm:columns-3 gap-4">
       {images.map((image) => (
-        <Image key={image.src} {...image} sizes={sizes({ base: 1, sm: 1 / 3 })} className="surface rounded-lg shadow-card" />
+        <Image
+          key={image.src}
+          {...image}
+          sizes={sizes({ base: 1, sm: 1 / 3 })}
+          className="surface rounded-lg shadow-card"
+        />
       ))}
     </div>
   );

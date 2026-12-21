@@ -10,7 +10,12 @@ export function Row({ columns, images }: { columns?: string; images: Picture[] }
   return (
     <div className={styles.row} style={{ "--columns": columns } as React.CSSProperties}>
       {images.map((image) => (
-        <Image key={image.src} {...image} sizes={sizes(1 / images.length)} className={cx(/\.png$/.test(image.src) && styles.cutout)} />
+        <Image
+          key={image.src}
+          {...image}
+          sizes={sizes(1 / images.length)}
+          className={cx(/\.png$/.test(image.src) && styles.cutout)}
+        />
       ))}
     </div>
   );

@@ -21,7 +21,6 @@ export function ThumbnailLoop() {
   const ref = useRef<HTMLDivElement>(null);
   const { at, leaving, next } = useCycler(ref, THUMBNAILS.length, 1300, 400);
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a click only steps a decorative loop forward
     <div ref={ref} className={`${styles.loop} rounded-xl clip`} onClick={next}>
       {THUMBNAILS.map((thumbnail, i) => (
         <Image key={thumbnail.src} {...thumbnail} className={cx(i === at && styles.on, i === leaving && styles.was)} />

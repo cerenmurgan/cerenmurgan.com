@@ -12,7 +12,8 @@ export function Footer() {
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const fit = () => {
-      const el = footer.current!, style = getComputedStyle(el);
+      const el = footer.current!,
+        style = getComputedStyle(el);
       const natural = content.current!.offsetHeight + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
       el.style.minHeight = Math.ceil(natural / CELL) * CELL + "px";
     };

@@ -20,7 +20,11 @@ export function Marks() {
   const { at, leaving, next } = useCycler(tile, PRODUCTS.length, 2400, 450);
   return (
     <MarkPair>
-      <MarkTile bg={BG} className={styles.radar} label="The O of SOCRadar sends out its radar arcs, the inner pair, then the outer pair">
+      <MarkTile
+        bg={BG}
+        className={styles.radar}
+        label="The O of SOCRadar sends out its radar arcs, the inner pair, then the outer pair"
+      >
         <svg viewBox="0 0 1022 1240" aria-hidden="true">
           <path d={SOC_RADAR.o} fill="#fff" />
           <path className={styles.inner} d={SOC_RADAR["inner-top"]} fill="#FF5462" />
@@ -30,24 +34,24 @@ export function Marks() {
         </svg>
       </MarkTile>
       <MarkTile
-          ref={tile}
-          bg={BG}
-          className={styles.products}
-          label={`The product icons: ${PRODUCTS.map((p) => p.name).join(", ")}`}
-          name={PRODUCTS[at].name}
-          tag={PRODUCTS[at].full}
-          onClick={next}
-        >
-          {PRODUCTS.map((p, i) => (
-            <Image
-              key={p.id}
-              src={`/assets/soc/anim/glyph-${p.id}.png`}
-              alt=""
-              load="eager"
-              sizes={sizes({ base: 1, md: 1 / 2 })}
-              className={cx(i === at && styles.on, i === leaving && styles.off)}
-            />
-          ))}
+        ref={tile}
+        bg={BG}
+        className={styles.products}
+        label={`The product icons: ${PRODUCTS.map((p) => p.name).join(", ")}`}
+        name={PRODUCTS[at].name}
+        tag={PRODUCTS[at].full}
+        onClick={next}
+      >
+        {PRODUCTS.map((p, i) => (
+          <Image
+            key={p.id}
+            src={`/assets/soc/anim/glyph-${p.id}.png`}
+            alt=""
+            load="eager"
+            sizes={sizes({ base: 1, md: 1 / 2 })}
+            className={cx(i === at && styles.on, i === leaving && styles.off)}
+          />
+        ))}
       </MarkTile>
     </MarkPair>
   );

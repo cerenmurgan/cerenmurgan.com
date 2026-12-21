@@ -19,11 +19,19 @@ export const story: Story = {
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },
       { label: "Years", value: ["2022–2026"] },
       { label: "Team", value: ["Three-person marketing team"] },
-      { label: "Scope", value: ["Brand guidelines, product brands, audiences, launches, social, print, templates, diagrams"] },
+      {
+        label: "Scope",
+        value: ["Brand guidelines, product brands, audiences, launches, social, print, templates, diagrams"],
+      },
     ],
   },
   opener: [
-    { kind: "image", frame: "bleed", src: "/assets/aix/logo-pill.jpg", alt: "The new aiXplain logo in its eight-color pill" },
+    {
+      kind: "image",
+      frame: "bleed",
+      src: "/assets/aix/logo-pill.jpg",
+      alt: "The new aiXplain logo in its eight-color pill",
+    },
     { kind: "custom", node: <SymbolCycler /> },
   ],
   chapters: [
@@ -34,7 +42,12 @@ export const story: Story = {
       text: "The identity I joined with went public in May 2023 with one mission: AI for everyone. Its eight colors stand for the whole range of people building with AI, from no-code builders to AI scientists, and the X stretches because the field never sits still. Ozan and I gave every color a job and every typeface a role, and I designed and built the first brand guidelines page.",
       figures: [
         { kind: "custom", node: <LogoVersions />, caption: "The logo and the brandmark in four versions. Dark leads." },
-        { kind: "image", frame: "bleed", src: "/assets/aix/logo-blueprint.jpg", alt: "The aiXplain logo on its construction grid" },
+        {
+          kind: "image",
+          frame: "bleed",
+          src: "/assets/aix/logo-blueprint.jpg",
+          alt: "The aiXplain logo on its construction grid",
+        },
         {
           kind: "custom",
           node: <Palette />,
@@ -50,7 +63,8 @@ export const story: Story = {
               { src: "/assets/aix/type/specimen-kufi.png", alt: "Noto Kufi Arabic specimen, Regular" },
             ],
           ],
-          caption: "Three typefaces, one job each: Gilroy for the brand, Inter for the interface and Noto Kufi Arabic for Arabic.",
+          caption:
+            "Three typefaces, one job each: Gilroy for the brand, Inter for the interface and Noto Kufi Arabic for Arabic.",
         },
       ],
     },
@@ -65,7 +79,10 @@ export const story: Story = {
           kind: "grid",
           columns: 3,
           items: [
-            { src: "/assets/aix/v3/wall-teaser.jpg", alt: "The aiXplain wallpaper: the logo in its pill, with the five marks" },
+            {
+              src: "/assets/aix/v3/wall-teaser.jpg",
+              alt: "The aiXplain wallpaper: the logo in its pill, with the five marks",
+            },
             {
               src: "/assets/aix/v3/wall-discover.jpg",
               alt: "Discover wallpaper: the mark over its product card, with one line on what it does",
@@ -87,16 +104,27 @@ export const story: Story = {
               alt: "Design wallpaper: the mark over its product card, with one line on what it does",
             },
           ],
-          caption: "Each product as a wallpaper: its mark and name in its color, a card from the product, one line on what it does.",
+          caption:
+            "Each product as a wallpaper: its mark and name in its color, a card from the product, one line on what it does.",
         },
         { kind: "custom", node: <ProductMarks suite="new" note="Every color in every symbol." /> },
         {
           kind: "boxes",
           rows: [
             [
-              { src: "/assets/aix/v3/pp-studio.jpg", alt: "The Studio cover: its symbol on the striped bars", ratio: 2, bg: "#1C2126" },
+              {
+                src: "/assets/aix/v3/pp-studio.jpg",
+                alt: "The Studio cover: its symbol on the striped bars",
+                ratio: 2,
+                bg: "#1C2126",
+              },
               { src: "/assets/aix/v3/pp-chat.jpg", alt: "The Chat cover on the striped bars", ratio: 2, bg: "#1C2126" },
-              { src: "/assets/aix/v3/pp-bel-esprit.jpg", alt: "The Bel Esprit cover on the striped bars", ratio: 2, bg: "#1C2126" },
+              {
+                src: "/assets/aix/v3/pp-bel-esprit.jpg",
+                alt: "The Bel Esprit cover on the striped bars",
+                ratio: 2,
+                bg: "#1C2126",
+              },
             ],
           ],
           caption: "When the products merged into Studio, the stripes became every product's cover.",
@@ -143,12 +171,18 @@ export const story: Story = {
         {
           kind: "banners",
           images: [
-            { src: "/assets/aix/v3/persona-hero-developers.jpg", alt: "The developer landing page hero: Turn your ideas into AI Agents" },
+            {
+              src: "/assets/aix/v3/persona-hero-developers.jpg",
+              alt: "The developer landing page hero: Turn your ideas into AI Agents",
+            },
             {
               src: "/assets/aix/v3/persona-hero-scientists.jpg",
               alt: "The AI scientist landing page hero: Build, diagnose, and scale your own AI systems",
             },
-            { src: "/assets/aix/v3/persona-hero-enterprise.jpg", alt: "The enterprise landing page hero: Don't miss the AI revolution" },
+            {
+              src: "/assets/aix/v3/persona-hero-enterprise.jpg",
+              alt: "The enterprise landing page hero: Don't miss the AI revolution",
+            },
           ],
           caption: "A landing page for each audience.",
         },
@@ -160,14 +194,26 @@ export const story: Story = {
               src: "/assets/aix/v3/persona-g1.jpg",
               alt: "Your AI solution, between high quality data, AI assets, agents, future-proofing, auto-deployment and experts on call",
             },
-            { src: "/assets/aix/v3/persona-g2.jpg", alt: "Benchmark: fastest, most accurate, cheapest and overall best" },
-            { src: "/assets/aix/v3/persona-g3.jpg", alt: "FineTune: your data trains a base model into a specialized new model" },
+            {
+              src: "/assets/aix/v3/persona-g2.jpg",
+              alt: "Benchmark: fastest, most accurate, cheapest and overall best",
+            },
+            {
+              src: "/assets/aix/v3/persona-g3.jpg",
+              alt: "FineTune: your data trains a base model into a specialized new model",
+            },
             {
               src: "/assets/aix/v3/persona-g4.jpg",
               alt: "A pipeline of three AI models: speech recognition, translation and voice cloning",
             },
-            { src: "/assets/aix/v3/persona-g5.jpg", alt: "The functions: speech recognition, translation, OCR, voice cloning and more" },
-            { src: "/assets/aix/v3/persona-g6.jpg", alt: "From idea to strategic plan, data updates, deployment and the next version" },
+            {
+              src: "/assets/aix/v3/persona-g5.jpg",
+              alt: "The functions: speech recognition, translation, OCR, voice cloning and more",
+            },
+            {
+              src: "/assets/aix/v3/persona-g6.jpg",
+              alt: "From idea to strategic plan, data updates, deployment and the next version",
+            },
           ],
           caption: "The product, explained the same way on every page.",
         },
@@ -185,12 +231,14 @@ export const story: Story = {
           video: "/assets/aix/launch/landing.mp4",
           poster: "/assets/aix/launch/landing-poster.jpg",
           alt: "Screen recording of the Studio landing page: the feature tabs play from Design to Monitor",
-          caption: "The Studio landing page as it ran, its tabs playing through Design, Browse, Connect, Govern, Deploy and Monitor.",
+          caption:
+            "The Studio landing page as it ran, its tabs playing through Design, Browse, Connect, Govern, Deploy and Monitor.",
         },
         {
           kind: "custom",
           node: <ProductHunt />,
-          caption: "Studio on Product Hunt. In the gallery, the brand colors label agents, models, tasks, integrations and tools.",
+          caption:
+            "Studio on Product Hunt. In the gallery, the brand colors label agents, models, tasks, integrations and tools.",
         },
         { kind: "custom", bare: true, node: <LoveLetter /> },
       ],
@@ -202,7 +250,11 @@ export const story: Story = {
       text: "I also ran aiXplain's social media, more than two thousand posts. More than 40 templates kept it in one piece: every kind of post had a frame of its own, so a set reads as a set and the whole feed still reads as one brand. The blog covers share one duotone and one brand color each, and the YouTube thumbnails share one layout with the X. On the blog and some of the posts, I worked with AI-generated imagery too.",
       figures: [
         { kind: "custom", node: <BlogWall />, caption: "One duotone, one brand color per cover, in color order." },
-        { kind: "custom", node: <ThumbnailLoop />, caption: "Tutorials, demos, a course, a podcast and a webinar, all on one layout." },
+        {
+          kind: "custom",
+          node: <ThumbnailLoop />,
+          caption: "Tutorials, demos, a course, a podcast and a webinar, all on one layout.",
+        },
         {
           kind: "posts",
           account: { name: "aiXplain", avatar: "/assets/aix/social/avatar.png" },
@@ -255,7 +307,10 @@ export const story: Story = {
           style: "set",
           items: [
             { src: "/assets/aix/v2/pain-competitivepressure.jpg", alt: "Don't fall behind in the AI race" },
-            { src: "/assets/aix/v2/pain-crossfunctionalmisalignment.jpg", alt: "Siloed teams silently kill your business" },
+            {
+              src: "/assets/aix/v2/pain-crossfunctionalmisalignment.jpg",
+              alt: "Siloed teams silently kill your business",
+            },
             { src: "/assets/aix/v2/pain-talentandcapacitygaps.jpg", alt: "Build with your team or ours" },
             { src: "/assets/aix/v2/pain-unclearroiandperformance.jpg", alt: "ROI isn't a black box anymore" },
           ],
@@ -316,10 +371,19 @@ export const story: Story = {
               src: "/assets/aix/v3/set-aoc-4.jpg",
               alt: "Agent O'Clock miniseries: build AI agents under 30 minutes, with its four speakers",
             },
-            { src: "/assets/aix/v3/set-aoc-s1.jpg", alt: "Session 1 invite: Kickoff, build your first AI agent, with Sonam" },
+            {
+              src: "/assets/aix/v3/set-aoc-s1.jpg",
+              alt: "Session 1 invite: Kickoff, build your first AI agent, with Sonam",
+            },
             { src: "/assets/aix/v3/set-aoc-s2.jpg", alt: "Session 2 invite: Building a RAG-based agent, with Asma" },
-            { src: "/assets/aix/v3/set-aoc-s3.jpg", alt: "Session 3 invite: Building a lead generation agent, with Zaina" },
-            { src: "/assets/aix/v3/set-aoc-s4.jpg", alt: "Session 4 invite: Building a stock market tracker agent, with João" },
+            {
+              src: "/assets/aix/v3/set-aoc-s3.jpg",
+              alt: "Session 3 invite: Building a lead generation agent, with Zaina",
+            },
+            {
+              src: "/assets/aix/v3/set-aoc-s4.jpg",
+              alt: "Session 4 invite: Building a stock market tracker agent, with João",
+            },
           ],
           caption: "Agent O'Clock, the webinar miniseries: the series post, then one invite per session and speaker.",
         },
@@ -499,7 +563,12 @@ export const story: Story = {
                 ratio: 1.0013,
                 bg: "#1C2126",
               },
-              { src: "/assets/aix/v3/desk-right.jpg", alt: "Reception desk, right panel: Bel Esprit", ratio: 0.3251, bg: "#1C2126" },
+              {
+                src: "/assets/aix/v3/desk-right.jpg",
+                alt: "Reception desk, right panel: Bel Esprit",
+                ratio: 0.3251,
+                bg: "#1C2126",
+              },
             ],
           ],
           caption: "The reception desk, in three panels.",
@@ -512,14 +581,24 @@ export const story: Story = {
               { src: "/assets/aix/v3/card-back.jpg", alt: "Business card, back", ratio: 1.75, bg: "#1C2126" },
             ],
             [
-              { src: "/assets/aix/v3/brochure-1.jpg", alt: "The brochure: aiXplain yourself, we are hiring", ratio: 0.7727, bg: "#1C2126" },
+              {
+                src: "/assets/aix/v3/brochure-1.jpg",
+                alt: "The brochure: aiXplain yourself, we are hiring",
+                ratio: 0.7727,
+                bg: "#1C2126",
+              },
               {
                 src: "/assets/aix/v3/stickers.jpg",
                 alt: "The sticker set: the product symbols around the X",
                 ratio: 0.6667,
                 bg: "#1C2126",
               },
-              { src: "/assets/aix/v3/tshirt.png", alt: "The Bel Esprit T-shirt in light and dark", ratio: 0.8333, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v3/tshirt.png",
+                alt: "The Bel Esprit T-shirt in light and dark",
+                ratio: 0.8333,
+                bg: "#FFFFFF",
+              },
             ],
           ],
           caption: "Business cards, a brochure, stickers and a T-shirt.",
@@ -584,12 +663,32 @@ export const story: Story = {
           kind: "boxes",
           rows: [
             [
-              { src: "/assets/aix/v3/wf-ea-dark.jpg", alt: "Executive Assistant Agent workflow, dark", ratio: 1.6667, bg: "#1C2126" },
-              { src: "/assets/aix/v3/wf-ea-light.jpg", alt: "Executive Assistant Agent workflow, light", ratio: 1.6667, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v3/wf-ea-dark.jpg",
+                alt: "Executive Assistant Agent workflow, dark",
+                ratio: 1.6667,
+                bg: "#1C2126",
+              },
+              {
+                src: "/assets/aix/v3/wf-ea-light.jpg",
+                alt: "Executive Assistant Agent workflow, light",
+                ratio: 1.6667,
+                bg: "#FFFFFF",
+              },
             ],
             [
-              { src: "/assets/aix/v3/wf-ir-dark.jpg", alt: "Invoice Reconciler Agent workflow, dark", ratio: 2.7481, bg: "#1C2126" },
-              { src: "/assets/aix/v3/wf-ir-light.jpg", alt: "Invoice Reconciler Agent workflow, light", ratio: 2.7481, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v3/wf-ir-dark.jpg",
+                alt: "Invoice Reconciler Agent workflow, dark",
+                ratio: 2.7481,
+                bg: "#1C2126",
+              },
+              {
+                src: "/assets/aix/v3/wf-ir-light.jpg",
+                alt: "Invoice Reconciler Agent workflow, light",
+                ratio: 2.7481,
+                bg: "#FFFFFF",
+              },
             ],
           ],
           caption: "Every workflow in dark and in light.",
@@ -653,9 +752,19 @@ export const story: Story = {
           kind: "boxes",
           rows: [
             [
-              { src: "/assets/aix/v3/rfp-infographic.jpg", alt: "The RFP Streamliner infographic", ratio: 0.5224, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v3/rfp-infographic.jpg",
+                alt: "The RFP Streamliner infographic",
+                ratio: 0.5224,
+                bg: "#FFFFFF",
+              },
               { src: "/assets/aix/v3/rfp-post-10.jpg", alt: "RFP Streamliner: how it works", ratio: 1, bg: "#FFFFFF" },
-              { src: "/assets/aix/v3/rfp-post-12.jpg", alt: "RFP Streamliner: built for teams with bigger goals", ratio: 1, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v3/rfp-post-12.jpg",
+                alt: "RFP Streamliner: built for teams with bigger goals",
+                ratio: 1,
+                bg: "#FFFFFF",
+              },
             ],
           ],
           caption: "The crowd again, on the infographic and the posts.",
@@ -670,7 +779,12 @@ export const story: Story = {
                 ratio: 1,
                 bg: "#1C2126",
               },
-              { src: "/assets/aix/v3/voice-ad-wide.jpg", alt: "Clone Your Voice: English to French", ratio: 2, bg: "#1C2126" },
+              {
+                src: "/assets/aix/v3/voice-ad-wide.jpg",
+                alt: "Clone Your Voice: English to French",
+                ratio: 2,
+                bg: "#1C2126",
+              },
             ],
           ],
           caption: "Voice Translation: one microphone, square and wide.",
@@ -679,16 +793,56 @@ export const story: Story = {
           kind: "boxes",
           rows: [
             [
-              { src: "/assets/aix/v2/chat-store-1.jpg", alt: "aiXplain Chat App Store screen 1", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-2.jpg", alt: "aiXplain Chat App Store screen 2", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-3.jpg", alt: "aiXplain Chat App Store screen 3", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-4.jpg", alt: "aiXplain Chat App Store screen 4", ratio: 0.4614, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v2/chat-store-1.jpg",
+                alt: "aiXplain Chat App Store screen 1",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-2.jpg",
+                alt: "aiXplain Chat App Store screen 2",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-3.jpg",
+                alt: "aiXplain Chat App Store screen 3",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-4.jpg",
+                alt: "aiXplain Chat App Store screen 4",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
             ],
             [
-              { src: "/assets/aix/v2/chat-store-5.jpg", alt: "aiXplain Chat App Store screen 5", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-6.jpg", alt: "aiXplain Chat App Store screen 6", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-7.jpg", alt: "aiXplain Chat App Store screen 7", ratio: 0.4614, bg: "#FFFFFF" },
-              { src: "/assets/aix/v2/chat-store-8.jpg", alt: "aiXplain Chat App Store screen 8", ratio: 0.4614, bg: "#FFFFFF" },
+              {
+                src: "/assets/aix/v2/chat-store-5.jpg",
+                alt: "aiXplain Chat App Store screen 5",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-6.jpg",
+                alt: "aiXplain Chat App Store screen 6",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-7.jpg",
+                alt: "aiXplain Chat App Store screen 7",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
+              {
+                src: "/assets/aix/v2/chat-store-8.jpg",
+                alt: "aiXplain Chat App Store screen 8",
+                ratio: 0.4614,
+                bg: "#FFFFFF",
+              },
             ],
           ],
           caption: "Chat on the App Store: one brand color per screen, eight screens.",
@@ -702,7 +856,10 @@ export const story: Story = {
       text: "The result that matters most has no number: teams outside design shipped decks and docs from my templates without a designer.",
       figures: [],
       stats: [
-        { value: "3", label: "launches as the marketing team's only designer: Studio, RFP Streamliner and Voice Translation" },
+        {
+          value: "3",
+          label: "launches as the marketing team's only designer: Studio, RFP Streamliner and Voice Translation",
+        },
         {
           value: "~2,000",
           spoken: "About 2,000",
@@ -720,7 +877,10 @@ export const story: Story = {
           label: "Credit",
           text: "Campaigns and social media are my own. The rest of the brand and its materials were shared work with Ozan İlbey, who led the aiXplain brand.",
         },
-        { label: "Note", text: "aiXplain has a new brand now. I left in April 2026, and this page shows the system as it ran." },
+        {
+          label: "Note",
+          text: "aiXplain has a new brand now. I left in April 2026, and this page shows the system as it ran.",
+        },
       ],
     },
   ],
