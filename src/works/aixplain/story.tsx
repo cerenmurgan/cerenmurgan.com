@@ -875,7 +875,7 @@ export const story: Story = {
         { label: "Tools", text: "Sketch, Figma, Google Slides and Docs, Gamma, WordPress" },
         {
           label: "Credit",
-          text: "Campaigns and social media are my own. The rest of the brand and its materials were shared work with Ozan İlbey, who led the aiXplain brand.",
+          text: "Campaigns and social media are my own. The rest of the brand and its materials were shared work with Ozan, who led the aiXplain brand.",
         },
         {
           label: "Note",

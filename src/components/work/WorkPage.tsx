@@ -1,5 +1,6 @@
 import { Figures } from "~/components/figures/Figure";
 import type { WorkHandle } from "~/components/site/Nav";
+import { Prose } from "~/components/site/Prose";
 import type { Chapter as ChapterData, Story } from "~/content/types";
 import { works } from "~/content/works";
 import { pageMeta } from "~/lib/meta";
@@ -40,7 +41,9 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
     <article className="container">
       <header>
         <h1 className="type-display mb-title">{story.hero.title}</h1>
-        <p className="type-lede">{story.hero.lede}</p>
+        <p className="type-lede">
+          <Prose>{story.hero.lede}</Prose>
+        </p>
         <dl className={`${styles.meta} grid`}>
           {story.hero.meta.map((item) => (
             <div key={item.label}>
@@ -83,7 +86,11 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
           </h2>
         </Lit>
       </hgroup>
-      {chapter.text && <p className="type-body-lg">{chapter.text}</p>}
+      {chapter.text && (
+        <p className="type-body-lg">
+          <Prose>{chapter.text}</Prose>
+        </p>
+      )}
       {chapter.figures.length > 0 && <Figures figures={chapter.figures} className="mt-figures" />}
 
       {chapter.stats && (
@@ -108,7 +115,9 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
       {chapter.after && (
         <div className="mt-12">
           <h3 className="type-small weight-medium text-weak mb-2">{chapter.after.title}</h3>
-          <p className="type-body-lg">{chapter.after.text}</p>
+          <p className="type-body-lg">
+            <Prose>{chapter.after.text}</Prose>
+          </p>
         </div>
       )}
       {colophon.length > 0 && (
@@ -116,7 +125,9 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
           {colophon.map((item) => (
             <div key={item.label}>
               <dt className="text-weak">{item.label}</dt>
-              <dd>{item.text}</dd>
+              <dd>
+                <Prose>{item.text}</Prose>
+              </dd>
             </div>
           ))}
         </dl>

@@ -1,5 +1,6 @@
 // The site's breakpoints, in px (min-width). The same list is at the top of src/styles/tokens.css.
-export const breakpoints = { sm: 640, md: 768, lg: 1024, xl: 1280, "2xl": 1536 } as const;
+// The column is 960px at most, so nothing changes above 1024px (Ceren, Dec 21).
+export const breakpoints = { sm: 640, md: 768, lg: 1024 } as const;
 
 /** The column's full width, and the page margin at each breakpoint (see --container and --page-margin). */
 export const container = 960;

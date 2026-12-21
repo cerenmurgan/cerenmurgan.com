@@ -2,6 +2,7 @@
 // It is for Ceren and Claude (not linked from the site, hidden from search engines). When a token, a class or a component
 // is added or changed, this page should show it.
 import { Figure } from "~/components/figures/Figure";
+import { Prose } from "~/components/site/Prose";
 import { WorkGrid } from "~/components/work/WorkGrid";
 import type { Figure as FigureData } from "~/content/types";
 import { works } from "~/content/works";
@@ -131,7 +132,7 @@ export default function Styleguide() {
 
       <Part
         title="Breakpoints"
-        note="The layout changes at five widths. A class with a prefix applies from that width up: sm:columns-2, md:span-6, lg:span-4."
+        note="The layout changes at three widths. The column is 960px at most, so nothing changes above 1024px. A class with a prefix applies from that width up: sm:columns-2, md:span-6, lg:span-4."
       >
         <dl className={`${styles.table} type-small`}>
           {Object.entries(breakpoints).map(([name, px]) => (
@@ -259,6 +260,9 @@ export default function Styleguide() {
               <a className="link" href="#top">
                 Read the love letter
               </a>
+            </p>
+            <p className="type-body">
+              <Prose>A name from src/content/people.ts becomes a link by itself (the Prose component): Ozan.</Prose>
             </p>
           </div>
         </div>

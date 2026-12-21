@@ -3,12 +3,10 @@
    inside illustrations (mark animations, mockups), which is drawn in its own units.
 
    Breakpoints (min-width, mobile first). CSS can't read a variable inside @media, so the numbers are
-   written out where they are used. Use only these five:
+   written out where they are used. Use only these three:
      sm   640px   large phones, small tablets
      md   768px   tablets
-     lg  1024px   laptops (the column reaches its full 960px here)
-     xl  1280px   desktops
-     2xl 1536px   large desktops
+     lg  1024px   laptops and up: the column reaches its full 960px here, and nothing changes above it
    The same list is in src/lib/breakpoints.ts for the code. */
 @layer tokens {
   :root {
@@ -17,7 +15,7 @@
     --color-surface: #ffffff; /* cards, the nav pill, the footer */
     --color-ink: #18181b; /* headings, strong text */
     --color-text: #3f3f46; /* body text */
-    --color-text-weak: #71717a; /* captions, meta */
+    --color-text-weak: #6c6c75; /* captions, meta. 4.7:1 on the page grey, so small text passes the contrast line (4.5:1) */
     --color-faint: #d4d4d8; /* separators inside text */
     --color-line: #e4e4e7; /* hairlines */
     --color-cyan: hsl(180 100% 45%); /* link underline */

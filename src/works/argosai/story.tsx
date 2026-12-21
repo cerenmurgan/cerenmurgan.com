@@ -203,5 +203,5 @@ export const story: Story = {
       ],
     },
   ],
-  credit: "In collaboration with Ozan İlbey.",
+  credit: "In collaboration with Ozan.",
 };

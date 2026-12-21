@@ -32,11 +32,13 @@ When Ceren gives a new standing rule or a new fact about herself or her work, ad
 ## Standing rules (short list; the full list is `_resources/RULES.md`)
 
 - Do exactly the change she asked for. No extra changes, no taste decisions on her behalf.
-- Check visual changes yourself before saying it's done: at 1280 px and 390 px always, and at 640, 768, 1024 and 1536 px when the layout is touched.
+- Check visual changes yourself before saying it's done: at 1280 px and 390 px always, and at 640, 768 and 1024 px when the layout is touched.
 - Write to her in plain, short sentences. Say what changed, not how.
-- **Use the system (Ceren, 2026-12-21).** No raw sizes, colors or radii in components: use the tokens and the classes. Only the five breakpoints (640, 768, 1024, 1280, 1536). If a value isn't on a scale, pick the nearest step or ask her; say what a new value is based on. The measured geometry inside illustrations (mark animations, mockups, walls) is the one exception.
+- **Use the system (Ceren, 2026-12-21).** No raw sizes, colors or radii in components: use the tokens and the classes. Only the three breakpoints (640, 768, 1024): the column is 960 px at most, so nothing changes above 1024 (Ceren, 2026-12-21). If a value isn't on a scale, pick the nearest step or ask her; say what a new value is based on. The measured geometry inside illustrations (mark animations, mockups, walls) is the one exception.
 - **A repeating element is a component.** Before writing markup, look for the component; if something repeats and has none, make one.
 - **Semantic, minimal HTML (Ceren, 2026-12-21).** The right element for the job; no wrapper that exists only for styling when the element itself can carry the style.
 - When a token, a class or a component is added or changed, the style guide page (`src/routes/styleguide.tsx`) shows it.
+- Ozan's mentions are a link to `https://ozanilbey.com` with `title="Ozan Ilbey Yilmaz"`; the visible text is "Ozan" (Ceren, 2026-12-21). `src/content/people.ts` and the `Prose` component do this for any text in a story.
+- Brand cards keep their colors and the section tags stay faint, even where contrast is low (Ceren, 2026-12-21). Captions and other small grey text must pass the contrast line.
 - Hosting must stay free. Every push to `main` deploys the site (see `DEPLOY.md`).
 - Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository. If Cloudinary fails, the page falls back to the original files (Ceren, 2026-12-21: "there is no need to risk it"). How it works: `src/lib/media.ts`, and `DEPLOY.md`.
