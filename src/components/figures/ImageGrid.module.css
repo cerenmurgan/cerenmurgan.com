@@ -9,11 +9,17 @@
     height: 100%;
     object-fit: cover;
   }
-  /* each name sits 12px under its own image; rows are further apart, so a name clearly belongs to the image above it (Ceren, Dec 16) */
+  /* a named piece: its name sits 12px under it, centred, on a line of its own, with the detail on the next line
+     (Ceren, Dec 21: every label the same). Rows are further apart, so a name clearly belongs to the image above it */
   .item {
     display: grid;
     align-content: start;
+    justify-items: center;
     gap: var(--space-3);
+    text-align: center;
+  }
+  .item b {
+    display: block;
   }
   .named {
     row-gap: var(--space-10);
@@ -31,21 +37,14 @@
     padding: 6%;
     background: var(--color-surface);
   }
-  /* several pieces, each on a card in its own color, its name and full name centred under it */
+  /* several pieces, each on a card in its own color */
   .cards {
     gap: var(--space-3);
-  }
-  .cards .item {
-    justify-items: center;
-    text-align: center;
   }
   .cards img {
     aspect-ratio: 1;
     padding: 22%;
     object-fit: contain;
-  }
-  .cards b {
-    display: block;
   }
 
   /* several columns on a phone: a tighter gap and smaller corners */

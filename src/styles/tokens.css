@@ -63,6 +63,7 @@
     --stage-pad: var(--space-6); /* the padding of a stage: a colored ground with pieces on it */
     --frame-pad: var(--space-8); /* the whitespace around a piece centred on a card */
     --set-gap: var(--space-2); /* between the small pieces of a set */
+    --chip-tall: var(--space-40); /* the height of a tall color bar: what aiXplain's eight need for their jobs */
 
     /* ---------- type ---------- */
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -21,6 +21,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* the value is quieter than the name (Ceren, Dec 21) */
+  .chip span {
+    opacity: 0.75;
+  }
+  /* the first set of a block is tall (Ceren, Dec 21); the words stay at the top */
+  .swatches > ul:first-child > .chip {
+    min-height: var(--chip-tall);
+  }
   .outlined {
     box-shadow: inset 0 0 0 1px var(--color-line);
   }

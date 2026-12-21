@@ -1,15 +1,9 @@
+/* aiXplain's color rows. The rows themselves (grid, gaps, the tall first set) come from ColorRows in Swatches;
+   here is only what is aiXplain's own: how many chips a row holds (--n), the jobs, the loop, the upright scale. */
 @layer components {
-  .palette {
-    display: grid;
-    gap: var(--space-5);
-  }
-  .palette ul {
-    display: grid;
-    gap: var(--space-2);
-  }
   /* four a row; two a row on phones */
   .four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --n: 2;
   }
   /* the color's jobs sit at the bottom of the chip, with a margin kept above them (Ceren, Dec 21) */
   .jobs {
@@ -23,7 +17,7 @@
   }
   /* phones: seven chips are too narrow for a value set across, so the scale's values stand upright */
   .scale {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    --n: 7;
   }
   .scale li {
     align-items: center;
@@ -35,11 +29,8 @@
   }
 
   @media (min-width: 768px) {
-    .palette {
-      gap: var(--space-8);
-    }
     .four {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      --n: 4;
     }
     .loop li:nth-child(8) {
       order: 1;

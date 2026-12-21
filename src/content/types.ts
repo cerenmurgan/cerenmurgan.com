@@ -30,6 +30,8 @@ export interface Picture {
 export interface Swatch {
   hex: string;
   name?: string;
+  /** the words on this color are white, whatever its lightness (otherwise: white on dark colors, dark on light ones) */
+  white?: boolean;
 }
 
 /** One box in a row of boxes. `ratio` is width / height of the box; rows size their columns from it so heights match. */

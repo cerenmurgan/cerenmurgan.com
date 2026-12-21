@@ -51,26 +51,41 @@ export function Chip({ name, value, background, tone, color, children, className
   );
 }
 
-/** A brand's colors: the main colors large, then an optional scale, helper colors and gradients. */
+/* a color from a story, as a chip */
+const chip = (s: Swatch) => ({
+  name: s.name,
+  value: s.hex,
+  background: s.hex,
+  tone: s.hex,
+  color: s.white ? "#fff" : undefined,
+});
+
+/** A block of color rows. Its first set of colors is tall by itself (Ceren, Dec 21): the leading colors of a brand
+    get tall bars, every row after them is as tall as its words. Put the rows (lists of Chips) inside it. */
+export function ColorRows({ children }: { children: React.ReactNode }) {
+  return <div className={`${styles.swatches} type-caption tabular`}>{children}</div>;
+}
+
+/** A brand's colors: the main colors lead (tall), then an optional scale, helper colors and gradients. */
 export function Swatches({ main, scale, helpers, gradients }: Props) {
   return (
-    <div className={`${styles.swatches} type-caption tabular`}>
+    <ColorRows>
       <ul className={styles.main} style={{ "--n": main.length } as React.CSSProperties}>
         {main.map((s) => (
-          <Chip key={s.hex + s.name} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
+          <Chip key={s.hex + s.name} {...chip(s)} />
         ))}
       </ul>
       {scale && (
         <ul className={styles.scale} style={{ "--n": scale.length } as React.CSSProperties}>
           {scale.map((s) => (
-            <Chip key={s.hex} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
+            <Chip key={s.hex + s.name} {...chip(s)} />
           ))}
         </ul>
       )}
       {helpers && (
         <ul className={styles.helpers} style={{ "--n": helpers.length } as React.CSSProperties}>
           {helpers.map((s) => (
-            <Chip key={s.hex + s.name} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
+            <Chip key={s.hex + s.name} {...chip(s)} />
           ))}
         </ul>
       )}
@@ -90,6 +105,6 @@ export function Swatches({ main, scale, helpers, gradients }: Props) {
           ))}
         </ul>
       )}
-    </div>
+    </ColorRows>
   );
 }

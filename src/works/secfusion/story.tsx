@@ -65,7 +65,12 @@ export const story: Story = {
             { hex: "#242628" },
             { hex: "#18191B" },
           ],
-          helpers: [{ hex: "#0095FF" }, { hex: "#17CF63" }, { hex: "#FFB31A" }, { hex: "#FF2000" }],
+          helpers: [
+            { hex: "#0095FF", white: true },
+            { hex: "#17CF63", white: true },
+            { hex: "#FFB31A", white: true },
+            { hex: "#FF2000", white: true },
+          ],
           caption:
             "The two colors of the logo lead: the red of sec and the grey of fusion. Under them, the tints and neutrals; set apart, the helper colors.",
         },

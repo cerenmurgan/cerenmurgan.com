@@ -47,7 +47,7 @@ export const story: Story = {
         {
           kind: "swatches",
           main: [
-            { name: "Acid", hex: "#BFFF23" },
+            { name: "Acid", hex: "#BFFF23", white: true },
             { name: "Dark", hex: "#212325" },
             { name: "Light", hex: "#FFFFFF" },
           ],

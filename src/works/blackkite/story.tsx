@@ -83,7 +83,7 @@ export const story: Story = {
         {
           kind: "swatches",
           main: [
-            { name: "Green", hex: "#3DCC77" },
+            { name: "Green", hex: "#3DCC77", white: true },
             { name: "Light", hex: "#E6E6E6" },
           ],
           scale: [
@@ -97,11 +97,11 @@ export const story: Story = {
             { hex: "#FFFFFF" },
           ],
           helpers: [
-            { name: "A", hex: "#208541" },
-            { name: "B", hex: "#73AE42" },
-            { name: "C", hex: "#FBB415" },
-            { name: "D", hex: "#D14527" },
-            { name: "F", hex: "#800F15" },
+            { name: "A", hex: "#208541", white: true },
+            { name: "B", hex: "#73AE42", white: true },
+            { name: "C", hex: "#FBB415", white: true },
+            { name: "D", hex: "#D14527", white: true },
+            { name: "F", hex: "#800F15", white: true },
           ],
           caption:
             "Green and light, the colors of the logo on its usual dark ground. Under them, the neutrals from dark to light: the logo's dark, the website's two greys, three steps between, the logo's light and the white of the text. Then one color for each grade.",

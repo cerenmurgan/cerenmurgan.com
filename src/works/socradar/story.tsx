@@ -71,9 +71,9 @@ export const story: Story = {
             { hex: "#606080" },
           ],
           helpers: [
-            { name: "ThreatFusion", hex: "#38FFF0" },
-            { name: "RiskPrime", hex: "#AAFF4A" },
-            { name: "AttackMapper", hex: "#FF72F0" },
+            { name: "ThreatFusion", hex: "#38FFF0", white: true },
+            { name: "RiskPrime", hex: "#AAFF4A", white: true },
+            { name: "AttackMapper", hex: "#FF72F0", white: true },
           ],
           caption:
             "The red of the signal and the navy of the name lead. Under them, their tints; set apart, the three product colors.",
