@@ -56,7 +56,7 @@ export const works: Work[] = [
   {
     id: "go4",
     name: "GO4",
-    summary: "Pilates studio",
+    summary: "Pilates + workout studio",
     info: "Identity and socials",
     years: "2020–2022",
     card: { bg: "#BFFF23", logo: "/assets/go4/logo-white.svg", logoWidth: 40, logoIsWhite: true },

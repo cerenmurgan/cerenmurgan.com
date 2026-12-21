@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Making cyber risk readable",
+    title: "Making cyber risk readable.",
     lede: "Black Kite rates the cyber risk of companies and their vendors from the outside, the way an attacker would see them, and gives each one a letter grade from A to F. I joined in November 2020 as its only designer, when the company was still called NormShield, and stayed through its rebrand to Black Kite. My job was to carry the brand into everything the company published: the website, the reports, the icons, the diagrams and the charts.",
     meta: [
       { label: "Role", value: ["Marketing Designer"] },
@@ -97,6 +97,7 @@ export const story: Story = {
                 { name: "Grade D", hex: "#D14527" },
                 { name: "Grade F", hex: "#800F15" },
               ],
+              isPushed: true,
               labels: "white",
             },
             {

@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "performance and energy, one studio.",
+    title: "Performance and energy, one studio.",
     lede: "GO4, short for GO4Pilates, is a Pilates studio. Its colors had to carry performance and energy, and its face is the studio's owner, Gulcin Ozbay, whom I drew by hand.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },

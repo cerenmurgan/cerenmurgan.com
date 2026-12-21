@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Selling a worry nobody had yet",
+    title: "Selling a worry nobody had yet.",
     lede: "SOCRadar sold cyber threat intelligence to enterprises that first had to be convinced they had an attack surface worth worrying about. When I joined as its marketing designer, it had an unrefined logo, no website and no brand. We redesigned the logo, built the identity from scratch and turned three products into one family. I carried it onto every page of the first website and into every whitepaper and report.",
     meta: [
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },
@@ -65,7 +65,7 @@ export const story: Story = {
             {
               colors: [
                 { name: "Signal red", hex: "#FF5462" },
-                { name: "Trust blue", hex: "#424266" },
+                { name: "Surface blue", hex: "#424266" },
               ],
             },
             {

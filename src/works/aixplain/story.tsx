@@ -43,12 +43,6 @@ export const story: Story = {
       figures: [
         { kind: "custom", node: <LogoVersions />, caption: "The logo and the brandmark in four versions. Dark leads." },
         {
-          kind: "image",
-          frame: "bleed",
-          src: "/assets/aix/logo-blueprint.jpg",
-          alt: "The aiXplain logo on its construction grid",
-        },
-        {
           kind: "colors",
           rows: colorRows,
           caption:

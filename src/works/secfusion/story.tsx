@@ -74,7 +74,12 @@ export const story: Story = {
               ],
             },
             {
-              colors: [{ hex: "#0095FF" }, { hex: "#17CF63" }, { hex: "#FFB31A" }, { hex: "#FF2000" }],
+              colors: [
+                { name: "Information", hex: "#0095FF" },
+                { name: "Success", hex: "#17CF63" },
+                { name: "Warning", hex: "#FFB31A" },
+                { name: "Error", hex: "#FF2000" },
+              ],
               isPushed: true,
               labels: "white",
             },

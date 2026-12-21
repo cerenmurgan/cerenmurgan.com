@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "The eye that never sleeps",
+    title: "The eye that never sleeps.",
     lede: "ArgosAI watches airport airsides with AI-powered cameras, looking for foreign objects and irregularities. It had a few very large customers, major-city airports, and no real brand or website. As a freelance brand designer, I worked with Ozan on the identity and the product family, and the identity carried into the website.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
