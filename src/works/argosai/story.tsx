@@ -35,7 +35,12 @@ export const story: Story = {
         {
           kind: "colors",
           rows: [
-            { colors: [{ hex: "#1A1A1A" }, { hex: "#FFFFFF" }] },
+            {
+              colors: [
+                { name: "Zero", hex: "#1A1A1A" },
+                { name: "One", hex: "#FFFFFF" },
+              ],
+            },
             {
               colors: [
                 { name: "A-CAM", gradient: ["#4D5EFF", "#4D8CFF"] },

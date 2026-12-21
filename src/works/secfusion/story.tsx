@@ -55,7 +55,12 @@ export const story: Story = {
         {
           kind: "colors",
           rows: [
-            { colors: [{ hex: "#FF2000" }, { hex: "#797D86" }] },
+            {
+              colors: [
+                { name: "Alert red", hex: "#FF2000" },
+                { name: "Quiet gray", hex: "#797D86" },
+              ],
+            },
             {
               colors: [
                 { hex: "#FF7A66" },

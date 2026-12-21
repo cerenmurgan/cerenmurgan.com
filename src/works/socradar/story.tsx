@@ -62,7 +62,12 @@ export const story: Story = {
         {
           kind: "colors",
           rows: [
-            { colors: [{ hex: "#FF5462" }, { hex: "#424266" }] },
+            {
+              colors: [
+                { name: "Signal red", hex: "#FF5462" },
+                { name: "Trust blue", hex: "#424266" },
+              ],
+            },
             {
               colors: [
                 { hex: "#FF6E7A" },

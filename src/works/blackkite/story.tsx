@@ -86,16 +86,16 @@ export const story: Story = {
             {
               colors: [
                 { name: "Green", hex: "#3DCC77", label: "white" },
-                { name: "Light", hex: "#E6E6E6" },
+                { name: "Base", hex: "#E6E6E6" },
               ],
             },
             {
               colors: [
-                { name: "A", hex: "#208541" },
-                { name: "B", hex: "#73AE42" },
-                { name: "C", hex: "#FBB415" },
-                { name: "D", hex: "#D14527" },
-                { name: "F", hex: "#800F15" },
+                { name: "Grade A", hex: "#208541" },
+                { name: "Grade B", hex: "#73AE42" },
+                { name: "Grade C", hex: "#FBB415" },
+                { name: "Grade D", hex: "#D14527" },
+                { name: "Grade F", hex: "#800F15" },
               ],
               labels: "white",
             },

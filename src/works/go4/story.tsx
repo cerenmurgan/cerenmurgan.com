@@ -49,7 +49,7 @@ export const story: Story = {
           rows: [
             {
               colors: [
-                { name: "Acid", hex: "#BFFF23" },
+                { name: "Electric lime", hex: "#BFFF23" },
                 { name: "Dark", hex: "#212325" },
                 { name: "Light", hex: "#FFFFFF" },
               ],
