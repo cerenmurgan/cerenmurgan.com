@@ -1,0 +1,77 @@
+/* Footer (Ceren, Dec 4): a title, one line about hiring her, one "Contact on LinkedIn" button in LinkedIn's color.
+   The reveal (Ceren, Dec 19): the page is a full-width sheet above the footer, with a shadow cast down; the footer waits
+   underneath, stuck to the bottom of the screen, and the sheet slides up off it at the end of the page. */
+@layer components {
+  .footer {
+    --cell: var(--space-8);
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-footer);
+    display: grid;
+    align-content: center;
+    padding-top: calc(2 * var(--cell));
+    padding-bottom: calc(2 * var(--cell) + env(safe-area-inset-bottom, 0px));
+    background-color: var(--color-surface);
+    /* a faint grid, side to side (Ceren, Dec 19). A line runs through the middle of the screen, so the grid is the same on
+       both sides and, from 1024px, the column's edges sit on lines (960px is 30 cells). The first line is the top edge */
+    background-image:
+      linear-gradient(rgba(24, 24, 27, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    background-position: calc(50% + var(--cell) / 2) top;
+  }
+  .line {
+    margin-bottom: var(--space-6);
+  }
+  /* LinkedIn blue; the glyph in its own square cell, a line, then the text (Ceren, Dec 19) */
+  .button {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: var(--space-12);
+    padding-right: var(--space-5);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-linkedin);
+    color: #fff;
+    text-decoration: none;
+  }
+  .button svg {
+    box-sizing: content-box;
+    flex: none;
+    width: var(--space-6);
+    height: var(--space-6);
+    padding: var(--space-3);
+    margin-right: var(--space-4);
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  /* only the text area darkens, fading in and out; the icon cell keeps LinkedIn blue */
+  .button::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 calc(var(--space-12) + 1px);
+    z-index: -1;
+    background: var(--color-linkedin-hover);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .button:hover::after {
+    opacity: 1;
+  }
+  .button:focus-visible {
+    outline-color: var(--color-linkedin);
+  }
+
+  /* from 768px: 3 cells above, 5 cells of words (36 + 16 + 28 + 32 + 48 = 160px), 3 cells below */
+  @media (min-width: 768px) {
+    .footer {
+      padding-top: calc(3 * var(--cell));
+      padding-bottom: calc(3 * var(--cell) + env(safe-area-inset-bottom, 0px));
+    }
+    .line {
+      margin-bottom: var(--space-8);
+    }
+  }
+}

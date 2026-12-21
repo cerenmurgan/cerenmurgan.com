@@ -1,0 +1,85 @@
+@layer components {
+  /* the logo: grid steps of a sixth of the G's diameter, through the centre of the G */
+  .logo {
+    --s: calc(64cqw / 3200);
+    --unit: calc(var(--s) * 245);
+    --dx: calc(var(--s) * -765);
+  }
+  .pose {
+    --unit: 8cqw;
+  }
+  .logo svg,
+  .pose img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+  }
+  .logo svg {
+    width: 64cqw;
+    height: calc(64cqw * 1671 / 3200);
+    overflow: visible;
+  }
+  .g,
+  .o,
+  .four {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .g {
+    animation: rollG 3s infinite;
+  }
+  .o {
+    animation: rollO 3s infinite;
+  }
+  .four {
+    animation: spring4 3s infinite;
+  }
+  .fade {
+    animation: fade 3s infinite;
+  }
+  @keyframes rollG {
+    0%, 6% { opacity: 0; transform: translateX(-140%) rotate(-240deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1); }
+    10% { opacity: 1; }
+    26%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes rollO {
+    0%, 10% { opacity: 0; transform: translateX(-140%) rotate(-240deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1); }
+    14% { opacity: 1; }
+    30%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes spring4 {
+    0%, 28% { opacity: 0; transform: translateY(70%) scale(0.4); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    30% { opacity: 1; }
+    42%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    0%, 72% { opacity: 1; animation-timing-function: ease-in; }
+    82%, 100% { opacity: 0; }
+  }
+
+  .pose img {
+    width: auto;
+    height: 72cqw;
+    max-width: none;
+    animation: rise 3s infinite;
+  }
+  @keyframes rise {
+    0%, 6% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translate(-50%, -44%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.25, 1); }
+    10% { opacity: 1; }
+    40% { clip-path: inset(0); transform: translate(-50%, -50%); }
+    40%, 72% { opacity: 1; animation-timing-function: ease-in; }
+    82%, 100% { opacity: 0; clip-path: inset(0); transform: translate(-50%, -50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .g,
+    .o,
+    .four,
+    .fade,
+    .pose img {
+      animation: none;
+    }
+  }
+}

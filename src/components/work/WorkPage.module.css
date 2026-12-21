@@ -1,0 +1,116 @@
+@layer components {
+  /* the meta row sits on the 12-column grid: 4, 2, 2 and 4 columns. With fewer than four items the last one
+     stretches across the empty columns. Phones: two a row */
+  .meta {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-line);
+  }
+  @media (max-width: 767px) {
+    .meta > div {
+      grid-column: span 6;
+    }
+    .meta > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .chapter {
+    scroll-margin-top: var(--space-24);
+  }
+  /* the tag (Ceren, Dec 15): an uppercase word in a thin bordered box marks each new section; always dimmed.
+     The uneven padding centres the capitals optically and takes back the last letter's spacing */
+  .tag {
+    width: fit-content;
+    padding: 5.5px 4.5px 4.5px 6.75px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    opacity: 0.25;
+  }
+  .dim {
+    opacity: 0.25;
+    transition: opacity 0.5s ease;
+  }
+  .lit {
+    opacity: 1;
+  }
+
+  /* results (Ceren, Dec 15): the numbers in a black box; the chapter text stays in the page like every other chapter */
+  .stats {
+    display: grid;
+    padding: 0 var(--space-6);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-6) 0;
+  }
+  .stats > div + div {
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .stats dt {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .colophon {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+  .colophon > div {
+    display: grid;
+    grid-template-columns: var(--space-18) minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .next {
+    margin-top: var(--space-32);
+  }
+
+  @media (min-width: 768px) {
+    .meta {
+      margin-top: var(--space-12);
+    }
+    .meta > div {
+      grid-column: span 2;
+    }
+    .meta > :first-child {
+      grid-column: span 4;
+    }
+    .meta > :last-child:nth-child(4) {
+      grid-column: span 4;
+    }
+    .meta > :last-child:nth-child(3) {
+      grid-column: 7 / -1;
+    }
+    .meta > :last-child:nth-child(2) {
+      grid-column: 5 / -1;
+    }
+    .meta > :only-child {
+      grid-column: 1 / -1;
+    }
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: var(--space-10) 0;
+    }
+    .stats > div {
+      padding: 0 var(--space-8);
+    }
+    .stats > div + div {
+      border-top: 0;
+      border-left: 1px solid rgb(255 255 255 / 0.12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dim {
+      transition: none;
+    }
+  }
+}

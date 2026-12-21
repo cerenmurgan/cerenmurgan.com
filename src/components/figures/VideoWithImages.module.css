@@ -1,0 +1,25 @@
+@layer components {
+  .wrap {
+    container-type: inline-size;
+  }
+  .pair {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .pair video {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #1c2126;
+  }
+  .pair img {
+    width: 100%;
+  }
+  /* three banners of 980:230 and two 16px gaps are as tall as the square video when the banners' column is
+     (W - 48px) / 1.70408 wide: 3 * 230 / 980 + 1 = 1.70408 */
+  @media (min-width: 640px) {
+    .pair {
+      grid-template-columns: calc(100cqw - var(--space-4) - (100cqw - 3 * var(--space-4)) / 1.70408) minmax(0, 1fr);
+    }
+  }
+}

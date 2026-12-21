@@ -1,0 +1,43 @@
+@layer components {
+  .stage {
+    container-type: inline-size;
+  }
+  .row,
+  .side {
+    --gap: var(--space-3);
+    display: grid;
+    gap: var(--gap);
+    min-width: 0;
+  }
+  .row {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .letter {
+    margin-top: var(--space-4);
+  }
+  .letter summary {
+    width: max-content;
+  }
+  .letter div {
+    margin-top: var(--space-4);
+    padding: var(--space-6) var(--space-8);
+  }
+  .letter p + p {
+    margin-top: var(--space-3);
+  }
+  /* the letter's column is as wide as it must be for its height to equal the poem, the carousel and one gap */
+  @media (min-width: 768px) {
+    .row,
+    .side {
+      --gap: var(--grid-gap);
+    }
+    .row {
+      grid-template-columns:
+        calc(((100cqw - var(--gap)) * (var(--poem) + var(--carousel)) + var(--gap)) / (var(--letter) + var(--poem) + var(--carousel)))
+        minmax(0, 1fr);
+      align-items: start;
+      max-width: none;
+    }
+  }
+}

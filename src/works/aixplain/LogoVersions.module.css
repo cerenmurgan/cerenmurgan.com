@@ -1,0 +1,33 @@
+@layer components {
+  .tile {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .light {
+    background: var(--color-surface);
+    color: #7b8c9d;
+  }
+  .dark {
+    background: #1c2126;
+    color: #6c8093;
+  }
+  .tile span {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-4);
+  }
+  .tile img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+  .logo img {
+    width: 72%;
+  }
+  .brandmark img {
+    width: auto;
+    height: 46%;
+  }
+}

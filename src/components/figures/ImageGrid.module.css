@@ -1,0 +1,68 @@
+@layer components {
+  .grid img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  /* a post that spans two slides fills its two cells exactly */
+  .span {
+    height: 100%;
+    object-fit: cover;
+  }
+  /* each name sits 12px under its own image; rows are further apart, so a name clearly belongs to the image above it (Ceren, Dec 16) */
+  .item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+  .named {
+    row-gap: var(--space-10);
+  }
+
+  /* sets of small pieces (social posts): rows of four or six (Ceren, Dec 16) */
+  .set {
+    gap: var(--set-gap);
+  }
+  .set img {
+    border-radius: var(--radius-sm);
+  }
+  /* charts on a white card with whitespace around them (Ceren, Dec 19) */
+  .padded img {
+    padding: 6%;
+    background: var(--color-surface);
+  }
+  /* several pieces, each on a card in its own color, its name and full name centred under it */
+  .cards {
+    gap: var(--space-3);
+  }
+  .cards .item {
+    justify-items: center;
+    text-align: center;
+  }
+  .cards img {
+    aspect-ratio: 1;
+    padding: 22%;
+    object-fit: contain;
+  }
+  .cards b {
+    display: block;
+  }
+
+  /* several columns on a phone: a tighter gap and smaller corners */
+  @media (max-width: 639px) {
+    .tight {
+      gap: var(--space-2);
+    }
+    .tight img {
+      border-radius: var(--radius-sm);
+    }
+  }
+  @media (min-width: 768px) {
+    .cards {
+      gap: var(--space-8);
+    }
+    .cards .item {
+      gap: var(--space-4);
+    }
+  }
+}

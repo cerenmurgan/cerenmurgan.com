@@ -1,0 +1,82 @@
+@layer components {
+  .stage {
+    padding: var(--stage-pad);
+    background: #1c2126;
+  }
+  /* phones: one post a row, not wider than a phone */
+  .posts {
+    display: grid;
+    align-items: start;
+    gap: var(--space-3);
+    max-width: 380px;
+    margin-inline: auto;
+  }
+  .post {
+    min-width: 0;
+    background: #fff;
+    color: #1c2126;
+    box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.5);
+  }
+  .post header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .post header img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #eaedf0;
+  }
+  .media {
+    width: 100%;
+  }
+  .actions {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-3);
+  }
+  .actions svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  /* the slides: a strip that snaps slide by slide. Any sliver at a slide's edge shows the stage's dark, not the card's white */
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    background: #1c2126;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  /* each slide reaches 1px under the next, so no gap opens at fractional widths */
+  .track img {
+    flex: 0 0 calc(100% + 1px);
+    width: calc(100% + 1px);
+    max-width: none;
+    margin-right: -1px;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 768px) {
+    .posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      max-width: none;
+    }
+    .stagger > :nth-child(2) {
+      margin-top: var(--space-12);
+    }
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 640px;
+    }
+  }
+}

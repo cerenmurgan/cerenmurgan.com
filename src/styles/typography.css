@@ -1,0 +1,116 @@
+/* Type: the text styles. Add the class to any element; the element's own meaning (h1, h2, p) stays separate from its look.
+   Sizes and line heights come from tokens.css. Display, lede and title are smaller below 768px. */
+@layer utilities {
+  /* page titles */
+  .type-display {
+    font-size: var(--display-size);
+    line-height: var(--display-line);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  /* the paragraph under a page title */
+  .type-lede {
+    font-size: var(--lede-size);
+    line-height: var(--lede-line);
+    letter-spacing: var(--tracking-text);
+    text-wrap: pretty;
+  }
+  /* chapter headlines, the footer's headline */
+  .type-title {
+    font-size: var(--title-size);
+    line-height: var(--title-line);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-title);
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  /* names inside figures */
+  .type-heading {
+    font-size: var(--text-20);
+    line-height: 24px;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-text);
+    color: var(--color-ink);
+  }
+  /* long reading text */
+  .type-body-lg {
+    font-size: var(--text-18);
+    line-height: 28px;
+    letter-spacing: var(--tracking-text);
+    text-wrap: pretty;
+  }
+  /* default text, interface text */
+  .type-body {
+    font-size: var(--text-16);
+    line-height: 24px;
+    letter-spacing: var(--tracking-text);
+  }
+  /* captions, labels under things */
+  .type-small {
+    font-size: var(--text-14);
+    line-height: 20px;
+    letter-spacing: var(--tracking-small);
+  }
+  /* the smallest reading size: meta labels, values on swatches */
+  .type-caption {
+    font-size: var(--text-12);
+    line-height: 16px;
+    letter-spacing: var(--tracking-none);
+  }
+  /* tiny notes inside tight boxes */
+  .type-micro {
+    font-size: var(--text-11);
+    line-height: 16px;
+    letter-spacing: var(--tracking-none);
+  }
+  /* uppercase tags */
+  .type-label {
+    font-size: var(--text-11);
+    line-height: 1;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  /* large figures (the results numbers) */
+  .type-stat {
+    font-size: var(--stat-size);
+    line-height: 1;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* color */
+  .text-ink { color: var(--color-ink); }
+  .text-default { color: var(--color-text); }
+  .text-weak { color: var(--color-text-weak); }
+
+  /* weight */
+  .weight-regular { font-weight: var(--weight-regular); }
+  .weight-medium { font-weight: var(--weight-medium); }
+  .weight-semibold { font-weight: var(--weight-semibold); }
+
+  /* details */
+  .tabular { font-variant-numeric: tabular-nums; }
+  .balance { text-wrap: balance; }
+  .pretty { text-wrap: pretty; }
+  .nowrap { white-space: nowrap; }
+  .text-center { text-align: center; }
+
+  /* a text link: ink, with the cyan underline that turns magenta on hover */
+  .link {
+    color: var(--color-ink);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-decoration-color: var(--color-cyan);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .link:hover {
+    text-decoration-color: var(--color-magenta);
+  }
+}

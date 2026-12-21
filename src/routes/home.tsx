@@ -1,0 +1,39 @@
+import { WorkGrid } from "~/components/work/WorkGrid";
+import { site } from "~/content/site";
+import { works } from "~/content/works";
+import { imageSrcSet, sizes } from "~/lib/media";
+import { pageMeta } from "~/lib/meta";
+
+export const meta = () => pageMeta({ description: site.description, path: "/" });
+
+/* the featured card's first slide is the largest thing on the first screen from 640px up: fetch it early there, and not on phones */
+const firstSlide = works[0].showcase?.slides[0];
+export const links = () =>
+  firstSlide
+    ? [
+        {
+          rel: "preload",
+          as: "image",
+          href: firstSlide,
+          imageSrcSet: imageSrcSet(firstSlide),
+          imageSizes: sizes({ base: 1, sm: 1 / 2 }),
+          media: "(min-width: 640px)",
+          fetchPriority: "high",
+        },
+      ]
+    : [];
+
+export default function Home() {
+  return (
+    <section className="container" aria-labelledby="home-title">
+      <h1 id="home-title" className="type-display mb-title">
+        I design brands that scale.
+      </h1>
+      <p className="type-lede balance mb-intro">
+        I'm Ceren, a brand designer in San Francisco. I give companies a brand built as a system, so it gets clearer as
+        they grow instead of noisier. Every team ships faster, and everything they ship feels like one company.
+      </p>
+      <WorkGrid works={works} featured />
+    </section>
+  );
+}

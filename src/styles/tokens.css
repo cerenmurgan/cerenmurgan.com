@@ -1,0 +1,175 @@
+/* Tokens: every predefined value of the site. Change a value here and it changes everywhere.
+   Nothing else in the project should hold a raw size, color or radius, except the measured geometry
+   inside illustrations (mark animations, mockups), which is drawn in its own units.
+
+   Breakpoints (min-width, mobile first). CSS can't read a variable inside @media, so the numbers are
+   written out where they are used. Use only these five:
+     sm   640px   large phones, small tablets
+     md   768px   tablets
+     lg  1024px   laptops (the column reaches its full 960px here)
+     xl  1280px   desktops
+     2xl 1536px   large desktops
+   The same list is in src/lib/breakpoints.ts for the code. */
+@layer tokens {
+  :root {
+    /* ---------- color: zinc neutrals, one light theme ---------- */
+    --color-ground: #f4f4f5; /* the page */
+    --color-surface: #ffffff; /* cards, the nav pill, the footer */
+    --color-ink: #18181b; /* headings, strong text */
+    --color-text: #3f3f46; /* body text */
+    --color-text-weak: #71717a; /* captions, meta */
+    --color-faint: #d4d4d8; /* separators inside text */
+    --color-line: #e4e4e7; /* hairlines */
+    --color-cyan: hsl(180 100% 45%); /* link underline */
+    --color-magenta: hsl(325 100% 60%); /* link underline, hover */
+    --color-linkedin: #0a66c2;
+    --color-linkedin-hover: #0858aa;
+
+    /* ---------- space: a 4px scale. The step number times 4 is the size in px ---------- */
+    --space-0: 0px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-14: 56px;
+    --space-16: 64px;
+    --space-18: 72px;
+    --space-20: 80px;
+    --space-24: 96px;
+    --space-32: 128px;
+    --space-40: 160px;
+
+    /* ---------- layout ---------- */
+    --container: 960px; /* the one column everything sits in */
+    --page-margin: var(--space-4); /* the least space between the column and the screen edge */
+    --grid-columns: 12; /* 12 columns of 58px with 24px gaps make 960px */
+    --grid-gap: var(--space-6);
+    --nav-top: var(--space-6); /* the nav pill's distance from the top */
+    --nav-height: var(--space-12);
+    --page-top: calc(var(--nav-top) + var(--nav-height) + var(--space-12)); /* where a page's content starts */
+    --page-bottom: var(--space-32); /* from the end of the content to the edge of the page sheet */
+    --section-gap: var(--space-24); /* between the chapters of a work */
+    --figures-top: var(--space-8); /* from a chapter's text to its first figure */
+    --figure-gap: var(--space-6); /* between figures */
+    --title-gap: var(--space-4); /* under a page title */
+    --intro-gap: var(--space-10); /* from a page's intro to its content */
+    --stage-pad: var(--space-6); /* the padding of a stage: a colored ground with pieces on it */
+    --frame-pad: var(--space-8); /* the whitespace around a piece centred on a card */
+    --set-gap: var(--space-2); /* between the small pieces of a set */
+
+    /* ---------- type ---------- */
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* the size scale; line heights are multiples of 4px */
+    --text-11: 11px;
+    --text-12: 12px;
+    --text-14: 14px;
+    --text-16: 16px;
+    --text-18: 18px;
+    --text-20: 20px;
+    --text-24: 24px;
+    --text-28: 28px;
+    --text-32: 32px;
+    --text-40: 40px;
+    --text-48: 48px;
+    --text-56: 56px;
+
+    /* letter spacing: tighter as the type gets larger */
+    --tracking-display: -0.025em;
+    --tracking-title: -0.03em;
+    --tracking-text: -0.02em;
+    --tracking-small: -0.01em;
+    --tracking-none: 0em;
+    --tracking-caps: 0.12em;
+
+    /* the text styles that change with the screen (see typography.css) */
+    --display-size: var(--text-40);
+    --display-line: 44px;
+    --lede-size: var(--text-20);
+    --lede-line: 28px;
+    --title-size: var(--text-28);
+    --title-line: 32px;
+    --stat-size: var(--text-40);
+
+    /* ---------- shape ---------- */
+    --radius-xs: 4px; /* printed pages */
+    --radius-sm: 8px; /* small pieces in a set, menu items */
+    --radius-md: 12px; /* swatches, pieces inside a stage, buttons */
+    --radius-lg: 16px; /* image cards */
+    --radius-xl: 20px; /* stages, work cards, mark tiles */
+    --radius-full: 999px;
+
+    --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05), 0 4px 14px rgba(24, 24, 27, 0.06);
+    --shadow-work: 0 1px 2px rgba(24, 24, 27, 0.06);
+    --shadow-work-hover:
+      0 1px 1px rgba(24, 24, 27, 0.04), 0 8px 16px -8px rgba(24, 24, 27, 0.18), 0 24px 48px -24px rgba(24, 24, 27, 0.28);
+    --shadow-pill:
+      0 6px 20px rgba(24, 24, 27, 0.05), 0 1px 2px rgba(24, 24, 27, 0.04), 0 0 0 1px rgba(24, 24, 27, 0.055),
+      inset 0 1px 0 #fff, inset 0 -3px 6px rgba(24, 24, 27, 0.025);
+    --shadow-menu: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(24, 24, 27, 0.07), 0 12px 30px rgba(24, 24, 27, 0.12);
+
+    /* ---------- motion ---------- */
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163,
+      1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%,
+      1.003 76.9%, 1.004 83.8%, 1
+    );
+
+    /* ---------- stacking ---------- */
+    --z-footer: 0;
+    --z-page: 1;
+    --z-nav: 20;
+    --z-menu: 30;
+
+    color-scheme: light;
+  }
+
+  /* sm: large phones, small tablets */
+  @media (min-width: 640px) {
+    :root {
+      --page-margin: var(--space-6);
+      --stage-pad: var(--space-8);
+      --frame-pad: var(--space-12);
+    }
+  }
+
+  /* md: tablets and up get the full-size type and spacing */
+  @media (min-width: 768px) {
+    :root {
+      --page-margin: var(--space-8);
+      --page-top: calc(var(--nav-top) + var(--nav-height) + var(--space-20));
+      --page-bottom: var(--space-40);
+      --section-gap: var(--space-32);
+      --figures-top: var(--space-10);
+      --title-gap: var(--space-6);
+      --intro-gap: var(--space-14);
+      --stage-pad: var(--space-10);
+      --set-gap: var(--space-3);
+      --display-size: var(--text-56);
+      --display-line: 60px;
+      --lede-size: var(--text-24);
+      --lede-line: 36px;
+      --title-size: var(--text-32);
+      --title-line: 36px;
+      --stat-size: var(--text-48);
+    }
+  }
+
+  /* lg: the column is at its full width */
+  @media (min-width: 1024px) {
+    :root {
+      --stage-pad: var(--space-12);
+      --frame-pad: var(--space-18);
+    }
+  }
+}

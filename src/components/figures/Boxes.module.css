@@ -1,0 +1,27 @@
+@layer components {
+  .row {
+    display: grid;
+    gap: var(--grid-gap);
+  }
+  /* the box keeps its ratio; the piece fits inside the padding instead of stretching the box */
+  .box {
+    width: 100%;
+    min-width: 0;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  /* several small pieces in one wide card */
+  .set {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5%;
+  }
+  .set img {
+    flex: 1 1 0;
+    min-width: 0;
+    max-height: 56%;
+    object-fit: contain;
+  }
+}

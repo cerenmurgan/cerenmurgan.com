@@ -1,0 +1,90 @@
+@layer components {
+  /* the legacy icons' own 24-unit grid: 28 whole squares across the tile, a line through the centre */
+  .legacy {
+    --unit: calc(100cqw / 28);
+    --grid-at: 0 0;
+  }
+  /* each icon is 24 units wide, centred: it grows out of its middle with a small turn */
+  .legacy img {
+    position: absolute;
+    left: calc(50% - 12 * var(--unit));
+    top: calc(50% - 12 * var(--unit));
+    z-index: 2;
+    width: calc(24 * var(--unit));
+    max-width: none;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    transform: rotate(-12deg) scale(0.85);
+    transition:
+      clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1),
+      transform 1s cubic-bezier(0.34, 1.45, 0.64, 1),
+      opacity 0.2s;
+  }
+  .legacy .on {
+    opacity: 1;
+    clip-path: circle(80% at 50% 50%);
+    transform: none;
+  }
+  .legacy .off {
+    opacity: 0;
+    transform: scale(1.12);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s ease;
+  }
+
+  /* the new symbols' grid: 23 units across 56% of the tile; bars are 2 units wide, 3 units apart */
+  .new {
+    --unit: calc(56cqw / 23);
+    --grid-at: calc(50% - 11 * var(--unit)) calc(50% - 7.5 * var(--unit));
+  }
+  .symbol {
+    position: absolute;
+    left: calc(50% - 11.5 * var(--unit));
+    top: calc(50% - var(--top) * var(--unit));
+    z-index: 2;
+    width: calc(23 * var(--unit));
+    height: calc(var(--height) * var(--unit));
+    pointer-events: none;
+  }
+  .symbol span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--bar) * 3 * var(--unit));
+    width: calc(2 * var(--unit));
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(var(--from));
+    transition:
+      transform 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) calc(var(--bar) * 55ms),
+      opacity 0.3s ease calc(var(--bar) * 55ms);
+  }
+  .symbol img {
+    position: absolute;
+    top: 0;
+    left: calc(var(--bar) * -3 * var(--unit));
+    width: calc(23 * var(--unit));
+    height: 100%;
+    max-width: none;
+  }
+  .symbol.on span {
+    opacity: 1;
+    transform: none;
+  }
+  .symbol.off span {
+    opacity: 0;
+    transform: translateY(calc(var(--from) * -1));
+    transition:
+      transform 0.45s cubic-bezier(0.5, 0, 0.75, 0) calc(var(--bar) * 35ms),
+      opacity 0.3s ease calc(var(--bar) * 35ms + 120ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .legacy img,
+    .symbol span {
+      transition: none !important;
+    }
+  }
+}

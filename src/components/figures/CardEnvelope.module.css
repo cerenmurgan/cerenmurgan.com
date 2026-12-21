@@ -1,0 +1,28 @@
+@layer components {
+  .wrap {
+    --gap: var(--space-4);
+    container-type: inline-size;
+  }
+  /* Card 1160x654 (r = 1.7737), envelope 4000x1752 (R = 2.2831). The left width x makes 2x/r + g = (W - g - x)/R, so
+     x = 27.9767% of W - 0.91851 g */
+  .pair {
+    display: grid;
+    grid-template-columns: calc(27.9767cqw - 0.91851 * var(--gap)) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--gap);
+  }
+  .cards {
+    display: grid;
+    gap: var(--gap);
+  }
+  .pair img {
+    width: 100%;
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      --gap: var(--grid-gap);
+    }
+  }
+}

@@ -1,0 +1,22 @@
+@layer components {
+  .full {
+    width: 100%;
+  }
+  .padded {
+    display: grid;
+    place-items: center;
+    padding: var(--frame-pad);
+  }
+  .padded img {
+    width: auto;
+    max-height: 420px;
+  }
+  /* a tall piece shown whole: never taller than the screen (the print pages, the diagram) */
+  @media (min-width: 640px) {
+    .tall {
+      width: auto;
+      height: min(760px, 90vh);
+      margin-inline: auto;
+    }
+  }
+}

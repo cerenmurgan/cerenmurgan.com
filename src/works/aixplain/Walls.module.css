@@ -1,0 +1,116 @@
+/* aiXplain's walls: many pieces on one stage. Sizes inside a wall are in cqw (hundredths of the wall's width).
+   A stage whose own height is measured in cqw needs a box around it to measure against (.wall). */
+@layer components {
+  .slides,
+  .wall {
+    container-type: inline-size;
+  }
+
+  /* the slide wall: two rows, each wider than the stage and shifted left by a different amount */
+  .slides {
+    --gap: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: var(--space-4) 0;
+    background: #eaedf0;
+  }
+  .slides div {
+    display: flex;
+    gap: var(--gap);
+    width: max-content;
+  }
+  .slides div:nth-child(1) {
+    transform: translateX(-29%);
+  }
+  .slides div:nth-child(2) {
+    transform: translateX(-15%);
+  }
+  .slides img {
+    width: 36cqw;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 1px rgb(24 24 27 / 0.06);
+  }
+
+  /* the doc wall: four columns of two pages; the even columns start higher, so the pages stagger.
+     The stage shows 1.7 page heights: a margin above the odd columns, a margin below the even ones */
+  .docs {
+    --gap: var(--space-2);
+    --margin: var(--space-5);
+    --page: calc((100cqw - 2 * var(--margin) - 3 * var(--gap)) / 4);
+    --page-height: calc(var(--page) * 1.2941);
+    display: grid;
+    grid-template-columns: repeat(4, var(--page));
+    align-items: start;
+    gap: var(--gap);
+    height: calc(var(--margin) + 1.7 * var(--page-height) + var(--gap));
+    padding: var(--margin) var(--margin) 0;
+    background: #eaedf0;
+  }
+  .docs div {
+    display: grid;
+    gap: var(--gap);
+  }
+  .docs div:nth-child(even) {
+    margin-top: calc(var(--page-height) * -0.3 - var(--margin));
+  }
+  .docs img {
+    width: var(--page);
+    height: var(--page-height);
+    border-radius: var(--radius-xs);
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(24 24 27 / 0.06),
+      0 2px 8px rgb(24 24 27 / 0.06);
+  }
+
+  /* the blog wall (Dec 5): covers are 2:1 */
+  .blog {
+    --gap: var(--space-3);
+    --cover: calc((100cqw - 3 * var(--gap)) / 2);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: var(--gap);
+    height: calc(1.25 * var(--cover) + 3 * var(--gap));
+    padding: var(--gap);
+    background: #1c2126;
+  }
+  .blog::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--space-16);
+    background: linear-gradient(rgb(28 33 38 / 0), #1c2126);
+  }
+  .blog img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border-radius: var(--radius-xs);
+  }
+
+  @media (min-width: 768px) {
+    .slides {
+      --gap: var(--space-4);
+      padding: var(--space-8) 0;
+    }
+    .slides img {
+      border-radius: var(--radius-md);
+    }
+    .docs {
+      --gap: var(--space-3);
+      --margin: var(--space-8);
+    }
+    /* the two rows of covers shown whole, no fade */
+    .blog {
+      --gap: var(--grid-gap);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      height: auto;
+    }
+    .blog::after {
+      display: none;
+    }
+  }
+}

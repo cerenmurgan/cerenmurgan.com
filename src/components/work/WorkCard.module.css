@@ -1,0 +1,201 @@
+/* The work card. Cards are 8:5. The featured card is two cards wide: its left half is exactly a half-width card,
+   its right half shows the slides. */
+@layer components {
+  .card {
+    /* the line under the logo: 48px, with a 1px hairline on top */
+    --band: calc(var(--space-12) + 1px);
+    --inset: var(--space-3);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) var(--band);
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--card-bg);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: var(--shadow-work);
+    transition: box-shadow 0.42s var(--ease-out);
+  }
+  /* the shade: the lower two thirds, bottom to top. 0.2 at rest, 0.28 on hover */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 66.667%;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0));
+    opacity: 0.714;
+    transition: opacity 0.42s var(--ease-out);
+  }
+
+  /* the logo: centred between the top and the line, 5% below true centre (optically centred; Ceren, Dec 15) */
+  .logo {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+  }
+  .logo img {
+    position: relative;
+    top: 5%;
+    width: var(--logo-width);
+    max-height: 64%;
+    object-fit: contain;
+  }
+  .whiten {
+    filter: brightness(0) invert(1);
+  }
+
+  /* the line: a pressed hairline, 1px black at 7.5% over 1px white at 15% */
+  .band {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    overflow: hidden;
+    border-top: 1px solid rgb(0 0 0 / 0.075);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
+  }
+  .summary,
+  .details {
+    position: absolute;
+    inset: 1px 0 0;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-5);
+    white-space: nowrap;
+  }
+  /* the swap (Ceren's spec): the line moves up 100% and fades; the details come up 100% from below and fade in, 60ms later */
+  .summary {
+    justify-content: center;
+    color: rgb(255 255 255 / 0.75);
+    transition:
+      transform 0.32s var(--ease-out) 0.06s,
+      opacity 0.32s var(--ease-out) 0.06s;
+  }
+  .details {
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-right: var(--inset);
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      transform 0.22s var(--ease-in),
+      opacity 0.22s var(--ease-in);
+  }
+  /* the years: a badge pressed into the surface, like the hairline. It sits one inset from the edges around it,
+     so its corner is concentric with the card's (card radius minus the inset) */
+  .years {
+    display: inline-flex;
+    align-items: center;
+    height: var(--space-6);
+    padding: 0 var(--space-2);
+    border-radius: calc(var(--radius-xl) - var(--inset));
+    background: rgb(0 0 0 / 0.16);
+    letter-spacing: 0;
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.22),
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      inset 0 -1px 0 rgb(255 255 255 / 0.12);
+  }
+  .card:hover,
+  .card:focus-visible {
+    box-shadow: var(--shadow-work-hover);
+  }
+  .card:hover::after,
+  .card:focus-visible::after {
+    opacity: 1;
+  }
+  .card:hover .summary,
+  .card:focus-visible .summary {
+    opacity: 0;
+    transform: translateY(-100%);
+    transition:
+      transform 0.22s var(--ease-in),
+      opacity 0.22s var(--ease-in);
+  }
+  .card:hover .details,
+  .card:focus-visible .details {
+    opacity: 1;
+    transform: none;
+    transition:
+      transform 0.32s var(--ease-out) 0.06s,
+      opacity 0.32s var(--ease-out) 0.06s;
+  }
+  .card:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--radius-xl);
+  }
+
+  /* the slides on the featured card; hidden on phones (Ceren: the phone card can drop the visual) */
+  .visual {
+    display: none;
+  }
+  /* a slide waits below, comes in, and leaves upward (Ceren: slides move up) */
+  .visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateY(100%);
+  }
+  .visual .on,
+  .visual .out {
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .visual .on {
+    transform: none;
+  }
+  .visual .out {
+    transform: translateY(-100%);
+  }
+
+  @media (min-width: 640px) {
+    .featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto var(--band);
+      column-gap: var(--grid-gap);
+      aspect-ratio: auto;
+    }
+    /* the left half matches a half-width card exactly: its 8:5 includes the line */
+    .featured .logo {
+      aspect-ratio: 8 / 5;
+      margin-bottom: calc(-1 * var(--band));
+      padding-bottom: var(--band);
+    }
+    .featured .summary,
+    .featured .details {
+      width: calc((100% - var(--grid-gap)) / 2);
+    }
+    /* sits over the line; never sizes the row */
+    .visual {
+      position: relative;
+      z-index: 1;
+      display: block;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin: var(--inset) var(--inset) var(--inset) 0;
+      border-radius: calc(var(--radius-xl) - var(--inset));
+      overflow: hidden;
+      contain: size;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card::after {
+      transition: none;
+    }
+    .summary,
+    .details,
+    .card:hover .summary,
+    .card:hover .details {
+      transform: none;
+      transition: opacity 0.15s linear;
+    }
+  }
+}

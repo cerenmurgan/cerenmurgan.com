@@ -1,0 +1,14 @@
+@layer components {
+  /* a document's pages stacked in one cell, crossfading one into the next */
+  .fade {
+    display: grid;
+  }
+  .fade img {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .fade .on {
+    opacity: 1;
+  }
+}

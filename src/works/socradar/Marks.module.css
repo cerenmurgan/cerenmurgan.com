@@ -1,0 +1,81 @@
+@layer components {
+  /* the radar grid: 60-unit steps through the centre of the O; the icon grid: tenths of the icon */
+  .radar {
+    --s: calc(64cqw / 1240);
+    --unit: calc(var(--s) * 60);
+    --dx: calc(var(--s) * -12);
+  }
+  .products {
+    --unit: calc(72cqw / 10);
+    --tag-color: #8a8aa3;
+  }
+  .radar svg,
+  .products img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    translate: -50% -50%;
+  }
+  .radar svg {
+    width: calc(64cqw * 1022 / 1240);
+    height: 64cqw;
+    overflow: visible;
+  }
+  .inner,
+  .outer {
+    transform-box: view-box;
+    transform-origin: 499px 620px;
+  }
+  .inner {
+    animation: sendInner 3s infinite;
+  }
+  .outer {
+    animation: sendOuter 3s infinite;
+  }
+  @keyframes sendInner {
+    0%, 12% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    17% { opacity: 1; }
+    26% { transform: none; }
+    26%, 66% { opacity: 1; animation-timing-function: ease-in; }
+    76%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes sendOuter {
+    0%, 19% { opacity: 0; transform: scale(0.84); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    24% { opacity: 1; }
+    33% { transform: none; }
+    33%, 66% { opacity: 1; animation-timing-function: ease-in; }
+    76%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* without the navy icon shape the signs read small; enlarged to sit at the radar's size */
+  .products img {
+    width: 72cqw;
+    height: 72cqw;
+    max-width: none;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s,
+      opacity 0.25s ease 0.1s;
+  }
+  .products .on {
+    opacity: 1;
+    transform: none;
+  }
+  .products .off {
+    transition:
+      transform 0.3s cubic-bezier(0.5, 0, 0.75, 0),
+      opacity 0.25s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inner,
+    .outer {
+      animation: none;
+    }
+    .products img {
+      transition: none !important;
+    }
+  }
+}

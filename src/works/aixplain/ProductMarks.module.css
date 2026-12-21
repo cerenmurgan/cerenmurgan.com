@@ -1,0 +1,63 @@
+@layer components {
+  .card {
+    padding: var(--stage-pad);
+    background: #1c2126;
+    container-type: inline-size;
+  }
+  /* phones and small tablets: rows of three, centred; rows of two when the card is narrower than 360px */
+  .row {
+    --gap: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8) var(--gap);
+  }
+  .row li {
+    flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+  }
+  @container (max-width: 359px) {
+    .row li {
+      flex-basis: calc((100% - var(--gap)) / 2);
+    }
+    .row.legacy img {
+      --size: 152px;
+    }
+  }
+  /* the new symbols share one frame (23:20), their tops aligned */
+  .new img {
+    width: 100%;
+    max-width: 96px;
+    aspect-ratio: 23 / 20;
+    object-fit: contain;
+    object-position: center top;
+  }
+  /* each legacy icon keeps its own whitespace; the negative margin keeps the labels where the drawn part ends */
+  .legacy img {
+    --size: 104px;
+    width: var(--size);
+    height: var(--size);
+    max-width: none;
+    margin: calc(var(--size) * -0.25) 0;
+  }
+  @media (min-width: 768px) {
+    .row {
+      --gap: var(--space-8);
+      display: grid;
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+      gap: var(--gap);
+    }
+  }
+  @media (min-width: 1024px) {
+    .legacy img {
+      --size: 152px;
+    }
+  }
+}

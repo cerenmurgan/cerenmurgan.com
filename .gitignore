@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .wrangler/
+.react-router/
 
 # Private handover material (resume, notes, tools). Never committed, never pushed.
 _resources/

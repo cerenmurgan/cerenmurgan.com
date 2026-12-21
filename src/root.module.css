@@ -1,0 +1,21 @@
+/* The page sheet (Ceren, Dec 19): everything that scrolls sits on a full-width sheet above the footer.
+   A hairline closes it, and it casts a soft shadow strip down onto the footer, the full width of the screen. */
+@layer components {
+  .page {
+    position: relative;
+    z-index: var(--z-page);
+    min-height: 100svh;
+    padding-top: calc(var(--page-top) + env(safe-area-inset-top, 0px));
+    padding-bottom: var(--page-bottom);
+    background: var(--color-ground);
+    border-bottom: 1px solid #efeff1;
+  }
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: var(--space-20);
+    pointer-events: none;
+    background: linear-gradient(rgb(24 24 27 / 0.08), rgb(24 24 27 / 0.044) 25%, rgb(24 24 27 / 0.016) 60%, rgb(24 24 27 / 0));
+  }
+}

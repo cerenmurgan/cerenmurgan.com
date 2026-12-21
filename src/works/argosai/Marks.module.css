@@ -1,0 +1,114 @@
+@layer components {
+  /* the eye: a grid of half the pupil's radius, through the pupil's centre; the symbols: 60-unit steps (the ring's weight
+     and its gaps) through the centre */
+  .eye {
+    --s: calc(64cqw / 1020);
+    --unit: calc(var(--s) * 78.5);
+    --dy: calc(var(--s) * 58.3);
+  }
+  .symbols {
+    --s: calc(52cqw / 480);
+    --unit: calc(var(--s) * 60);
+    --tag-color: #8a8a8a;
+  }
+  .eye svg,
+  .symbols svg {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+  }
+  .eye svg {
+    width: 64cqw;
+    height: calc(64cqw * 695 / 1020);
+  }
+  .symbols svg {
+    width: 52cqw;
+    height: 52cqw;
+  }
+
+  /* the eye opens from a closed line, the pupil comes in, looks left, looks right, comes back to the middle, holds, fades */
+  .lids,
+  .pupil {
+    transform-box: view-box;
+  }
+  .lids {
+    transform-origin: 510px 387px;
+    animation: lids 4s infinite;
+  }
+  .pupil {
+    transform-origin: 509.5px 405.8px;
+    animation: pupil 4s infinite;
+  }
+  @keyframes lids {
+    0%, 6% { opacity: 0; transform: scaleY(0.06); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    8% { opacity: 1; }
+    20% { transform: none; }
+    20%, 88% { opacity: 1; animation-timing-function: ease-in; }
+    96%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes pupil {
+    0%, 14% { opacity: 0; transform: scale(0); animation-timing-function: cubic-bezier(0.34, 1.45, 0.64, 1); }
+    16% { opacity: 1; }
+    26% { transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+    34% { transform: translateX(-48px); animation-timing-function: linear; }
+    46% { transform: translateX(-48px); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+    58% { transform: translateX(48px); animation-timing-function: linear; }
+    66% { transform: translateX(48px); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+    76% { transform: none; }
+    76%, 88% { opacity: 1; animation-timing-function: ease-in; }
+    96%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* the product symbols, one after another: the ring turns into place, the sign pops in its product's gradient */
+  .ring,
+  .sign {
+    transform-box: view-box;
+    transform-origin: 240px 240px;
+    opacity: 0;
+  }
+  .ring {
+    transform: rotate(-90deg) scale(0.92);
+    transition:
+      transform 0.9s cubic-bezier(0.34, 1.25, 0.64, 1),
+      opacity 0.3s ease;
+  }
+  .sign {
+    transform: scale(0.3);
+    transition:
+      transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s,
+      opacity 0.2s ease 0.25s;
+  }
+  .on .ring,
+  .on .sign {
+    opacity: 1;
+    transform: none;
+  }
+  .off .ring {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.92);
+    transition:
+      transform 0.5s cubic-bezier(0.5, 0, 0.75, 0),
+      opacity 0.35s ease 0.1s;
+  }
+  .off .sign {
+    opacity: 0;
+    transform: scale(0.3);
+    transition:
+      transform 0.35s cubic-bezier(0.5, 0, 0.75, 0),
+      opacity 0.25s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lids,
+    .pupil {
+      animation: none;
+    }
+    .ring,
+    .sign {
+      transition: none !important;
+    }
+  }
+}

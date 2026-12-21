@@ -1,0 +1,45 @@
+@layer components {
+  /* phones: the first tile is wide and leads, the others sit two a row under it */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+  .tiles img {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 18%;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wide img {
+    aspect-ratio: 4 / 3;
+  }
+  @media (max-width: 639px) {
+    /* the wide first tile: padding is measured on the width, so it is kept thin */
+    .tiles:not(.wide) img:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 2 / 1;
+      padding: 6% 28% !important;
+    }
+  }
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* the vertical logo on a square, the horizontal one on a box twice as wide and the same height (Ceren, Dec 16) */
+    .wide {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .wide img {
+      aspect-ratio: 2 / 1;
+    }
+    .wide img:first-child {
+      aspect-ratio: 1;
+    }
+  }
+}

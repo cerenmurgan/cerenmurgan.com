@@ -1,0 +1,165 @@
+/* The nav: one pill, fixed at the top of the column. */
+@layer components {
+  .top {
+    position: fixed;
+    inset: calc(var(--nav-top) + env(safe-area-inset-top, 0px)) 0 auto;
+    z-index: var(--z-nav);
+    pointer-events: none;
+  }
+  /* a soft band of page color behind the pill once content runs under it; it also covers the notch area */
+  .top::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--nav-top) - env(safe-area-inset-top, 0px)) 0 auto;
+    height: calc(var(--space-24) + var(--nav-top) + env(safe-area-inset-top, 0px));
+    z-index: -1;
+    background: linear-gradient(var(--color-ground) 55%, rgb(244 244 245 / 0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .scrolled::before {
+    opacity: 1;
+  }
+  .wrap {
+    position: relative;
+  }
+
+  .pill {
+    pointer-events: auto;
+    position: relative;
+    width: var(--nav-height);
+    height: var(--nav-height);
+    border-radius: calc(var(--nav-height) / 2);
+    overflow: hidden;
+    background: linear-gradient(#ffffff, #fcfcfd);
+    box-shadow: var(--shadow-pill);
+    transition: width 0.9s var(--ease-spring);
+  }
+  .avatar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--nav-height);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  /* the whole drawing, with about 10px of white around it */
+  .avatar img {
+    width: auto;
+    height: 28px;
+    transform: translateY(-1px);
+  }
+
+  .where {
+    position: absolute;
+    inset: 0 auto 0 var(--nav-height);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-5) 0 2px;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  .where a,
+  .where button {
+    padding: var(--space-1) 0;
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+  }
+  .where a {
+    transition: opacity 0.25s ease 0.15s;
+  }
+  .separator {
+    padding: 0 var(--space-2);
+    color: var(--color-faint);
+    transition: opacity 0.25s ease;
+  }
+  .section {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-weak);
+    transition:
+      opacity 0.2s ease,
+      transform 0.35s var(--ease-spring);
+  }
+  .section:hover {
+    color: var(--color-ink);
+  }
+  .section svg {
+    opacity: 0.6;
+    transition: transform 0.2s;
+  }
+  .section[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .pill:not(.hasSection) .separator,
+  .pill:not(.hasSection) .section {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .swap {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* the section list, opened from the section's name */
+  .menu {
+    position: absolute;
+    top: calc(var(--nav-height) + var(--space-2));
+    z-index: var(--z-menu);
+    min-width: 192px;
+    padding: var(--space-2);
+    border-radius: var(--radius-lg);
+    pointer-events: auto;
+    background: rgb(255 255 255 / 0.86);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: var(--shadow-menu);
+    transform-origin: top left;
+    animation: pop 0.35s var(--ease-spring);
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.92) translateY(-4px);
+      opacity: 0;
+    }
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .menu a:hover,
+  .menu a:focus-visible {
+    background: rgb(24 24 27 / 0.06);
+    color: var(--color-ink);
+    outline: none;
+  }
+  .menu a[aria-current] {
+    color: var(--color-ink);
+  }
+  .menu a[aria-current]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .where *,
+    .menu {
+      transition: none;
+      animation: none;
+    }
+  }
+}

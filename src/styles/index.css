@@ -1,0 +1,10 @@
+/* The site's foundation styles, in the order they apply. A later layer wins over an earlier one,
+   so a utility class on an element always beats that element's component styles.
+   Component styles live next to their components (Name.module.css), inside @layer components. */
+@layer reset, tokens, base, layout, components, utilities;
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./utilities.css";

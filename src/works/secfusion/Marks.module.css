@@ -1,0 +1,97 @@
+@layer components {
+  /* grids fitted to the marks: the beacon is built on 15-unit steps from the centre of its head (head radius 3, waves at 6 to 10
+     and 13 to 17); the cf on 27-unit steps from the centre of the c (dot radius 3, c from 6 to 10) */
+  .beacon {
+    --unit: calc(52cqw * 15 / 512);
+  }
+  .join {
+    --s: calc(64cqw / 862);
+    --unit: calc(var(--s) * 27);
+    --dx: calc(var(--s) * -125);
+    --dy: calc(var(--s) * -108.5);
+  }
+  .beacon svg,
+  .join svg {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    margin: auto;
+    overflow: visible;
+  }
+  .beacon svg {
+    width: 52%;
+    height: 52%;
+  }
+  .join svg {
+    width: 64%;
+    height: 64%;
+  }
+
+  /* the beacon: the waves arrive one after the other (0.2s apart), each finishing its growth from 76% (only the last stretch
+     is seen), hold 1s, fade */
+  .wave1,
+  .wave2 {
+    transform-box: view-box;
+    transform-origin: 255.5px 256px;
+  }
+  .wave1 {
+    animation: wave1 3s infinite;
+  }
+  .wave2 {
+    animation: wave2 3s infinite;
+  }
+  @keyframes wave1 {
+    0%, 12% { opacity: 0; transform: scale(0.76); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    18% { opacity: 1; }
+    26% { transform: none; }
+    26%, 66% { opacity: 1; animation-timing-function: ease-in; }
+    76%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes wave2 {
+    0%, 19% { opacity: 0; transform: scale(0.76); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    25% { opacity: 1; }
+    33% { transform: none; }
+    33%, 66% { opacity: 1; animation-timing-function: ease-in; }
+    76%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* cf: both letters set off together and cover the first 94% of the road fast; then they catch, creep a little as if stuck,
+     and snap into place */
+  .c,
+  .f {
+    transform-box: fill-box;
+  }
+  .c {
+    animation: clickLeft 3s infinite;
+  }
+  .f {
+    animation: clickRight 3s infinite;
+  }
+  @keyframes clickLeft {
+    0%, 6% { opacity: 0; transform: translateX(-170%); animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1); }
+    9% { opacity: 1; }
+    18% { transform: translateX(-10%); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    21.5% { transform: translateX(-6.5%); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
+    22% { transform: translateX(1.5%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    25.5%, 63% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+    73%, 100% { opacity: 0; transform: none; }
+  }
+  @keyframes clickRight {
+    0%, 6% { opacity: 0; transform: translateX(170%); animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1); }
+    9% { opacity: 1; }
+    18% { transform: translateX(10%); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    21.5% { transform: translateX(6.5%); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
+    22% { transform: translateX(-1.5%); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    25.5%, 63% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+    73%, 100% { opacity: 0; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave1,
+    .wave2,
+    .c,
+    .f {
+      animation: none;
+    }
+  }
+}

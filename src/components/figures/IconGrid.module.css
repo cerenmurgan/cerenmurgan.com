@@ -1,0 +1,20 @@
+@layer components {
+  .icons {
+    gap: var(--set-gap);
+  }
+  /* the drawing takes the middle half of its tile */
+  .icons img {
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 25%;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: #101010;
+    box-shadow: var(--shadow-card);
+  }
+  @media (min-width: 768px) {
+    .icons img {
+      border-radius: var(--radius-lg);
+    }
+  }
+}
