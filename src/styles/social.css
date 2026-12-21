@@ -1,0 +1,48 @@
+/* ---------- social: stage, IG frame, X card ---------- */
+.cs-stage{background:#1C2126;border-radius:20px;padding:clamp(20px,4vw,56px);overflow:hidden}
+.ig-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}
+.ig-row.stagger>:nth-child(2){margin-top:clamp(0px,4vw,48px)}
+.ig-solo{max-width:420px;margin:0 auto}
+.lv-row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(12px,2.4vw,32px);align-items:center}   /* the letter leads, large enough to read at a glance; the light poem beside it (Ceren, Dec 16) */
+@media (max-width:760px){ .lv-row{grid-template-columns:1fr;max-width:480px;margin:0 auto} }
+.lv-side{display:grid;gap:var(--g,clamp(12px,2.4vw,32px));min-width:0}
+/* Ceren (Dec 16): the letter row fits one grid. No post chrome here, and the columns are sized from the images' own ratios,
+   so the letter's height equals the poem plus the carousel plus one gap */
+.lv-stage{container-type:inline-size}
+.lv-row{--g:clamp(12px,2.4vw,32px);gap:var(--g)}
+.lv-row .ig header,.lv-row .ig-acts{display:none}
+@media (min-width:761px){ .lv-row.fit{align-items:start;grid-template-columns:calc(((100cqw - var(--g)) * (var(--rp) + var(--rc)) + var(--g)) / (var(--rl) + var(--rp) + var(--rc))) minmax(0,1fr)} }   /* the poem over the Studio launch carousel, beside the letter */
+.ig-row.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin:0 auto}
+@media (max-width:760px){ .ig-row.duo{grid-template-columns:1fr;max-width:380px} }
+.ig{background:#fff;border-radius:14px;overflow:hidden;color:#1C2126;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);min-width:0}
+.ig header{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:13px}
+.ig header img{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 1px #EAEDF0}
+.ig header b{font-weight:600;flex:1}
+.ig header em{font-style:normal;color:#52616F;letter-spacing:1px}
+.ig-media img{display:block;width:100%;height:auto}
+.ig-acts{display:flex;align-items:center;gap:14px;padding:10px 12px 12px;color:#1C2126}
+.ig-acts svg{width:22px;height:22px;flex:none}
+.ig-acts .bm{margin-left:auto}
+.ig-dots{display:flex;gap:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ig-acts{position:relative}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#D6DCE1;transition:background .3s}
+.ig-dots i.on{background:#5C7CFF}
+.ig-car{position:relative}
+.ig-car+.ig-acts{padding-top:12px}
+.ig-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.ig-track::-webkit-scrollbar{display:none}
+.ig-track{background:#1C2126}   /* any sub-pixel sliver at a slide's edge shows the stage's dark, not the card's white */
+.ig-track img{flex:0 0 calc(100% + 1px);width:calc(100% + 1px);margin-right:-1px;height:auto;scroll-snap-align:start}   /* each slide reaches 1px under the next, so no gap opens at fractional widths */
+.ig-nav{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1C2126;font-size:18px;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;display:grid;place-items:center;padding:0}
+.ig-nav.ig-p{left:8px}.ig-nav.ig-n{right:8px}
+.ig-count{position:absolute;top:10px;right:10px;background:rgba(28,33,38,.75);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+/* ---------- thumbnail loop ---------- */
+.cs-loop{position:relative;aspect-ratio:2/1;border-radius:20px;overflow:hidden;background:#1C2126;outline:none;cursor:pointer}
+.cs-loop img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s ease}
+.cs-loop img.on{opacity:1;z-index:2}
+.cs-loop img.was{opacity:1;z-index:1;transition:none}
+.cs-segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-top:16px}
+.cs-segs i{height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;cursor:pointer}
+.cs-segs b{display:block;height:100%;width:0;background:#fff}
+.cs-segs i.done b{width:100%}
+.cs-segs i.run b{width:100%;transition:width var(--dur,2.6s) linear}

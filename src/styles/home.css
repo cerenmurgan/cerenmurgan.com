@@ -1,0 +1,40 @@
+/* ---------- Home ---------- */
+main{max-width:var(--wrap);margin:0 auto}
+.home{padding-top:152px;padding-bottom:120px}
+.intro{margin:0 0 28px}
+.intro h1{margin:0 0 4px;font-size:1.25em;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-0.025em}
+.intro p{margin:0;color:var(--weak);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.grid>li{display:flex;min-width:0}
+.grid .card{width:100%}
+.card{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;aspect-ratio:290/208;max-width:100%;
+  background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);text-align:left;text-decoration:none;color:inherit;
+  padding:0 28px 28px;transition:box-shadow .3s ease;transform:translateY(var(--lift,0px)) rotate(var(--rot,0deg));will-change:transform}
+.card:hover{box-shadow:var(--shadow-up)}
+.wm{position:absolute;right:-12%;bottom:-38%;height:120%;width:auto;filter:grayscale(1);opacity:.045;pointer-events:none;
+  transition:opacity .4s ease,transform .8s var(--spring)}
+.card:hover .wm{opacity:0}
+/* background: a faint pool of the brand's own liquid resting in the corner; same rule and same curvy shape language for every brand */
+.stain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:url(#liquidgoo);opacity:.1;transition:opacity .4s ease}
+.card:hover .stain{opacity:0}
+body.bg-mark .stain,body.bg-markfull .stain,body:not(.bg-mark):not(.bg-markfull) .wm{display:none}
+/* the set rule: every mark is fully inside the card's height (never cut at top or bottom), vertically centred,
+   at the same optical size, and every mark bleeds off the right edge by the same share of its own width (40%).
+   Ink weight is evened out too: a heavy solid mark (ArgosAI's eye) gets a lighter tint than a thin line mark (SOCRadar's rings). */
+body.bg-markfull .wm{left:auto;right:0;top:50%;bottom:auto;height:var(--wmh,84%);width:auto;max-width:none;transform:translate(40%,-50%);opacity:var(--wmo,.05)}
+body.bg-none .stain,body.bg-none .wm{display:none}
+.liquid{position:absolute;inset:0;pointer-events:none}
+.liquid canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:url(#liquidgoo)}
+.card .strip{transition:opacity .35s ease}
+.card:hover .strip{opacity:0;transition:opacity .05s}
+.liquid canvas.snake{filter:none}
+
+.logo{position:relative;flex:1;display:flex;align-items:center;justify-content:flex-start;width:100%;padding-top:14px}
+.logo img{display:block;height:auto;max-width:100%;transform-origin:left center;transform:translate(var(--mx,0px),var(--my,0px)) scale(var(--ls,1));transition:transform 1s cubic-bezier(.22,1,.36,1)}  /* soft ease-out, no bounce */
+.card:hover .logo img{--ls:1.1;--my:calc(var(--cy,0px)*.6)}   /* grows and settles a little above the middle of the card */
+@media (prefers-reduced-motion:reduce){.logo img{transition:none}.card:hover .logo img{--ls:1.05;--my:0px}}
+.name{position:relative;display:block;margin:0;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-0.02em}
+.meta{position:relative;display:block;margin:2px 0 0;font-size:12px;color:var(--weak);font-variant-numeric:tabular-nums}
+.strip{position:absolute;left:28px;right:28px;bottom:0;height:3px;display:flex;border-radius:2px 2px 0 0;overflow:hidden}
+.strip i{flex:1}
+@media (max-width:540px){.grid{grid-template-columns:1fr}.home{padding-top:120px}}

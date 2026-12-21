@@ -3,11 +3,16 @@
   "private": true,
   "description": "Ceren Murgan's portfolio site",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "serve": "node scripts/serve.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build",
+    "serve": "vite preview",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "wrangler": "^4.176.0"
-  }
+  },
+  "type": "module"
 }

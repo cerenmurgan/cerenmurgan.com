@@ -1,0 +1,164 @@
+/* ---------- symbol cycler ---------- */
+.cs-cyc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+/* SecFusion's pair (Dec 15), built like aiXplain's: square tiles, a faint construction grid, a vignette; on SecFusion's near-black */
+.sf-anim{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#18191B;container-type:inline-size}
+.sf-anim .cs-grid{background-size:var(--u) var(--u);background-position:calc(50% + var(--u) / 2 + var(--dx,0px)) calc(50% + var(--u) / 2 + var(--dy,0px))}
+/* grids fitted to the marks: the beacon is built on 15-unit steps from the centre of its head (head radius 3, waves at 6 to 10 and 13 to 17);
+   the cf on 27-unit steps from the centre of the c (dot radius 3, c from 6 to 10) */
+.sf-anim.mark{--u:calc(52cqw * 15 / 512)}
+.sf-anim.cf{--s:calc(64cqw / 862);--u:calc(var(--s) * 27);--dx:calc(var(--s) * -125);--dy:calc(var(--s) * -108.5)}
+.sf-anim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#18191B 78%);pointer-events:none;z-index:1}
+.sf-anim svg{position:absolute;z-index:2;inset:0;margin:auto;overflow:visible}
+.sf-mark{width:52%;height:52%}
+.sf-cf{width:64%;height:64%}
+/* the beacon: the waves arrive one after the other (0.2s apart), each finishing its growth from 76% (only the last stretch is seen), hold 1s, fade */
+.sf-a1,.sf-a2{transform-box:view-box;transform-origin:255.5px 256px}
+.sf-a1{animation:sfWave1 3s infinite}
+.sf-a2{animation:sfWave2 3s infinite}
+@keyframes sfWave1{0%,12%{opacity:0;transform:scale(.76);animation-timing-function:cubic-bezier(.2,.8,.2,1)}18%{opacity:1}26%{transform:none}26%,66%{opacity:1;animation-timing-function:ease-in}76%,100%{opacity:0;transform:none}}
+@keyframes sfWave2{0%,19%{opacity:0;transform:scale(.76);animation-timing-function:cubic-bezier(.2,.8,.2,1)}25%{opacity:1}33%{transform:none}33%,66%{opacity:1;animation-timing-function:ease-in}76%,100%{opacity:0;transform:none}}
+/* cf: both letters set off together and cover the first 94% of the road fast; then they catch, creep a little as if stuck, and snap into place */
+.sf-c,.sf-f{transform-box:fill-box}
+.sf-c{animation:sfClickL 3s infinite}
+.sf-f{animation:sfClickR 3s infinite}
+@keyframes sfClickL{0%,6%{opacity:0;transform:translateX(-170%);animation-timing-function:cubic-bezier(.2,.75,.3,1)}
+  9%{opacity:1}18%{transform:translateX(-10%);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  21.5%{transform:translateX(-6.5%);animation-timing-function:cubic-bezier(.6,0,1,1)}
+  22%{transform:translateX(1.5%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  25.5%,63%{opacity:1;transform:none;animation-timing-function:ease-in}73%,100%{opacity:0;transform:none}}
+@keyframes sfClickR{0%,6%{opacity:0;transform:translateX(170%);animation-timing-function:cubic-bezier(.2,.75,.3,1)}
+  9%{opacity:1}18%{transform:translateX(10%);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  21.5%{transform:translateX(6.5%);animation-timing-function:cubic-bezier(.6,0,1,1)}
+  22%{transform:translateX(-1.5%);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  25.5%,63%{opacity:1;transform:none;animation-timing-function:ease-in}73%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){ .sf-a1,.sf-a2,.sf-c,.sf-f{animation:none} }
+/* ArgosAI's pair (Dec 16), built like SecFusion's: square tiles, a construction grid fitted to the marks, a vignette; on ArgosAI's black */
+.ag-anim{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1A1A1A;container-type:inline-size}
+.ag-anim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#1A1A1A 78%);pointer-events:none;z-index:1}
+.ag-anim .cs-grid{background-size:var(--u) var(--u);background-position:calc(50% + var(--u) / 2 + var(--dx,0px)) calc(50% + var(--u) / 2 + var(--dy,0px))}
+/* the eye: grid of half the pupil's radius, through the pupil's centre; the symbols: 60-unit steps (the ring's weight and its gaps) through the centre */
+.ag-anim.eye{--s:calc(64cqw / 1020);--u:calc(var(--s) * 78.5);--dy:calc(var(--s) * 58.3)}
+.ag-anim.syms{--s:calc(52cqw / 480);--u:calc(var(--s) * 60)}
+.ag-anim svg{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible}
+.ag-eye{width:64cqw;height:calc(64cqw * 695 / 1020)}
+.ag-sym{width:52cqw;height:52cqw}
+/* the eye opens from a closed line, the pupil comes in, looks left, looks right, comes back to the middle, holds, fades */
+.ag-lids,.ag-pupil{transform-box:view-box}
+.ag-lids{transform-origin:510px 387px;animation:agLids 4s infinite}
+.ag-pupil{transform-origin:509.5px 405.8px;animation:agPupil 4s infinite}
+@keyframes agLids{0%,6%{opacity:0;transform:scaleY(.06);animation-timing-function:cubic-bezier(.2,.8,.2,1)}8%{opacity:1}20%{transform:none}20%,88%{opacity:1;animation-timing-function:ease-in}96%,100%{opacity:0;transform:none}}
+@keyframes agPupil{0%,14%{opacity:0;transform:scale(0);animation-timing-function:cubic-bezier(.34,1.45,.64,1)}16%{opacity:1}26%{transform:none;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  34%{transform:translateX(-48px);animation-timing-function:linear}46%{transform:translateX(-48px);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  58%{transform:translateX(48px);animation-timing-function:linear}66%{transform:translateX(48px);animation-timing-function:cubic-bezier(.45,0,.25,1)}
+  76%{transform:none}76%,88%{opacity:1;animation-timing-function:ease-in}96%,100%{opacity:0;transform:none}}
+/* the product symbols, one after another: the ring turns into place, the sign pops in its product's gradient */
+.ag-s .ring,.ag-s .sign{transform-box:view-box;transform-origin:240px 240px;opacity:0}
+.ag-s .ring{transform:rotate(-90deg) scale(.92);transition:transform .9s cubic-bezier(.34,1.25,.64,1),opacity .3s ease}
+.ag-s .sign{transform:scale(.3);transition:transform .6s cubic-bezier(.34,1.56,.64,1) .25s,opacity .2s ease .25s}
+.ag-s.on .ring,.ag-s.on .sign{opacity:1;transform:none}
+.ag-s.off .ring{opacity:0;transform:rotate(90deg) scale(.92);transition:transform .5s cubic-bezier(.5,0,.75,0),opacity .35s ease .1s}
+.ag-s.off .sign{opacity:0;transform:scale(.3);transition:transform .35s cubic-bezier(.5,0,.75,0),opacity .25s ease}
+.ag-anim .cs-cyc-tag{color:#8A8A8A}
+@media (prefers-reduced-motion:reduce){ .ag-lids,.ag-pupil{animation:none} .ag-s .ring,.ag-s .sign{transition:none!important} }
+/* GO4's pair (Dec 16): on the studio's near-black. The logo: G and O roll in, the 4 springs up. The owner: the drawing rises into the pose */
+.go-anim{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#212325;container-type:inline-size}
+.go-anim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#212325 78%);pointer-events:none;z-index:1}
+.go-anim .cs-grid{background-size:var(--u) var(--u);background-position:calc(50% + var(--u) / 2 + var(--dx,0px)) calc(50% + var(--u) / 2 + var(--dy,0px))}
+/* the logo: grid steps of a sixth of the G's diameter, through the centre of the G */
+.go-anim.logo{--s:calc(64cqw / 3200);--u:calc(var(--s) * 245);--dx:calc(var(--s) * -765)}
+.go-anim.pose{--u:8cqw}
+.go-anim svg,.go-anim img{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%)}
+.go-logo{width:64cqw;height:calc(64cqw * 1671 / 3200);overflow:visible}
+.go-g,.go-o,.go-4{transform-box:fill-box;transform-origin:center}
+.go-g{animation:goG 3s infinite}
+.go-o{animation:goO 3s infinite}
+.go-4{animation:go4 3s infinite}
+@keyframes goG{0%,6%{opacity:0;transform:translateX(-140%) rotate(-240deg);animation-timing-function:cubic-bezier(.2,.8,.25,1)}10%{opacity:1}26%,100%{opacity:1;transform:none}}
+@keyframes goO{0%,10%{opacity:0;transform:translateX(-140%) rotate(-240deg);animation-timing-function:cubic-bezier(.2,.8,.25,1)}14%{opacity:1}30%,100%{opacity:1;transform:none}}
+@keyframes go4{0%,28%{opacity:0;transform:translateY(70%) scale(.4);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}30%{opacity:1}42%,100%{opacity:1;transform:none}}
+/* the fade-out runs on the whole logo as one unit, so the G and O never show their overlap while fading */
+.go-fade{animation:goFade 3s infinite}
+@keyframes goFade{0%,72%{opacity:1;animation-timing-function:ease-in}82%,100%{opacity:0}}
+.go-anim .go-pose{height:72cqw;width:auto;max-width:none;animation:goPose 3s infinite}
+@keyframes goPose{0%,6%{opacity:0;clip-path:inset(100% 0 0 0);transform:translate(-50%,-44%);animation-timing-function:cubic-bezier(.2,.8,.25,1)}10%{opacity:1}40%{clip-path:inset(0);transform:translate(-50%,-50%)}40%,72%{opacity:1;animation-timing-function:ease-in}82%,100%{opacity:0;clip-path:inset(0);transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){ .go-g,.go-o,.go-4,.go-pose,.go-fade{animation:none} }
+/* SOCRadar's pair (Dec 16). The radar: the O of the logo sends its two arcs out, inner then outer, on SOCRadar navy.
+   The products: the same navy icon, its sign changing from ThreatFusion to RiskPrime to AttackMapper, on SOCRadar's lightest grey */
+.so-anim{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1B1B2A;container-type:inline-size}
+.so-anim.light{background:#1B1B2A}
+.so-anim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#1B1B2A 78%);pointer-events:none;z-index:1}
+.so-anim.light::after{background:radial-gradient(circle at center,transparent 38%,#1B1B2A 78%)}
+
+.so-anim .cs-grid{background-size:var(--u) var(--u);background-position:calc(50% + var(--u) / 2 + var(--dx,0px)) calc(50% + var(--u) / 2 + var(--dy,0px))}
+/* the radar grid: 60-unit steps through the centre of the O; the icon grid: tenths of the icon */
+.so-anim.radar{--s:calc(64cqw / 1240);--u:calc(var(--s) * 60);--dx:calc(var(--s) * -12)}
+.so-anim.prods{--u:calc(72cqw / 10)}
+.so-anim svg,.so-anim .so-icon{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%)}
+.so-radar{height:64cqw;width:calc(64cqw * 1022 / 1240);overflow:visible}
+.so-in,.so-out{transform-box:view-box;transform-origin:499px 620px}
+.so-in{animation:soIn 3s infinite}
+.so-out{animation:soOut 3s infinite}
+@keyframes soIn{0%,12%{opacity:0;transform:scale(.8);animation-timing-function:cubic-bezier(.2,.8,.2,1)}17%{opacity:1}26%{transform:none}26%,66%{opacity:1;animation-timing-function:ease-in}76%,100%{opacity:0;transform:none}}
+@keyframes soOut{0%,19%{opacity:0;transform:scale(.84);animation-timing-function:cubic-bezier(.2,.8,.2,1)}24%{opacity:1}33%{transform:none}33%,66%{opacity:1;animation-timing-function:ease-in}76%,100%{opacity:0;transform:none}}
+.so-icon{width:72cqw;height:72cqw}   /* without the navy icon shape the signs read small; enlarged to sit at the radar's size */
+.so-icon img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.so-s{opacity:0;transform:scale(.6);transition:transform .55s cubic-bezier(.34,1.56,.64,1) .1s,opacity .25s ease .1s}
+.so-s.on{opacity:1;transform:none}
+.so-s.off{opacity:0;transform:scale(.6);transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .25s ease}
+.so-anim.light .cs-cyc-name{color:#fff}
+.so-anim.light .cs-cyc-tag{color:#8A8AA3}
+@media (prefers-reduced-motion:reduce){ .so-in,.so-out{animation:none} .so-s{transition:none!important} }
+/* Black Kite's pair (Dec 19), built like the others: square tiles, a grid, a vignette, on Black Kite's black.
+   The kite: its three chevrons fly in one after the other and click into the symbol. The grade: the C+ ring from the website, drawn in code */
+.bk-anim{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#0D0D0D;container-type:inline-size}
+.bk-anim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#0D0D0D 78%);pointer-events:none;z-index:1}
+.bk-anim .cs-grid{--u:4cqw;background-size:var(--u) var(--u);background-position:calc(50% + var(--u) / 2) calc(50% + var(--u) / 2)}
+.bk-anim.grade .cs-grid{--u:8cqw}   /* the grade ring keeps the larger grid; only the kite got the finer one */
+.bk-anim svg{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible}
+.bk-kite{width:60cqw;height:auto}
+.bk-o,.bk-m,.bk-i{transform-box:view-box}
+.bk-o{animation:bkIn1 3.4s infinite}
+.bk-m{animation:bkIn2 3.4s infinite}
+.bk-i{animation:bkIn3 3.4s infinite}
+@keyframes bkIn1{0%,4%{opacity:0;transform:translateX(-7800px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}9%{opacity:1}22%,100%{opacity:1;transform:none}}
+@keyframes bkIn2{0%,16%{opacity:0;transform:translateX(-7800px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}21%{opacity:1}34%,100%{opacity:1;transform:none}}
+@keyframes bkIn3{0%,28%{opacity:0;transform:translateX(-7800px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}33%{opacity:1}46%,100%{opacity:1;transform:none}}
+.bk-fade{animation:bkFade 3.4s infinite}
+@keyframes bkFade{0%{opacity:0}4%,74%{opacity:1;animation-timing-function:ease-in}84%,100%{opacity:0}}   /* hidden at both ends of the loop, so the finished kite never shows for a frame while the pieces reset */
+.bk-grade{width:100cqw;height:100cqw}
+/* Black Kite icon drawings (Dec 19): one per dark tile, seven a row, grouped by theme row by row */
+.bk-icons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.bk-icon{aspect-ratio:1;border-radius:16px;background:#101010;display:grid;place-items:center;box-shadow:var(--shadow)}
+.bk-icon img{width:50%;height:50%;object-fit:contain;display:block}
+@media (max-width:760px){ .bk-icons{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px} .bk-icon{border-radius:10px} }
+@media (prefers-reduced-motion:reduce){ .bk-o,.bk-m,.bk-i,.bk-fade{animation:none} }
+/* phones: each screen scrolls down its page and back, slowly, a little out of step with its neighbours */
+.g-phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:clamp(24px,4vw,48px) clamp(24px,5vw,64px);background:#F5F5F7;border-radius:20px}
+.g-phone{border-radius:clamp(18px,3vw,34px);background:#1D1D1F;padding:clamp(5px,.8vw,9px);box-shadow:0 1px 2px rgba(24,24,27,.1),0 18px 36px -16px rgba(24,24,27,.35)}
+.g-phone .gp-view{position:relative;aspect-ratio:9/19.5;overflow:hidden;border-radius:clamp(13px,2.3vw,26px);background:#fff;clip-path:inset(0 0 1px 0 round clamp(13px,2.3vw,26px))}   /* trims the sub-pixel sliver left under the page at the bottom of its run */
+.g-phone img{position:absolute;left:0;top:0;width:calc(100% + 1px);height:auto;max-width:none;will-change:transform}   /* moved by script: a steady 300px/s down, back up 10x faster */
+@media (max-width:560px){ .g-phones{gap:10px;padding:16px} }
+.g-stack{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:clamp(20px,4vw,40px) clamp(20px,6vw,72px);display:grid;gap:clamp(12px,2vw,20px);justify-items:center}
+.g-stack img{display:block;width:100%;height:auto}
+.g-grid.tile img{background:#fff;padding:14%;box-sizing:border-box}   /* marks with their own rounded corners sit on a white card, so the card's corners never show behind theirs */
+.cs-cycler{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#1C2126;container-type:inline-size;cursor:pointer;outline:none}
+.cs-cycler::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,transparent 38%,#1C2126 78%);pointer-events:none;z-index:1}
+.cs-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)}
+.cs-cycler.new .cs-grid,.cs-cycler.new .cs-sym{--u:calc(56cqw / 23)}
+.cs-cycler.new .cs-grid{background-size:var(--u) var(--u);background-position:calc(50% - 11 * var(--u)) calc(50% - 7.5 * var(--u))}
+.cs-sym{position:absolute;left:calc(50% - 11.5 * var(--u));top:calc(50% - var(--t,8) * var(--u));width:calc(23 * var(--u));height:calc(var(--hu) * var(--u));z-index:2;pointer-events:none}
+.cs-sym .b{position:absolute;top:0;bottom:0;left:calc(var(--k) * 3 * var(--u));width:calc(2 * var(--u));overflow:hidden;opacity:0;transform:translateY(var(--from));
+  transition:transform .75s cubic-bezier(.34,1.45,.64,1) calc(var(--k) * 55ms),opacity .3s ease calc(var(--k) * 55ms)}
+.cs-sym .b img{position:absolute;top:0;left:calc(var(--k) * -3 * var(--u));width:calc(23 * var(--u));height:100%;max-width:none}
+.cs-sym.on .b{opacity:1;transform:none}
+.cs-sym.off .b{opacity:0;transform:translateY(calc(var(--from) * -1));transition:transform .45s cubic-bezier(.5,0,.75,0) calc(var(--k) * 35ms),opacity .3s ease calc(var(--k) * 35ms + 120ms)}
+.cs-cycler.legacy .cs-grid,.cs-cycler.legacy .cs-lsym{--L:calc(100cqw / 28)}
+.cs-cycler.legacy .cs-grid{background-size:var(--L) var(--L);background-position:0 0}   /* 28 whole squares across, a line still through the centre */   /* the icons' 24-unit grid: one line through the centre */
+.cs-cycler .cs-lsym{position:absolute;left:calc(50% - var(--x) * var(--L));top:calc(50% - var(--y) * var(--L));width:calc(var(--w) * var(--L));height:auto;max-width:none;z-index:2;pointer-events:none;
+  opacity:0;clip-path:circle(0% at 50% 50%);transform:rotate(-12deg) scale(.85);transition:clip-path .8s cubic-bezier(.65,0,.35,1),transform 1s cubic-bezier(.34,1.45,.64,1),opacity .2s}
+.cs-cycler .cs-lsym.on{opacity:1;clip-path:circle(80% at 50% 50%);transform:none}
+.cs-cycler .cs-lsym.off{opacity:0;transform:scale(1.12);transition:opacity .35s ease,transform .45s ease}
+.cs-cyc-ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:clamp(14px,2.4vw,24px);z-index:3;color:#fff}
+.cs-cyc-name{font-size:clamp(16px,2vw,22px);font-weight:600;letter-spacing:-0.02em}
+.cs-cyc-tag{font-size:12px;color:#6C8093}
+@media (prefers-reduced-motion:reduce){ .cs-sym .b,.cs-lsym{transition:none!important} }
