@@ -10,6 +10,17 @@ Nobody deploys by hand. Hosting is on Cloudflare's free plan and the site never 
 
 Only `index.html` and `assets/` are published. `_resources/` is never in git and never published.
 
+Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurgan.com` is registered).
+
+## Images and videos (Cloudinary)
+
+- The original files are in `assets/` and are published with the site.
+- On the live site, the page asks Cloudinary (free plan, cloud name `tslewu1b`) for each lazy image and each video at the size of its slot. Cloudinary fetches the file from the live site the first time, resizes it, and keeps the result. Nothing is uploaded by hand and no resized copies are in the project.
+- To add or replace an image or video: put the file in `assets/` and push. That is all. A replaced file gets a new version tag by itself, so Cloudinary never shows the old one.
+- If Cloudinary fails, or its monthly credits run out, the site shows the original files. Nothing breaks.
+- Usage: console.cloudinary.com, or `cld admin usage` in Terminal. The free plan has 25 credits a month.
+- On this Mac (`npm run serve`) Cloudinary is off and every file is the original.
+
 ## Where to see whether a deploy worked
 
 - **GitHub:** open the repository. A green check next to the latest commit means it is live. A red cross means it failed. Click it to see why.
@@ -31,4 +42,5 @@ Only `index.html` and `assets/` are published. `_resources/` is never in git and
 
 - Cloudflare Worker name: `cerenmurgan` (must match `name` in `wrangler.jsonc`).
 - Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Production branch: `main`.
-- Domain: `cerenmurgan.com`, registered and managed in the same Cloudflare account.
+- Domain: `cerenmurgan.com`, to be registered and managed in the same Cloudflare account. When it is live, nothing changes in the code: the page already accepts `cerenmurgan.com` and `www.cerenmurgan.com` (`MEDIA_HOSTS` in `index.html`).
+- Deploy by hand, if ever needed: `npm run deploy` (needs `npx wrangler login` once).

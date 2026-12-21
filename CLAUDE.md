@@ -24,4 +24,4 @@ When Ceren gives a new standing rule or a new fact about herself or her work, ad
 - Check visual changes yourself at 1280 px and 390 px before saying it's done.
 - Write to her in plain, short sentences. Say what changed, not how.
 - Hosting must stay free. Every push to `main` deploys the site (see `DEPLOY.md`).
-- Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository.
+- Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository. How it works: "Media through Cloudinary" in `index.html`, and `DEPLOY.md`.
