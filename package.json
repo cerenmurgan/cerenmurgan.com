@@ -1,0 +1,12 @@
+{
+  "name": "cerenmurgan.com",
+  "private": true,
+  "description": "Ceren Murgan's portfolio site",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

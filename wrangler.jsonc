@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers, static files only (no server code). Free plan.
+  // The name must match the Worker's name in the Cloudflare dashboard.
+  "name": "cerenmurgan",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    // Only this folder is published. `npm run build` fills it with index.html and assets/.
+    "directory": "./dist"
+  }
+}

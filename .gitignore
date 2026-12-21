@@ -1,5 +1,7 @@
 .DS_Store
 node_modules/
+dist/
+.wrangler/
 
 # Private handover material (resume, notes, tools). Never committed, never pushed.
 _resources/
