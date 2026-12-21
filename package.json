@@ -4,6 +4,7 @@
   "description": "Ceren Murgan's portfolio site",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {

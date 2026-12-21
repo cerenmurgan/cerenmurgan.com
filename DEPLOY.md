@@ -23,9 +23,9 @@ Only `index.html` and `assets/` are published. `_resources/` is never in git and
 
 ## Run it on this Mac
 
-- See the site locally: `python3 -m http.server 8791`, then open `http://localhost:8791`.
-- Check all pages: `node _resources/tools/check-pages.js http://localhost:8791/index.html` (must say "All pages clean").
-- Build without publishing: `npm run build`.
+- Build and see the site locally: `npm run build`, then `npm run serve`, then open `http://localhost:8791`.
+- Check all pages (while it is being served): `node _resources/tools/check-pages.js` (must say "All pages clean").
+- Use `npm run serve` for the page check, not `python3 -m http.server`. Python's server drops connections under load and the check then reports images as broken when they are fine.
 
 ## Setup facts
 
