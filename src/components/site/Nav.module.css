@@ -13,6 +13,9 @@
   .pill {
     pointer-events: auto;
     position: relative;
+    /* optical alignment (Ceren, Dec 21): a round end looks further in than a straight edge, so the pill hangs 4px over
+       the column's left edge. A 48px circle reads about as wide as a 42.5px square, about 3px a side; 4px is the nearest step */
+    margin-left: calc(-1 * var(--space-1));
     width: var(--nav-height);
     height: var(--nav-height);
     border-radius: calc(var(--nav-height) / 2);
