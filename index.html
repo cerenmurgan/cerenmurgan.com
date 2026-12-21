@@ -1641,7 +1641,7 @@ let currentSection = -1, navBrand = null, io = null;
    (still H.264, yuv420p, BT.709, no audio, same frames).
    Cloudinary fetches each file from this site the first time it is asked for. "src" stays the original file, and if
    Cloudinary fails, or the browser can't show AVIF, the original is used. Images that load at once (logos, first slides)
-   always use the original. Only on the live addresses in MEDIA_HOSTS: on this Mac every file is the original. */
+   always use the original, and so does a lazy image whose file also loads at once elsewhere on the page. Only on the live addresses in MEDIA_HOSTS: on this Mac every file is the original. */
 const MEDIA = window.MEDIA || null;
 const MEDIA_HOSTS = ["cerenmurgan.com", "www.cerenmurgan.com", "cerenmurgan.cerenmurgan-com.workers.dev"];
 const mediaOn = !!MEDIA && location.protocol === "https:" && MEDIA_HOSTS.includes(location.hostname);
@@ -1657,8 +1657,9 @@ if(mediaOn) app.addEventListener("error", e => {   // Cloudinary failed, or no A
 function fitMedia(){
   if(!mediaOn) return;
   if(mediaGrow) mediaGrow.disconnect();
+  const atOnce = new Set([...app.querySelectorAll('img:not([loading="lazy"])[src^="assets/"]')].map(i => i.getAttribute("src")));
   app.querySelectorAll('img[loading="lazy"][src^="assets/"]').forEach(im => {
-    const p = im.getAttribute("src").slice(7), v = MEDIA[p]; if(!v) return;
+    const p = im.getAttribute("src").slice(7), v = MEDIA[p]; if(!v || atOnce.has("assets/" + p)) return;   // already loading as the original elsewhere on the page
     const n = slotNeed(im, v); if(n < 1) return;
     im._v = v; im._need = n; im.sizes = n + "px";
     im.srcset = MEDIA_STEPS.filter(x => x <= v[0] * .8).map(x => `${cld("image", p, v, x)} ${x}w`).concat(`${cld("image", p, v, 0)} ${v[0]}w`).join(", ");
