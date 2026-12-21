@@ -72,14 +72,16 @@
   }
   .separator {
     padding: 0 var(--space-2);
-    color: var(--color-faint);
+    /* ink with opacity, not a solid grey, so it sits naturally on the blurred glass (Ceren, Dec 21).
+       19% ink on white is the old separator grey; 64% is the caption grey */
+    color: color-mix(in srgb, var(--color-ink) 19%, transparent);
     transition: opacity 0.25s ease;
   }
   .section {
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    color: var(--color-text-weak);
+    color: color-mix(in srgb, var(--color-ink) 64%, transparent);
     transition:
       opacity 0.2s ease,
       transform 0.35s var(--ease-spring);
