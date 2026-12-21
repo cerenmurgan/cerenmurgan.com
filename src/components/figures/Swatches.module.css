@@ -7,42 +7,31 @@
   .swatches ul {
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   }
-  /* a chip: the value at the bottom left; a named chip has the name on its own line above it */
+  /* a chip takes its height from its words (Ceren, Dec 21): one line for a value, two when the color has a name.
+     Chips in one row are as tall as the tallest of them; the words start at the top */
   .chip {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 2px;
     min-width: 0;
     padding: var(--space-2);
     border-radius: var(--radius-md);
   }
+  .chip b,
+  .chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .outlined {
     box-shadow: inset 0 0 0 1px var(--color-line);
-  }
-  /* the main colors, leading */
-  .main .chip {
-    aspect-ratio: 2.4 / 1;
-    padding: var(--space-4);
   }
   /* phones: the scale four a row, the helpers two a row */
   .swatches .scale {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .scale .chip {
-    aspect-ratio: 1 / 1.15;
-  }
   /* helper colors, set apart */
   .swatches .helpers {
     margin-top: var(--space-4);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .helpers .chip {
-    aspect-ratio: 3.2 / 1;
-  }
-  .gradients .chip {
-    aspect-ratio: auto;
-    height: 112px;
   }
 
   @media (min-width: 768px) {
@@ -52,9 +41,6 @@
     .swatches .scale,
     .swatches .helpers {
       grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    }
-    .gradients .chip {
-      height: 160px;
     }
   }
 }

@@ -87,8 +87,10 @@ export function Nav() {
   // the pill's width follows its words
   const fit = useCallback(() => {
     if (!work || !workLink.current) return setWidth(null);
-    const section = shown >= 0 ? separator.current!.offsetWidth + sectionButton.current!.offsetWidth : 0;
-    setWidth(Math.ceil(48 + 2 + workLink.current.offsetWidth + section + 20));
+    // exact widths (not rounded one by one), rounded up once at the end: the pill ends 20px after its last word, to the pixel
+    const wide = (el: Element) => el.getBoundingClientRect().width;
+    const section = shown >= 0 ? wide(separator.current!) + wide(sectionButton.current!) : 0;
+    setWidth(Math.ceil(48 + 2 + wide(workLink.current) + section + 20));
   }, [work, shown]);
   useLayoutEffect(fit, [fit]);
   useEffect(() => {

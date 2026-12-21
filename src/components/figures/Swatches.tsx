@@ -19,15 +19,34 @@ export function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function Chip({ hex, name }: Swatch) {
-  const light = luminance(hex);
+interface ChipProps {
+  /** the color's name, on its own line above the value */
+  name?: string;
+  /** the value shown: a hex code, or a few words */
+  value?: string;
+  /** any CSS background: a hex code or a gradient */
+  background: string;
+  /** the hex that decides whether the words are dark or white (the first color of a gradient) */
+  tone: string;
+  /** the words' color, when the brand sets it (aiXplain's eight are always white) */
+  color?: string;
+  /** more about the color, kept at the bottom of the chip */
+  children?: React.ReactNode;
+  className?: string;
+}
+
+/** One color chip. Its height comes from its words (Ceren, Dec 21): one line for a value, two when the color has a name.
+    Chips in one row are as tall as the tallest of them. Every color row on the site is made of these. */
+export function Chip({ name, value, background, tone, color, children, className }: ChipProps) {
+  const light = luminance(tone);
   return (
     <li
-      className={cx(styles.chip, light > 0.8 && styles.outlined)}
-      style={{ background: hex, color: light > 0.45 ? "var(--color-ink)" : "#fff" }}
+      className={cx(styles.chip, light > 0.8 && styles.outlined, className)}
+      style={{ background, color: color ?? (light > 0.45 ? "var(--color-ink)" : "#fff") }}
     >
       {name && <b>{name}</b>}
-      {hex}
+      {value && <span>{value}</span>}
+      {children}
     </li>
   );
 }
@@ -38,20 +57,20 @@ export function Swatches({ main, scale, helpers, gradients }: Props) {
     <div className={`${styles.swatches} type-caption tabular`}>
       <ul className={styles.main} style={{ "--n": main.length } as React.CSSProperties}>
         {main.map((s) => (
-          <Chip key={s.hex + s.name} {...s} />
+          <Chip key={s.hex + s.name} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
         ))}
       </ul>
       {scale && (
         <ul className={styles.scale} style={{ "--n": scale.length } as React.CSSProperties}>
           {scale.map((s) => (
-            <Chip key={s.hex} {...s} />
+            <Chip key={s.hex} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
           ))}
         </ul>
       )}
       {helpers && (
         <ul className={styles.helpers} style={{ "--n": helpers.length } as React.CSSProperties}>
           {helpers.map((s) => (
-            <Chip key={s.hex + s.name} {...s} />
+            <Chip key={s.hex + s.name} name={s.name} value={s.hex} background={s.hex} tone={s.hex} />
           ))}
         </ul>
       )}
@@ -61,17 +80,13 @@ export function Swatches({ main, scale, helpers, gradients }: Props) {
           style={{ "--n": gradients.length } as React.CSSProperties}
         >
           {gradients.map((g) => (
-            <li
+            <Chip
               key={g.name}
-              className={styles.chip}
-              style={{
-                background: `linear-gradient(${g.from}, ${g.to})`,
-                color: luminance(g.from) > 0.45 ? "var(--color-ink)" : "#fff",
-              }}
-            >
-              <b>{g.name}</b>
-              {g.from} to {g.to}
-            </li>
+              name={g.name}
+              value={`${g.from} to ${g.to}`}
+              background={`linear-gradient(${g.from}, ${g.to})`}
+              tone={g.from}
+            />
           ))}
         </ul>
       )}

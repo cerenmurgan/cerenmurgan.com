@@ -13,20 +13,28 @@
   .pill {
     pointer-events: auto;
     position: relative;
-    /* optical alignment (Ceren, Dec 21): a round end looks further in than a straight edge, so the pill hangs 4px over
-       the column's left edge. A 48px circle reads about as wide as a 42.5px square, about 3px a side; 4px is the nearest step */
-    margin-left: calc(-1 * var(--space-1));
+    isolation: isolate;
+    /* optical alignment (Ceren, Dec 21): a round end looks further in than a straight edge, so the pill hangs 6px over
+       the column's left edge. A one-off value by eye, on purpose not from the space scale */
+    margin-left: -6px;
     width: var(--nav-height);
     height: var(--nav-height);
     border-radius: calc(var(--nav-height) / 2);
     overflow: hidden;
-    /* glass (Ceren, Dec 21): mostly opaque, with what is behind it blurred. The section menu uses the same */
-    background: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
     box-shadow: var(--shadow-pill);
     /* no bounce on the width (Ceren, Dec 21): it eases to its new size and stops */
     transition: width 0.5s var(--ease-out);
+  }
+  /* glass (Ceren, Dec 21): mostly opaque, with what is behind it blurred. The blur sits on a layer of its own that
+     touches all four sides, under the words, instead of on the pill itself. The section menu uses the same glass */
+  .pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
   }
   .avatar {
     position: absolute;
@@ -46,6 +54,8 @@
   .where {
     position: absolute;
     inset: 0 auto 0 var(--nav-height);
+    /* always as wide as its words, however narrow the pill is at that moment: the pill measures this to set its width */
+    width: max-content;
     display: flex;
     align-items: center;
     padding: 0 var(--space-5) 0 2px;
@@ -72,16 +82,15 @@
   }
   .separator {
     padding: 0 var(--space-2);
-    /* ink with opacity, not a solid grey, so it sits naturally on the blurred glass (Ceren, Dec 21).
-       19% ink on white is the old separator grey; 64% is the caption grey */
-    color: color-mix(in srgb, var(--color-ink) 19%, transparent);
+    /* ink with opacity, not a solid grey, so it sits naturally on the blurred glass (Ceren, Dec 21) */
+    color: color-mix(in srgb, var(--color-ink) 20%, transparent);
     transition: opacity 0.25s ease;
   }
   .section {
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    color: color-mix(in srgb, var(--color-ink) 64%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
     transition:
       opacity 0.2s ease,
       transform 0.35s var(--ease-spring);
@@ -89,8 +98,9 @@
   .section:hover {
     color: var(--color-ink);
   }
+  /* the chevron never shrinks, whatever room there is */
   .section svg {
-    opacity: 0.6;
+    flex: none;
     transition: transform 0.2s;
   }
   .section[aria-expanded="true"] svg {

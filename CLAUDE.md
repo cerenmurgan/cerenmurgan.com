@@ -4,9 +4,9 @@ Ceren Murgan's portfolio site. She directs, Claude builds.
 
 ## Before any change
 
-Read `_resources/README.md` first, then `_resources/ABOUT-CEREN.md`, `_resources/RULES.md` and `_resources/SITE-GUIDE.md` before any change. Run `_resources/tools/check-pages.js` before every commit.
+Read `_resources/README.md` first, then `_resources/ABOUT-CEREN.md`, `_resources/RULES.md` and `_resources/SITE-GUIDE.md` before any change. Before every commit run the three checks in `_resources/tools/`: `check-pages.js` (errors, broken images), `check-consistency.js` (the same kind of element looks the same on every page) and `check-nav.js` (the nav pill in every section).
 
-To run the check: `npm run build`, then `npm run serve` (the built site at `http://localhost:8791`, served the way Cloudflare serves it), then `node _resources/tools/check-pages.js`. Restart `npm run serve` after every build. Don't use `python3 -m http.server` for it: it drops connections under load and the check reports false broken images.
+To run the checks: `npm run build`, then `npm run serve` (the built site at `http://localhost:8791`, served the way Cloudflare serves it), then `node _resources/tools/check-pages.js`, and the other two the same way. Restart `npm run serve` after every build. Don't use `python3 -m http.server` for it: it drops connections under load and the check reports false broken images.
 
 While working: `npm run dev` (live preview that updates on save). `npm run typecheck` checks the types.
 
@@ -35,6 +35,7 @@ When Ceren gives a new standing rule or a new fact about herself or her work, ad
 - Check visual changes yourself before saying it's done: at 1280 px and 390 px always, and at 640, 768 and 1024 px when the layout is touched.
 - Write to her in plain, short sentences. Say what changed, not how.
 - **Use the system (Ceren, 2026-12-21).** No raw sizes, colors or radii in components: use the tokens and the classes. Only the three breakpoints (640, 768, 1024): the column is 960 px at most, so nothing changes above 1024 (Ceren, 2026-12-21). If a value isn't on a scale, pick the nearest step or ask her; say what a new value is based on. The measured geometry inside illustrations (mark animations, mockups, walls) is the one exception.
+- **No inconsistencies (Ceren, 2026-12-21).** The same kind of element looks and behaves the same everywhere: same width, same wrapping, same size in every state. Check every state of what you touch (every section, every page, both directions), not one example. A value that isn't a round, explainable number needs a reason she would accept.
 - **A repeating element is a component.** Before writing markup, look for the component; if something repeats and has none, make one.
 - **Semantic, minimal HTML (Ceren, 2026-12-21).** The right element for the job; no wrapper that exists only for styling when the element itself can carry the style.
 - When a token, a class or a component is added or changed, the style guide page (`src/routes/styleguide.tsx`) shows it.

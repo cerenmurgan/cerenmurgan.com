@@ -5,7 +5,7 @@ import { Marks } from "./Marks";
 export const story: Story = {
   hero: {
     title: "performance and energy, one studio.",
-    lede: "GO4, short for GO4Pilates, is a Pilates studio. Its colors had to carry performance and energy, and its face is the studio's owner, Gulcin Sevinc, whom I drew by hand.",
+    lede: "GO4, short for GO4Pilates, is a Pilates studio. Its colors had to carry performance and energy, and its face is the studio's owner, Gulcin Ozbay, whom I drew by hand.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Years", value: ["2020–2022"] },
@@ -46,7 +46,11 @@ export const story: Story = {
         },
         {
           kind: "swatches",
-          main: [{ hex: "#BFFF23" }, { hex: "#212325" }, { hex: "#FFFFFF" }],
+          main: [
+            { name: "Acid", hex: "#BFFF23" },
+            { name: "Dark", hex: "#212325" },
+            { name: "Light", hex: "#FFFFFF" },
+          ],
           caption: "Electric green for energy; near-black and white for everything else.",
         },
         {
@@ -68,7 +72,7 @@ export const story: Story = {
       name: "Illustration",
       slug: "illustration",
       title: "The owner, drawn by hand.",
-      text: "The woman in the illustration is the studio's owner, Gulcin Sevinc, and I drew her by hand in the scorpion pose. She is drawn in greys with an electric green top, so she belongs to the logo's colors, and she sits inside its O.",
+      text: "The woman in the illustration is the studio's owner, Gulcin Ozbay, and I drew her by hand in the scorpion pose. She is drawn in greys with an electric green top, so she belongs to the logo's colors, and she sits inside its O.",
       figures: [
         {
           kind: "boxes",

@@ -5,51 +5,29 @@
   }
   .palette ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
   }
-  .palette li {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: var(--space-3);
-    border-radius: var(--radius-md);
-    box-shadow: inset 0 0 0 1px rgb(24 24 27 / 0.06);
+  /* four a row; two a row on phones */
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .palette b {
-    font-size: var(--text-14);
-    line-height: 16px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  /* a slim first row (Ceren, Dec 16) */
-  .generic li {
-    height: 60px;
-  }
-  .brand li {
-    height: 140px;
-    color: #fff;
-  }
-  /* the color's jobs, always visible: touch and keyboard readers see them too */
-  .brand dl {
+  /* the color's jobs sit at the bottom of the chip, with a margin kept above them (Ceren, Dec 21) */
+  .jobs {
     display: grid;
-    gap: 6px;
+    gap: var(--space-2);
     margin-top: auto;
-    line-height: 14px;
+    padding-top: var(--space-8);
   }
-  .brand dt {
+  .jobs dt {
     opacity: 0.6;
   }
-  /* phones: the scale's values stand upright */
-  .palette .scale {
+  /* phones: seven chips are too narrow for a value set across, so the scale's values stand upright */
+  .scale {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .scale li {
-    height: 84px;
-    padding: var(--space-3) 0;
     align-items: center;
-    justify-content: flex-end;
+    padding-inline: 0;
   }
   .scale span {
     writing-mode: vertical-rl;
@@ -60,31 +38,24 @@
     .palette {
       gap: var(--space-8);
     }
-    .palette .generic,
-    .palette .brand {
+    .four {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .brand li {
-      height: 152px;
-    }
-    .brand li:nth-child(8) {
+    .loop li:nth-child(8) {
       order: 1;
     }
-    .brand li:nth-child(7) {
+    .loop li:nth-child(7) {
       order: 2;
     }
-    .brand li:nth-child(6) {
+    .loop li:nth-child(6) {
       order: 3;
     }
-    .brand li:nth-child(5) {
+    .loop li:nth-child(5) {
       order: 4;
     }
-    /* a slim last row (Ceren, Dec 16) */
     .scale li {
-      height: 44px;
-      padding: var(--space-3);
       align-items: flex-start;
-      justify-content: center;
+      padding-inline: var(--space-3);
     }
     .scale span {
       writing-mode: horizontal-tb;

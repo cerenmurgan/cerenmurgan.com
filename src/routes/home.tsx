@@ -29,7 +29,7 @@ export default function Home() {
       <h1 id="home-title" className="type-display mb-title">
         I design brands that scale.
       </h1>
-      <p className="type-lede balance mb-intro">
+      <p className="type-lede mb-intro">
         I'm Ceren, a brand designer in San Francisco. I give companies a brand built as a system, so it gets clearer as
         they grow instead of noisier. Every team ships faster, and everything they ship feels like one company.
       </p>

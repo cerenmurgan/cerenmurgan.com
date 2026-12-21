@@ -61,8 +61,5 @@
     .cards {
       gap: var(--space-8);
     }
-    .cards .item {
-      gap: var(--space-4);
-    }
   }
 }

@@ -18,7 +18,9 @@
     --color-text-weak: #6c6c75; /* captions, meta. 4.7:1 on the page grey, so small text passes the contrast line (4.5:1) */
     --color-faint: #d4d4d8; /* separators inside text */
     --color-line: #e4e4e7; /* hairlines */
-    --glass: rgb(255 255 255 / 0.86); /* the nav pill and its menu: 86% white over a blur of what is behind */
+    --glass: rgb(
+      255 255 255 / 0.85
+    ); /* the nav pill and its menu: 85% white (Ceren: 80 to 90%) over a blur of what is behind */
     --glass-blur: blur(18px) saturate(170%);
     --color-link: hsl(310 100% 65%); /* links (Ceren, Dec 21) */
     --color-link-hover: hsl(310 100% 50%); /* the same pink, darker */

@@ -44,7 +44,7 @@ export const story: Story = {
             },
             {
               src: "/assets/sf/logo-join-trace.svg",
-              alt: "The c and the f of the wordmark traced in a white dashed outline: the crossbar of the f reaches into the c and ends in a dot",
+              alt: "The c and the f of the wordmark traced in dashed outlines, the c in red and the f in grey: the crossbar of the f reaches into the c and ends in a dot",
               bg: "#FFFFFF",
               pad: "14%",
             },
