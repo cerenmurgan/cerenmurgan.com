@@ -4,7 +4,7 @@ import { BlogWall } from "./BlogWall";
 import { DocWall } from "./DocWall";
 import { LogoVersions } from "./LogoVersions";
 import { LoveLetter } from "./LoveLetter";
-import { Palette } from "./Palette";
+import { rows as colorRows } from "./colors";
 import { ProductHunt } from "./ProductHunt";
 import { ProductMarks } from "./ProductMarks";
 import { SlideWall } from "./SlideWall";
@@ -49,8 +49,8 @@ export const story: Story = {
           alt: "The aiXplain logo on its construction grid",
         },
         {
-          kind: "custom",
-          node: <Palette />,
+          kind: "colors",
+          rows: colorRows,
           caption:
             "Dark, common and light, the colors of every logo version, sit beside the gradient, the brand's most used color element. Then the eight colors that make it, each with a day job, one for a product, one for an asset. The neutrals run as one blue-grey scale from dark to light.",
         },

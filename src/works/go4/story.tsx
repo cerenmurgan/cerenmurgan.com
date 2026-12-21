@@ -45,11 +45,15 @@ export const story: Story = {
           caption: "The logo, and the full name.",
         },
         {
-          kind: "swatches",
-          main: [
-            { name: "Acid", hex: "#BFFF23", white: true },
-            { name: "Dark", hex: "#212325" },
-            { name: "Light", hex: "#FFFFFF" },
+          kind: "colors",
+          rows: [
+            {
+              colors: [
+                { name: "Acid", hex: "#BFFF23" },
+                { name: "Dark", hex: "#212325" },
+                { name: "Light", hex: "#FFFFFF" },
+              ],
+            },
           ],
           caption: "Electric green for energy; near-black and white for everything else.",
         },

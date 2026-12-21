@@ -53,23 +53,26 @@ export const story: Story = {
           caption: "The beacon, its head again as the dot in the name, and the beacon as an app icon.",
         },
         {
-          kind: "swatches",
-          main: [{ hex: "#FF2000" }, { hex: "#797D86" }],
-          scale: [
-            { hex: "#FF7A66" },
-            { hex: "#FFD3CC" },
-            { hex: "#FFFFFF" },
-            { hex: "#F2F2F3" },
-            { hex: "#C9CBCF" },
-            { hex: "#3D3F43" },
-            { hex: "#242628" },
-            { hex: "#18191B" },
-          ],
-          helpers: [
-            { hex: "#0095FF", white: true },
-            { hex: "#17CF63", white: true },
-            { hex: "#FFB31A", white: true },
-            { hex: "#FF2000", white: true },
+          kind: "colors",
+          rows: [
+            { colors: [{ hex: "#FF2000" }, { hex: "#797D86" }] },
+            {
+              colors: [
+                { hex: "#FF7A66" },
+                { hex: "#FFD3CC" },
+                { hex: "#FFFFFF" },
+                { hex: "#F2F2F3" },
+                { hex: "#C9CBCF" },
+                { hex: "#3D3F43" },
+                { hex: "#242628" },
+                { hex: "#18191B" },
+              ],
+            },
+            {
+              colors: [{ hex: "#0095FF" }, { hex: "#17CF63" }, { hex: "#FFB31A" }, { hex: "#FF2000" }],
+              isPushed: true,
+              labels: "white",
+            },
           ],
           caption:
             "The two colors of the logo lead: the red of sec and the grey of fusion. Under them, the tints and neutrals; set apart, the helper colors.",

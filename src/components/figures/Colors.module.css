@@ -1,0 +1,68 @@
+@layer components {
+  .block,
+  .row {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .row {
+    grid-template-columns: repeat(var(--columns-phone), minmax(0, 1fr));
+  }
+  /* isPushed: set apart from the row above (8px gap + 16px = 24px) */
+  .pushed {
+    margin-top: var(--space-4);
+  }
+
+  /* a cell takes its height from its words (Ceren, Dec 21): one line for a value, two when the color has a name.
+     Cells in one row are as tall as the tallest of them; the words start at the top.
+     Every cell has the same hairline edge, so a white cell and a colored one are drawn the same way */
+  .cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+  .dark {
+    color: var(--color-ink);
+  }
+  .white {
+    color: #fff;
+  }
+  .cell b,
+  .cell span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* the value is quieter than the name (Ceren, Dec 21) */
+  .cell span {
+    opacity: 0.75;
+  }
+  /* isTall: the first row of a block */
+  .tall .cell {
+    min-height: var(--color-row-tall);
+  }
+  /* details sit at the bottom of the cell, with a margin kept above them (Ceren, Dec 21) */
+  .cell dl {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-8);
+  }
+  .cell dt {
+    opacity: 0.6;
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    }
+    .cell {
+      padding: var(--space-3);
+    }
+    /* isLooped: every second line runs right to left */
+    .looped .cell {
+      order: var(--order);
+    }
+  }
+}

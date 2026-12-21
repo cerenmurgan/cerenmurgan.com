@@ -4,6 +4,7 @@ import { BeforeAfter } from "./BeforeAfter";
 import { Boxes } from "./Boxes";
 import { Browser } from "./Browser";
 import { CardEnvelope } from "./CardEnvelope";
+import { Colors } from "./Colors";
 import { Fades } from "./Fades";
 import { IconGrid } from "./IconGrid";
 import { ImageGrid } from "./ImageGrid";
@@ -12,7 +13,6 @@ import { Posts } from "./Posts";
 import { Row } from "./Row";
 import { SingleImage } from "./SingleImage";
 import { Specimens } from "./Specimens";
-import { Swatches } from "./Swatches";
 import { SymbolRows } from "./SymbolRows";
 import { Tiles } from "./Tiles";
 import { VideoWithImages } from "./VideoWithImages";
@@ -27,8 +27,8 @@ function body(figure: FigureData, first?: boolean) {
       return <ImageGrid {...figure} />;
     case "tiles":
       return <Tiles {...figure} />;
-    case "swatches":
-      return <Swatches {...figure} />;
+    case "colors":
+      return <Colors {...figure} />;
     case "specimens":
       return <Specimens {...figure} />;
     case "browser":

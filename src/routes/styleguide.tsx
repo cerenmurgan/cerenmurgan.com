@@ -50,7 +50,7 @@ const JOBS = [
   ["--stage-pad", "24 / 32 / 40 / 48", "the padding of a stage (phones / 640 / 768 / 1024)"],
   ["--frame-pad", "32 / 48 / 72", "the whitespace around a piece centred on a card (phones / 640 / 1024)"],
   ["--set-gap", "8 / 12", "between the small pieces of a set"],
-  ["--chip-tall", "160", "a tall color bar (the first set of a color block)"],
+  ["--color-row-tall", "160", "a tall color row (the first row of a color block)"],
 ];
 const TYPE = [
   ["type-display", "40/44, from 768px 56/60 · semibold", "I design brands that scale."],
@@ -87,7 +87,7 @@ const KINDS: FigureData["kind"][] = [
   "boxes",
   "grid",
   "tiles",
-  "swatches",
+  "colors",
   "specimens",
   "browser",
   "row",

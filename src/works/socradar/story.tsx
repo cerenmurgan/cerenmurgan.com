@@ -60,20 +60,28 @@ export const story: Story = {
           caption: "The logo before and after: 2018 and 2020.",
         },
         {
-          kind: "swatches",
-          main: [{ hex: "#FF5462" }, { hex: "#424266" }],
-          scale: [
-            { hex: "#FF6E7A" },
-            { hex: "#FFE6E8" },
-            { hex: "#F5F5F7" },
-            { hex: "#D0D0D9" },
-            { hex: "#828299" },
-            { hex: "#606080" },
-          ],
-          helpers: [
-            { name: "ThreatFusion", hex: "#38FFF0", white: true },
-            { name: "RiskPrime", hex: "#AAFF4A", white: true },
-            { name: "AttackMapper", hex: "#FF72F0", white: true },
+          kind: "colors",
+          rows: [
+            { colors: [{ hex: "#FF5462" }, { hex: "#424266" }] },
+            {
+              colors: [
+                { hex: "#FF6E7A" },
+                { hex: "#FFE6E8" },
+                { hex: "#F5F5F7" },
+                { hex: "#D0D0D9" },
+                { hex: "#828299" },
+                { hex: "#606080" },
+              ],
+            },
+            {
+              colors: [
+                { name: "ThreatFusion", hex: "#38FFF0" },
+                { name: "RiskPrime", hex: "#AAFF4A" },
+                { name: "AttackMapper", hex: "#FF72F0" },
+              ],
+              isPushed: true,
+              labels: "dark",
+            },
           ],
           caption:
             "The red of the signal and the navy of the name lead. Under them, their tints; set apart, the three product colors.",

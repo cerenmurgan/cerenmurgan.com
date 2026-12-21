@@ -33,13 +33,18 @@ export const story: Story = {
           caption: "The logo, vertical and horizontal.",
         },
         {
-          kind: "swatches",
-          main: [{ hex: "#1A1A1A" }, { hex: "#FFFFFF" }],
-          gradients: [
-            { name: "A-CAM", from: "#4D5EFF", to: "#4D8CFF" },
-            { name: "A-FOD", from: "#FF3365", to: "#FF6533" },
-            { name: "A-FOD+", from: "#FF941A", to: "#FFBA1A" },
-            { name: "A-PASS", from: "#00CC3D", to: "#00CCA2" },
+          kind: "colors",
+          rows: [
+            { colors: [{ hex: "#1A1A1A" }, { hex: "#FFFFFF" }] },
+            {
+              colors: [
+                { name: "A-CAM", gradient: ["#4D5EFF", "#4D8CFF"] },
+                { name: "A-FOD", gradient: ["#FF3365", "#FF6533"] },
+                { name: "A-FOD+", gradient: ["#FF941A", "#FFBA1A"] },
+                { name: "A-PASS", gradient: ["#00CC3D", "#00CCA2"] },
+              ],
+              isPushed: true,
+            },
           ],
           caption: "Black and white for the brand. Under them, one gradient for each product.",
         },

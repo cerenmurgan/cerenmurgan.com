@@ -27,11 +27,30 @@ export interface Picture {
   alt: string;
 }
 
-export interface Swatch {
-  hex: string;
+/** One color in a color row: a hex code, or a gradient. */
+export type Color = {
   name?: string;
-  /** the words on this color are white, whatever its lightness (otherwise: white on dark colors, dark on light ones) */
-  white?: boolean;
+  /** more about the color, shown at the bottom of its cell */
+  details?: { label: string; value: string }[];
+  /** the label's color, when it should not follow the color's lightness (white on dark colors, dark on light ones) */
+  label?: "dark" | "white";
+} & (
+  | { hex: string }
+  /** the gradient's colors in order; it runs down unless gradientTo says "right". Two colors are shown as "A to B" */
+  | { gradient: string[]; gradientTo?: "right" }
+);
+
+/** One row of a color block. See ColorRow in components/figures/Colors.tsx. */
+export interface ColorRow {
+  colors: Color[];
+  /** how many cells sit side by side from 768px (default: all of them, in one line) */
+  columns?: number;
+  /** set apart from the row above by a larger margin */
+  isPushed?: boolean;
+  /** with more than one line, every second line runs right to left, so the colors read as one loop */
+  isLooped?: boolean;
+  /** the label color of every cell in the row; otherwise each follows its color's lightness */
+  labels?: "dark" | "white";
 }
 
 /** One box in a row of boxes. `ratio` is width / height of the box; rows size their columns from it so heights match. */
@@ -63,13 +82,8 @@ export type Figure = { caption?: string } &
     | { kind: "grid"; columns: number; style?: "set" | "padded" | "cards" | "pairs"; items: GridItem[] }
     /** square tiles (logo versions, app icons). wide: a square and a tile twice as wide */
     | { kind: "tiles"; layout?: "wide"; tiles: (Picture & { bg: string; pad?: string; bleed?: boolean })[] }
-    | {
-        kind: "swatches";
-        main: Swatch[];
-        scale?: Swatch[];
-        helpers?: Swatch[];
-        gradients?: { name: string; from: string; to: string }[];
-      }
+    /** a brand's colors, row by row. The first row is tall by itself */
+    | { kind: "colors"; rows: ColorRow[] }
     /** type specimens: always images. Each inner list is one row */
     | { kind: "specimens"; rows: Picture[][] }
     /** a screen recording in a light browser frame */
