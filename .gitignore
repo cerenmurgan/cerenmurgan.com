@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+
+# Private handover material (resume, notes, tools). Never committed, never pushed.
+_resources/

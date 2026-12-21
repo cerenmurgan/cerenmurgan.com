@@ -1,0 +1,6 @@
+#!/bin/sh
+# Safety net: _resources/ is private (it holds Ceren's resume). It must never be committed or pushed.
+if git diff --cached --name-only | grep -q '^_resources/'; then
+  echo "Blocked: _resources/ is private and must never be committed. Unstage it: git restore --staged _resources" >&2
+  exit 1
+fi
