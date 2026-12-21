@@ -17,7 +17,7 @@ Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurga
 - The original files are in `assets/` and are published with the site.
 - On the live site, the page asks Cloudinary (free plan, cloud name `tslewu1b`) for each lazy image and each video at the size of its slot. Cloudinary fetches the file from the live site the first time, resizes it, and keeps the result. Nothing is uploaded by hand and no resized copies are in the project.
 - To add or replace an image or video: put the file in `assets/` and push. That is all. A replaced file gets a new version tag by itself, so Cloudinary never shows the old one.
-- If Cloudinary fails, or its monthly credits run out, the site shows the original files. Nothing breaks.
+- There is no fallback: if Cloudinary fails, or its monthly credits run out, the lazy images and the resized videos don't load until it is back (Ceren, 2026-12-21: a fallback is not necessary). Images that load at once (logos, first slides) are always the original files.
 - Usage: console.cloudinary.com, or `cld admin usage` in Terminal. The free plan has 25 credits a month.
 - On this Mac (`npm run serve`) Cloudinary is off and every file is the original.
 

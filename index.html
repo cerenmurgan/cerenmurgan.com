@@ -1639,8 +1639,8 @@ let currentSection = -1, navBrand = null, io = null;
    It kept flat colours best in the tests of Dec 21; lossy WebP moved them the most.
    Videos: a video whose slot needs clearly fewer pixels than the file has is played from a smaller Cloudinary copy
    (still H.264, yuv420p, BT.709, no audio, same frames).
-   Cloudinary fetches each file from this site the first time it is asked for. "src" stays the original file, and if
-   Cloudinary fails, or the browser can't show AVIF, the original is used. Images that load at once (logos, first slides)
+   Cloudinary fetches each file from this site the first time it is asked for. There is no fallback to the original files
+   if Cloudinary fails (Ceren, Dec 21: not necessary). Images that load at once (logos, first slides)
    always use the original, and so does a lazy image whose file also loads at once elsewhere on the page. Only on the live addresses in MEDIA_HOSTS: on this Mac every file is the original. */
 const MEDIA = window.MEDIA || null;
 const MEDIA_HOSTS = ["cerenmurgan.com", "www.cerenmurgan.com", "cerenmurgan.cerenmurgan-com.workers.dev"];
@@ -1649,11 +1649,6 @@ const MEDIA_STEPS = [320, 480, 640, 800, 1000, 1280, 1600, 1920];
 const cld = (kind, p, v, w) => `https://res.cloudinary.com/tslewu1b/${kind}/fetch/${kind === "image" ? "f_avif,q_90:444" : "f_mp4,vc_h264,q_auto:best"}${w ? `,w_${w},c_limit` : ""}/${location.origin}/assets/${p}%3Fv=${v[2]}`;
 const slotNeed = (el, v) => { const r = el.getBoundingClientRect(), w = Math.max(r.width, el.offsetWidth), h = Math.max(r.height, el.offsetHeight); return Math.ceil(Math.max(w, h * v[0] / v[1])); };   // object-fit:cover can need more than the slot's width
 const mediaGrow = mediaOn && "ResizeObserver" in window ? new ResizeObserver(es => requestAnimationFrame(() => es.forEach(e => { const im = e.target, n = slotNeed(im, im._v); if(n > im._need){ im._need = n; im.sizes = n + "px"; } }))) : null;
-if(mediaOn) app.addEventListener("error", e => {   // Cloudinary failed, or no AVIF here: back to the original file
-  const t = e.target;
-  if(t.tagName === "IMG" && t.hasAttribute("srcset")){ t.removeAttribute("srcset"); t.removeAttribute("sizes"); }
-  else if(t.tagName === "VIDEO" && t._orig){ const o = t._orig; t._orig = null; t.src = o; if(t.autoplay) t.play().catch(()=>{}); }
-}, true);
 function fitMedia(){
   if(!mediaOn) return;
   if(mediaGrow) mediaGrow.disconnect();
@@ -1668,7 +1663,7 @@ function fitMedia(){
   app.querySelectorAll('video[src^="assets/"]').forEach(vd => {
     const p = vd.getAttribute("src").slice(7), v = MEDIA[p]; if(!v) return;
     const n = slotNeed(vd, v) * devicePixelRatio, w = MEDIA_STEPS.find(x => x >= n);
-    if(w && w <= v[0] * .67){ vd._orig = "assets/" + p; vd.src = cld("video", p, v, w); }
+    if(w && w <= v[0] * .67) vd.src = cld("video", p, v, w);
   });
 }
 
