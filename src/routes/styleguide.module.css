@@ -21,7 +21,7 @@
   .step i {
     height: var(--space-4);
     border-radius: 2px;
-    background: var(--color-cyan);
+    background: var(--color-link);
   }
   .table {
     display: grid;
@@ -38,7 +38,7 @@
   .demo > span {
     padding: var(--space-2);
     border-radius: var(--radius-xs);
-    background: rgb(0 230 230 / 0.18);
+    background: hsl(310 100% 65% / 0.14);
     color: var(--color-ink);
     overflow: hidden;
     white-space: nowrap;

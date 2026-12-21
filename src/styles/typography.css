@@ -122,17 +122,15 @@
     text-align: center;
   }
 
-  /* a text link: ink, with the cyan underline that turns magenta on hover */
+  /* a text link (Ceren, Dec 21): pink, no underline or other decoration; darker on hover */
   .link {
-    color: var(--color-ink);
+    color: var(--color-link);
     font-weight: var(--weight-medium);
-    text-decoration: underline;
-    text-decoration-color: var(--color-cyan);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
     cursor: pointer;
+    transition: color 0.15s ease;
   }
   .link:hover {
-    text-decoration-color: var(--color-magenta);
+    color: var(--color-link-hover);
   }
 }

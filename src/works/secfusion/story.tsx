@@ -45,7 +45,7 @@ export const story: Story = {
             {
               src: "/assets/sf/logo-join-trace.svg",
               alt: "The c and the f of the wordmark traced in a white dashed outline: the crossbar of the f reaches into the c and ends in a dot",
-              bg: "radial-gradient(ellipse 100% 100% at 50% 50%,#FFFFFF,62%,#C9CBCF)",
+              bg: "#FFFFFF",
               pad: "14%",
             },
             { src: "/assets/sf/appicon.png", alt: "The SecFusion app icon", bg: "#FF2000", bleed: true },

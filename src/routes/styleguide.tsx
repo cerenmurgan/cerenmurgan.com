@@ -32,8 +32,8 @@ const COLORS = [
   ["--color-text-weak", "captions, meta · .text-weak"],
   ["--color-faint", "separators inside text"],
   ["--color-line", "hairlines"],
-  ["--color-cyan", "link underline"],
-  ["--color-magenta", "link underline, hover"],
+  ["--color-link", "links · .link"],
+  ["--color-link-hover", "links, on hover"],
   ["--color-linkedin", "the contact button"],
 ];
 const SPACE = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32, 40];

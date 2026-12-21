@@ -39,6 +39,7 @@ When Ceren gives a new standing rule or a new fact about herself or her work, ad
 - **Semantic, minimal HTML (Ceren, 2026-12-21).** The right element for the job; no wrapper that exists only for styling when the element itself can carry the style.
 - When a token, a class or a component is added or changed, the style guide page (`src/routes/styleguide.tsx`) shows it.
 - Ozan's mentions are a link to `https://ozanilbey.com` with `title="Ozan Ilbey Yilmaz"`; the visible text is "Ozan" (Ceren, 2026-12-21). `src/content/people.ts` and the `Prose` component do this for any text in a story.
+- Links are `hsl(310, 100%, 65%)` with no decoration, darker on hover. The nav pill has no bounce when its width changes (Ceren, 2026-12-21).
 - Brand cards keep their colors and the section tags stay faint, even where contrast is low (Ceren, 2026-12-21). Captions and other small grey text must pass the contrast line.
 - Hosting must stay free. Every push to `main` deploys the site (see `DEPLOY.md`).
 - Media sizes are made on the fly, with Cloudinary (Ceren, 2026-12-21). Don't generate many versions of images or videos beforehand, in the build or in the repository. If Cloudinary fails, the page falls back to the original files (Ceren, 2026-12-21: "there is no need to risk it"). How it works: `src/lib/media.ts`, and `DEPLOY.md`.

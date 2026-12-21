@@ -17,7 +17,7 @@ const SWAP_MS = 160;
 
 /** The nav: one pill. Home: the avatar circle alone. Work page: the circle stretches into a pill and shows the work's name.
     Past the work's header the current section joins it ("aiXplain / Identity"), with a menu of all sections.
-    The width springs to fit the words. */
+    The width eases to fit the words. */
 export function Nav() {
   const handle = useMatches()
     .map((m) => m.handle as WorkHandle | undefined)
@@ -32,7 +32,6 @@ export function Nav() {
   const { pathname } = useLocation();
   const reduce = useReducedMotion();
 
-  const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(-1); // the section the reader is in; -1 above the first one
   const [shown, setShown] = useState(-1); // the section named in the pill (follows `current` after the swap)
   const [swapping, setSwapping] = useState(false);
@@ -45,12 +44,11 @@ export function Nav() {
   const sectionButton = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLUListElement>(null);
 
-  // which section the reader is in, and whether the page has moved under the pill
+  // which section the reader is in
   useEffect(() => {
     let frame = 0;
     const read = () => {
       frame = 0;
-      setScrolled(scrollY > 8);
       if (!sections) return setCurrent(-1);
       let k = -1;
       sections.forEach((s, i) => {
@@ -144,7 +142,7 @@ export function Nav() {
 
   const hasSection = shown >= 0;
   return (
-    <header className={cx(styles.top, scrolled && styles.scrolled)}>
+    <header className={styles.top}>
       <nav className={`${styles.wrap} container`} aria-label="Site">
         <div
           ref={pill}
