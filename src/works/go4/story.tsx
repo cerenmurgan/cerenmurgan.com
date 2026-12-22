@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "A studio identity drawn around its owner.",
-    lede: "GO4, short for GO4Pilates, is a Pilates and workout studio. The identity sets one electric lime against a near-black ground and puts a hand drawing of the studio's owner, Gulcin Ozbay, inside the logo. I also designed its social media posts.",
+    title: "When performance speaks.",
+    lede: "GO4, short for GO4Pilates, is a Pilates and workout studio. The identity sets one electric lime against a near-black ground and puts a hand drawing of the studio's owner, Gulcin Ozbay, inside the logo. I also designed its social media posts. The identity is still in use today.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Years", value: ["2020–2022"] },
@@ -26,7 +26,7 @@ export const story: Story = {
       name: "Identity",
       slug: "identity",
       title: "A dark ground and one electric lime.",
-      text: "The palette has to show performance and energy, so we built it on contrast: a near-black ground, white for the name and one electric lime, used first on the 4. The typefaces are Metropolis and Barlow Condensed.",
+      text: "The palette had to show performance and energy, so we built it on contrast: a near-black ground, white for the name and one electric lime, used first on the 4. The typefaces are Metropolis and Barlow Condensed.",
       figures: [
         {
           kind: "boxes",

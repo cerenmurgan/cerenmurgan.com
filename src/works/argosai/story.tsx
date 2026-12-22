@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "A black and white identity for a field with no room for error.",
+    title: "Black and white, no room for error.",
     lede: "ArgosAI inspects airport airsides with AI-powered cameras, detecting foreign objects and irregularities. Its customers were major-city airports, and it needed an identity and a website of the same standing. As a freelance brand designer I worked on the identity, a family of four products, an icon system, stationery and the website. The identity is still in use five years on.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },

@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "The identity SOCRadar went to market with.",
+    title: "Threat visibility, on the radar.",
     lede: "SOCRadar is a cyber threat intelligence company. In 2020 it was at the proof-of-concept stage, with an early logo and no website yet. I worked on the identity as a freelancer, then joined as the company's first designer. Over two years the work grew into a named family of three products, a first website of about 170 pages and about 30 whitepapers, briefs and reports.",
     meta: [
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },

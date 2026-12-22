@@ -13,7 +13,7 @@ import { ThumbnailLoop } from "./ThumbnailLoop";
 
 export const story: Story = {
   hero: {
-    title: "From a logo and a palette to a working brand system.",
+    title: "No-code AI, no-hassle brand system.",
     lede: "aiXplain is an AI infrastructure company: one platform to build with any AI model or tool without giving up control. I joined in December 2022, during its rebrand, as the only designer on a three-person marketing team. The logo and the palette were ready. My job for the next three years was to turn them into a working system: product brands across two generations of the platform, a diagram language, more than 130 templates and 24 campaigns.",
     meta: [
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },
@@ -46,7 +46,7 @@ export const story: Story = {
           kind: "colors",
           rows: colorRows,
           caption:
-            "Dark, common and light, the colors of every logo version, sit beside the gradient, the brand's most used color element. Then the eight colors that make it, each with a day job, one for a product, one for an asset. The neutrals run as one blue-grey scale from dark to light.",
+            "Dark, common and light, the colors of every logo version, sit beside the gradient, the brand's most used color element. Then the eight colors that make it, each assigned to a product, an asset type or both. The neutrals run as one blue-grey scale from dark to light.",
         },
         {
           kind: "specimens",
@@ -66,7 +66,7 @@ export const story: Story = {
       name: "Product brands",
       slug: "product-brands",
       title: "The palette followed the product.",
-      text: "On the first platform, every product had a mark and a color of its own. When the products merged into Studio, their colors merged too. We drew the second family as vertical bars in all eight colors on one shared grid, with one silhouette per product. Each mark comes with a small kit: a product visual, a card and a striped cover.",
+      text: "The first platform had five products, Discover, Benchmark, AutoMode, FineTune and Design, and a dashboard. Every product had a mark and a color of its own. When the products merged into Studio, their colors merged too. We drew the second family as vertical bars in all eight colors on one shared grid, with one silhouette per product. Each mark comes with a small kit: a product visual, a card and a striped cover.",
       figures: [
         { kind: "custom", node: <ProductMarks suite="legacy" note="One color per product." /> },
         {
@@ -217,7 +217,7 @@ export const story: Story = {
       name: "Studio",
       slug: "studio",
       title: "A love letter to agent builders.",
-      text: "Studio launched around Valentine's Day 2026 with free credits as the promotion, and I had about three weeks. I turned the brief into one concept: a love letter to agent builders. The concept ran through the whole launch: the logo, the animations, the landing page, six Product Hunt images and a LinkedIn carousel.",
+      text: "Studio launched around Valentine's Day 2026 with free credits as the promotion, and I had three weeks. I turned the brief into one concept: a love letter to agent builders. The concept ran through the whole launch: the logo, the animations, the landing page, six Product Hunt images and a LinkedIn carousel.",
       figures: [
         {
           kind: "browser",
@@ -241,7 +241,7 @@ export const story: Story = {
       name: "Social",
       slug: "social",
       title: "More than 100 social templates, one feed.",
-      text: "I ran aiXplain's social channels on more than 100 templates. Each post type has a frame, so a series reads as a series and the feed reads as one brand. Blog covers share a duotone treatment with one brand color each, and YouTube thumbnails share one layout built around the X. I made some of the blog and social imagery with AI tools.",
+      text: "I ran aiXplain's social channels on more than 100 templates, and they produced more than 2,000 visuals. Each post type has a frame, so a series reads as a series and the feed reads as one brand. Blog covers share a duotone treatment with one brand color each, and YouTube thumbnails share one layout built around the X. I made some of the blog and social imagery with AI tools.",
       figures: [
         { kind: "custom", node: <BlogWall />, caption: "One duotone, one brand color per cover, in color order." },
         {

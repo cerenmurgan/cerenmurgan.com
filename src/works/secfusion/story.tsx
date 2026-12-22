@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "An identity built on alertness and consolidation.",
-    lede: "SecFusion is a unified vulnerability management platform: it brings a company's security findings into one place and automates how they are handled. The identity had to hold two ideas at once, constant alertness and consolidation. We built the mark and the wordmark on those two ideas and extended the system to a responsive website and a printed brochure.",
+    title: "Always alert, all in one.",
+    lede: "SecFusion is a unified vulnerability management platform: it brings a company's security findings into one place and automates how they are handled. The identity had to hold two ideas at once, constant alertness and consolidation. We built the mark and the wordmark on those two ideas and extended the system to a responsive website and a printed brochure. The identity is still in use today.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Year", value: ["2020"] },

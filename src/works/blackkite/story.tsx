@@ -4,7 +4,7 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "A visual language for cyber risk.",
+    title: "Cyber risk, made visible.",
     lede: "Black Kite rates the cyber risk of companies and their vendors from the outside, the way an attacker would see them, and gives each one a letter grade from A to F. I joined in November 2020 as the company's only designer, when it was still called NormShield, and stayed through its rebrand to Black Kite. My work was the visual language for those ratings: score graphics, charts, diagrams, icons, reports and most of the new website.",
     meta: [
       { label: "Role", value: ["Marketing Designer"] },
@@ -315,7 +315,7 @@ export const story: Story = {
       name: "Motion",
       slug: "motion",
       title: "Explainers that build step by step.",
-      text: "I designed the website's explainers as animations. The indicators circle ransomware, the venn of technical, financial and compliance risk forms around the bird, and the illustrations assemble piece by piece.",
+      text: "I designed the website's explainers as animations. The indicators circle ransomware, the Venn diagram of technical, financial and compliance risk forms around the bird, and the illustrations assemble piece by piece.",
       figures: [
         {
           kind: "boxes",
@@ -361,7 +361,7 @@ export const story: Story = {
               },
             ],
           ],
-          caption: "Ransomware indicators and venn; then AI, correlation, trusted sharing and security.",
+          caption: "Ransomware indicators and the Venn diagram; then AI, correlation, trusted sharing and security.",
         },
       ],
     },
@@ -611,7 +611,7 @@ export const story: Story = {
       name: "Results",
       slug: "results",
       title: "One designer, the whole rollout.",
-      text: "Everything the rebrand needed, from the website to the last report, came from one designer.",
+      text: "From the website to the last report, the rollout of the new brand was designed by one person.",
       figures: [],
       stats: [
         { value: "~40", spoken: "About 40", label: "pages in the new website" },

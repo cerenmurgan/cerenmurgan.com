@@ -16,7 +16,7 @@ export function Share() {
   return (
     <div className={`${styles.share} surface rounded-xl shadow-card`}>
       <p className="type-body-lg weight-medium text-ink">Like this work? Share it.</p>
-      <Button isSmall color="pink" icon={<ShareGlyph />} onClick={share} event="share_work">
+      <Button isSmall icon={<ShareGlyph />} onClick={share} event="share_work">
         {/* one piece of text: a button lays its pieces side by side, and a space between two pieces would be lost */}
         <span>
           Share<span className={styles.more}> this work</span>
