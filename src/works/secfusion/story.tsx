@@ -141,8 +141,9 @@ export const story: Story = {
         },
         {
           kind: "image",
-          frame: "plain",
-          tall: true,
+          frame: "padded",
+          bg: "#18191B",
+          width: 75,
           src: "/assets/secfusion-workflow.png",
           alt: "The workflow diagram from the back of the brochure",
           caption:

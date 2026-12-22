@@ -22,8 +22,7 @@
       255 255 255 / 0.85
     ); /* the nav pill and its menu: 85% white (Ceren: 80 to 90%) over a blur of what is behind */
     --glass-blur: blur(18px) saturate(170%);
-    --color-link: hsl(310 100% 65%); /* links (Ceren, Dec 21) */
-    --color-link-hover: hsl(310 100% 50%); /* the same pink, darker */
+    --color-link-hover: hsl(310 100% 65%); /* a link under the pointer (Ceren, Dec 21); links themselves are ink */
     --color-linkedin: #0a66c2;
     --color-linkedin-hover: #0858aa;
 

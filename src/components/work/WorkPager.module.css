@@ -2,7 +2,7 @@
   .pager {
     margin-top: var(--space-32);
   }
-  /* the name is ink and takes the link color on hover */
+  /* the name is ink and turns pink on hover, like every link */
   .link {
     display: grid;
     /* label to name: 12px on phones, and 16px from 640px, where the name is larger (the same as a chapter's tag to its headline) */
@@ -13,7 +13,7 @@
     transition: color 0.15s ease;
   }
   .link:hover {
-    color: var(--color-link);
+    color: var(--color-link-hover);
   }
   /* isAtEnd */
   .atEnd {

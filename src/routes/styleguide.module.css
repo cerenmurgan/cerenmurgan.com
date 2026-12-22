@@ -21,7 +21,7 @@
   .step i {
     height: var(--space-4);
     border-radius: 2px;
-    background: var(--color-link);
+    background: var(--color-link-hover);
   }
   .table {
     display: grid;

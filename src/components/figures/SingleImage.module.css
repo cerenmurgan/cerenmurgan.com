@@ -5,18 +5,20 @@
   .padded {
     display: grid;
     place-items: center;
-    padding: var(--frame-pad);
+    --pad: var(--frame-pad);
+    padding: var(--pad);
+  }
+  /* isTight: the smaller padding, the one every stage has */
+  .tight {
+    --pad: var(--stage-pad);
   }
   .padded img {
-    width: auto;
-    max-height: 420px;
+    width: 100%;
   }
-  /* a tall piece shown whole: never taller than the screen (the print pages, the diagram) */
+  /* `width`: the image's share of the column (the card's inner width plus its two paddings), never more than fits */
   @media (min-width: 640px) {
-    .tall {
-      width: auto;
-      height: min(760px, 90vh);
-      margin-inline: auto;
+    .padded img {
+      width: min(100%, calc((100% + 2 * var(--pad)) * var(--width, 100) / 100));
     }
   }
 }

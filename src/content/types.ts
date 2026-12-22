@@ -71,10 +71,20 @@ export interface GridItem extends Picture {
 export type Post = { label: string; slides: string[] } | Picture;
 
 export type Figure = { caption?: string } &
-  /** one image. bleed: edge to edge in its card. padded: centred on a white card with whitespace.
-      plain: straight on the page, no card (tall: a tall piece, kept within the screen's height) */
+  /** one image, always on a ground of its own. bleed: the image is the card, edge to edge.
+      padded: on a card with whitespace on all sides; `bg` is the card's color (white if not given),
+      `width` the image's width in percent of the column from 640px (it fills the card if not given),
+      `isTight` the smaller padding of a stage */
   (
-    | { kind: "image"; frame: "bleed" | "padded" | "plain"; tall?: boolean; src: string; alt: string }
+    | {
+        kind: "image";
+        frame: "bleed" | "padded";
+        src: string;
+        alt: string;
+        bg?: string;
+        width?: number;
+        isTight?: boolean;
+      }
     /** rows of boxes with equal heights */
     | { kind: "boxes"; rows: Box[][] }
     /** equal columns. set: a set of small pieces (social posts). padded: white cards with whitespace.

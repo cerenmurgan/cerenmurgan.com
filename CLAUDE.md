@@ -41,7 +41,8 @@ When Ceren gives a new standing rule or a new fact about herself or her work, ad
 - **Semantic, minimal HTML (Ceren, 2026-12-21).** The right element for the job; no wrapper that exists only for styling when the element itself can carry the style.
 - When a token, a class or a component is added or changed, the style guide page (`src/routes/styleguide.tsx`) shows it.
 - Ozan's mentions are a link to `https://ozanilbey.com` with `title="Ozan Ilbey Yilmaz"`; the visible text is "Ozan" (Ceren, 2026-12-21). `src/content/people.ts` and the `Prose` component do this for any text in a story.
-- Links are `hsl(310, 100%, 65%)` with no decoration, darker on hover. The nav pill has no bounce when its width changes (Ceren, 2026-12-21).
+- Links are the dark ink color and semibold, with no decoration; they turn pink, `hsl(310, 100%, 65%)`, on hover (Ceren, 2026-12-21). The nav pill has no bounce when its width changes (Ceren, 2026-12-21).
+- Nothing sits straight on the page grey (Ceren, 2026-12-21). Every piece has a ground of its own: a card, or its own background. A tall figure is fine. `check-consistency.js` checks this.
 - Brand cards keep their colors and the section tags stay faint, even where contrast is low (Ceren, 2026-12-21). Captions and other small grey text must pass the contrast line.
 - Don't ask whether to put the site live (Ceren, 2026-12-21: "We will push when we are ready"). Work stays on its branch until she says to push.
 - Hosting must stay free. Every push to `main` deploys the site (see `DEPLOY.md`).

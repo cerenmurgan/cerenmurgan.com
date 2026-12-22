@@ -1,9 +1,8 @@
 /* The phones are a drawing: their frame is measured in share of the screen's width, not on the spacing scale. */
 @layer components {
+  /* the phones' shadow reaches 38px down (18 + 36 - 16), so a swipe strip leaves 40px for it */
   .phones {
-    gap: clamp(10px, 3vw, 40px);
-    padding: var(--stage-pad) clamp(16px, 5vw, 64px);
-    background: #f5f5f7;
+    --shadow-room: var(--space-10);
   }
   /* the dark body is the border; the screen clips its page */
   .phone {

@@ -1,18 +1,21 @@
 import { useEffect, useRef } from "react";
 import { Image } from "~/components/media/Image";
 import type { Picture } from "~/content/types";
-import { useReducedMotion } from "~/lib/hooks";
+import { cx, useReducedMotion } from "~/lib/hooks";
 import { sizes } from "~/lib/media";
 import styles from "./Phones.module.css";
+import { strip } from "./strip";
 
 const SPEED = 300; // px a second on the way down
 const HOLD = 500; // ms at the top
 
 /** Phone screens, each scrolling down its page and back. In step: all start together; a phone that reaches its bottom waits
-    there until the longest page is done, then all go back up, ten times faster. Still under reduced motion. */
+    there until the longest page is done, then all go back up, ten times faster. Still under reduced motion.
+    The phones run from edge to edge of the column (Ceren, Dec 21); on a phone they are a strip to swipe. */
 export function Phones({ screens }: { screens: Picture[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const swipe = strip(screens.map(() => 1));
 
   useEffect(() => {
     const images = [...ref.current!.querySelectorAll("img")];
@@ -59,9 +62,9 @@ export function Phones({ screens }: { screens: Picture[] }) {
   }, [reduce]);
 
   return (
-    <div ref={ref} className={`${styles.phones} columns-3 rounded-xl`}>
-      {screens.map((screen) => (
-        <div key={screen.src} className={styles.phone}>
+    <div ref={ref} className={cx(styles.phones, "columns-3", swipe.row.className)} style={swipe.row.style}>
+      {screens.map((screen, i) => (
+        <div key={screen.src} className={styles.phone} style={swipe.piece(i)}>
           <Image {...screen} sizes={sizes(1 / 3)} />
         </div>
       ))}

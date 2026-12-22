@@ -284,7 +284,8 @@ export const story: Story = {
         },
         {
           kind: "image",
-          frame: "plain",
+          frame: "padded",
+          isTight: true,
           src: "/assets/soc/products-services.png",
           alt: "The SOCRadar products and services map: products, services and add-ons, and integrations",
           caption: "The products and services map, made for sales.",

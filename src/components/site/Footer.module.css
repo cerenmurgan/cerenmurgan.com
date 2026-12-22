@@ -64,14 +64,13 @@
     outline-color: var(--color-linkedin);
   }
 
-  /* from 768px: 3 cells above, 5 cells of words (36 + 16 + 28 + 32 + 48 = 160px), 3 cells below */
+  /* the words are set like a page's header (Ceren, Dec 21): the display size and the lede.
+     From 768px: 3 cells above and 3 below; where the line fits on one row the words are 6 cells
+     (60 + 24 + 36 + 24 + 48 = 192px). The script rounds any other height up to whole cells */
   @media (min-width: 768px) {
     .footer {
       padding-top: calc(3 * var(--cell));
       padding-bottom: calc(3 * var(--cell) + env(safe-area-inset-bottom, 0px));
-    }
-    .line {
-      margin-bottom: var(--space-8);
     }
   }
 }
