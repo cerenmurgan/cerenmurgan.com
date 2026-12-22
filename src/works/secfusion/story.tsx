@@ -37,6 +37,7 @@ export const story: Story = {
         {
           kind: "tiles",
           tiles: [
+            { src: "/assets/sf/appicon.png", alt: "The SecFusion app icon", bg: "#FF2000", bleed: true },
             {
               src: "/assets/sf/brandmark.png",
               alt: "The SecFusion brandmark: a beacon sending two signal arcs",
@@ -48,9 +49,8 @@ export const story: Story = {
               bg: "#FFFFFF",
               pad: "14%",
             },
-            { src: "/assets/sf/appicon.png", alt: "The SecFusion app icon", bg: "#FF2000", bleed: true },
           ],
-          caption: "The beacon, its head again as the dot in the name, and the beacon as an app icon.",
+          caption: "The beacon as an app icon, the beacon on its own, and its head again as the dot in the name.",
         },
         {
           kind: "colors",

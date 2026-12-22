@@ -5,6 +5,9 @@
       /* one piece and half of the next: the cut piece at the edge says there is more (Ceren, Dec 21) */
       --in-view: 1.5;
       display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: var(--grid-gap);
       /* the strip runs to both screen edges, so the next piece shows at the edge and invites a swipe */
       margin-inline: calc(-1 * var(--page-margin));
       padding-inline: var(--page-margin);
@@ -23,10 +26,12 @@
     /* each piece keeps its share of the row; the row is as wide as (pieces / in view) screens */
     .strip.strip > * {
       flex: none;
-      width: calc(
+      --box-width: calc(
         ((100vw - 2 * var(--page-margin)) * var(--pieces) / var(--in-view) - (var(--pieces) - 1) * var(--grid-gap)) *
           var(--share)
       );
+      width: var(--box-width);
+      max-width: none;
       scroll-snap-align: start;
     }
   }

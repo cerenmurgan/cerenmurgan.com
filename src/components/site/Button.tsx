@@ -11,6 +11,8 @@ interface ButtonProps {
   isSmall?: boolean;
   /** with an address it is a link; without one, a button */
   href?: string;
+  /** the link opens in a new tab. A button carries no arrow for it (Ceren, Dec 21) */
+  isNewTab?: boolean;
   onClick?: () => void;
   /** the name analytics counts a click under */
   event?: string;
@@ -18,7 +20,7 @@ interface ButtonProps {
 
 /** The site's button: a glyph in its own square cell, a line, then the words (Ceren, Dec 19, for the LinkedIn button).
     Only the words' side darkens on hover. */
-export function Button({ icon, children, color = "ink", isSmall, href, onClick, event }: ButtonProps) {
+export function Button({ icon, children, color = "ink", isSmall, href, isNewTab, onClick, event }: ButtonProps) {
   const className = cx(
     styles.button,
     styles[color],
@@ -26,7 +28,7 @@ export function Button({ icon, children, color = "ink", isSmall, href, onClick, 
     "weight-medium",
   );
   return href ? (
-    <a className={className} href={href} data-event={event}>
+    <a className={className} href={href} data-event={event} {...(isNewTab && { target: "_blank", rel: "noopener" })}>
       {icon}
       {children}
     </a>

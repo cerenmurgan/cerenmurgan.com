@@ -40,15 +40,6 @@ export const story: Story = {
                 pad: "6% 16%",
               },
               {
-                src: "/assets/bk/logo-h-light.svg",
-                alt: "The Black Kite logo, horizontal, for light backgrounds",
-                ratio: 2.6667,
-                bg: "#FFFFFF",
-                pad: "6% 16%",
-              },
-            ],
-            [
-              {
                 src: "/assets/bk/logo-v-dark.svg",
                 alt: "The Black Kite logo, vertical, for dark backgrounds",
                 ratio: 1.3333,
@@ -61,6 +52,15 @@ export const story: Story = {
                 ratio: 1.1667,
                 bg: "#1A1A1A",
                 pad: "16%",
+              },
+            ],
+            [
+              {
+                src: "/assets/bk/logo-h-light.svg",
+                alt: "The Black Kite logo, horizontal, for light backgrounds",
+                ratio: 2.6667,
+                bg: "#FFFFFF",
+                pad: "6% 16%",
               },
               {
                 src: "/assets/bk/logo-v-light.svg",
@@ -304,6 +304,7 @@ export const story: Story = {
               },
             ],
           ],
+          groups: [2],
           caption: "The architecture, asset discovery, and the FAIR map.",
         },
       ],
@@ -498,6 +499,7 @@ export const story: Story = {
               { src: "/assets/bk/cover-6.jpg", alt: "Ellie Mae case study cover", ratio: 1.7778, bg: "#FFFFFF" },
             ],
           ],
+          groups: [2, 1],
           caption: "Covers for the website: research, product pages and case studies.",
         },
       ],
@@ -598,6 +600,7 @@ export const story: Story = {
               },
             ],
           ],
+          groups: [1, 2],
           caption: "The data kit: every chart of a report, on black, ready to share.",
         },
       ],

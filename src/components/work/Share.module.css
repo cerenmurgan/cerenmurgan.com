@@ -1,22 +1,12 @@
 @layer components {
-  /* a row under a hairline, like the credit row above it: the line on the left, the button on the right */
+  /* one card holds the line and the button, so they read as one thing (Ceren, Dec 21). The button sits one step
+     (16px) from the card's edges; the line starts where a card's words start (24px) */
   .share {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
     margin-top: var(--space-16);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-line);
-  }
-  .words {
-    display: grid;
-    justify-items: center;
-  }
-  .words > * {
-    grid-area: 1 / 1;
-  }
-  .off {
-    visibility: hidden;
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
   }
 }

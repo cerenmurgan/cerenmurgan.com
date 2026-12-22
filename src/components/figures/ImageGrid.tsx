@@ -3,11 +3,14 @@ import type { GridItem } from "~/content/types";
 import { cx } from "~/lib/hooks";
 import { sizes } from "~/lib/media";
 import styles from "./ImageGrid.module.css";
+import { strip } from "./strip";
 
 interface Props {
   columns: number;
   style?: "set" | "padded" | "cards" | "pairs";
   items: GridItem[];
+  /** how many items each group takes, in order; if not given, all items are one group */
+  groups?: number[];
 }
 
 /** How many columns a grid has on phones, from 640px and from 768px.
@@ -18,43 +21,62 @@ function layout(columns: number, style: Props["style"]) {
   return { base: 1, sm: columns, md: columns };
 }
 
-/** Images in equal columns. */
-export function ImageGrid({ columns, style, items }: Props) {
+/** Images in equal columns. One group, or several with `groups` (how many items each takes, in order).
+    On phones a group of three or more that sits several a row is one strip to swipe (see strip.ts); "pairs" and
+    "cards" are read as one piece and stay whole. */
+export function ImageGrid({ columns, style, items, groups }: Props) {
   const cols = layout(columns, style);
   const share = sizes({ base: 1 / cols.base, sm: 1 / cols.sm, md: 1 / cols.md });
   const named = items.some((item) => item.name);
-  return (
-    <div
-      className={cx(
-        styles.grid,
-        `columns-${cols.base} sm:columns-${cols.sm} md:columns-${cols.md}`,
-        style && styles[style],
-        cols.base > 1 && styles.tight,
-        named && styles.named,
-      )}
-    >
-      {items.map((item) => {
-        const image = (
-          <Image
-            key={item.src}
-            src={item.src}
-            alt={item.alt}
-            sizes={share}
-            className={item.span ? styles.span : undefined}
-            style={item.span ? { gridColumn: `span ${item.span}` } : item.bg ? { background: item.bg } : undefined}
-          />
-        );
-        return item.name ? (
-          <figure key={item.src} className={styles.item}>
-            {image}
-            <figcaption className="type-small text-weak">
-              <b className="text-ink">{item.name}</b> {item.detail}
-            </figcaption>
-          </figure>
-        ) : (
-          image
-        );
-      })}
-    </div>
-  );
+  const swipes = cols.base > 1 && style !== "pairs" && style !== "cards";
+  const sets: GridItem[][] = [];
+  let from = 0;
+  for (const count of groups ?? [items.length]) {
+    sets.push(items.slice(from, from + count));
+    from += count;
+  }
+  const all = sets.map((set, g) => {
+    const swipe = strip(swipes ? set.map((item) => item.span ?? 1) : []);
+    return (
+      <div
+        key={g}
+        className={cx(
+          styles.grid,
+          `columns-${cols.base} sm:columns-${cols.sm} md:columns-${cols.md}`,
+          style && styles[style],
+          cols.base > 1 && !swipe.row.className && styles.tight,
+          named && styles.named,
+          swipe.row.className,
+        )}
+        style={swipe.row.style}
+      >
+        {set.map((item, i) => {
+          const image = (
+            <Image
+              key={item.src}
+              src={item.src}
+              alt={item.alt}
+              sizes={share}
+              className={item.span ? styles.span : undefined}
+              style={{
+                ...(item.span ? { gridColumn: `span ${item.span}` } : item.bg ? { background: item.bg } : undefined),
+                ...(item.name ? undefined : swipe.piece(i)),
+              }}
+            />
+          );
+          return item.name ? (
+            <figure key={item.src} className={styles.item} style={swipe.piece(i)}>
+              {image}
+              <figcaption className="type-small text-weak">
+                <b className="text-ink">{item.name}</b> {item.detail}
+              </figcaption>
+            </figure>
+          ) : (
+            image
+          );
+        })}
+      </div>
+    );
+  });
+  return all.length > 1 ? <div className="stack">{all}</div> : all[0];
 }

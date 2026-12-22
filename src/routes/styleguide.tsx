@@ -4,7 +4,8 @@
 import { Figure } from "~/components/figures/Figure";
 import { Prose } from "~/components/site/Prose";
 import { Tag } from "~/components/site/Tag";
-import { Share } from "~/components/work/Share";
+import { Button } from "~/components/site/Button";
+import { Share, ShareGlyph } from "~/components/work/Share";
 import { WorkGrid } from "~/components/work/WorkGrid";
 import type { Figure as FigureData } from "~/content/types";
 import { works } from "~/content/works";
@@ -291,8 +292,14 @@ export default function Styleguide() {
 
       <Part
         title="Buttons"
-        note="Button: a glyph in its own cell, then the words. Ink or LinkedIn's blue; 48px, or 40px with isSmall. The share row (Share) sits at the end of every work."
+        note="Button: a glyph in its own cell, then the words. Ink or LinkedIn's blue; 48px, or 40px with isSmall. The share row (Share) sits at the end of every work, where the browser can share."
       >
+        <div className="row gap-4">
+          <Button icon={<ShareGlyph />}>Button</Button>
+          <Button icon={<ShareGlyph />} isSmall>
+            Small button
+          </Button>
+        </div>
         <Share />
       </Part>
 

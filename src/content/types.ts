@@ -85,11 +85,20 @@ export type Figure = { caption?: string } &
         width?: number;
         isTight?: boolean;
       }
-    /** rows of boxes with equal heights */
-    | { kind: "boxes"; rows: Box[][] }
+    /** rows of boxes with equal heights. `groups`: how many rows each group takes, from the top (every row is its own
+      group if not given). A group is one wrapping box; on phones a group of three or more is one strip to swipe */
+    | { kind: "boxes"; rows: Box[][]; groups?: number[] }
     /** equal columns. set: a set of small pieces (social posts). padded: white cards with whitespace.
-      cards: each piece on a card in its own color, name under it. pairs: stays two a row on phones */
-    | { kind: "grid"; columns: number; style?: "set" | "padded" | "cards" | "pairs"; items: GridItem[] }
+      cards: each piece on a card in its own color, name under it. pairs: stays two a row on phones.
+      `groups`: how many items each group takes, in order (one group if not given); on phones a group of three or
+      more that sits several a row is one strip to swipe */
+    | {
+        kind: "grid";
+        columns: number;
+        style?: "set" | "padded" | "cards" | "pairs";
+        items: GridItem[];
+        groups?: number[];
+      }
     /** square tiles (logo versions, app icons). wide: a square and a tile twice as wide */
     | { kind: "tiles"; layout?: "wide"; tiles: (Picture & { bg: string; pad?: string; bleed?: boolean })[] }
     /** a brand's colors, row by row. The first row is tall by itself */

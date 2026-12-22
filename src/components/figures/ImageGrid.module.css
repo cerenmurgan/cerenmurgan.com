@@ -50,7 +50,7 @@
   /* several columns on a phone: a tighter gap and smaller corners */
   @media (max-width: 639px) {
     .tight {
-      gap: var(--space-2);
+      gap: var(--set-gap);
     }
     .tight img {
       border-radius: var(--radius-sm);

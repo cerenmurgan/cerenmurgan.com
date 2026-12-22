@@ -1,11 +1,17 @@
 @layer components {
-  .row {
-    display: grid;
+  /* one group: a single box that wraps into its rows */
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: var(--grid-gap);
   }
-  /* the box keeps its ratio; the piece fits inside the padding instead of stretching the box */
+  /* a box starts at its share of its row (less 1px, so rounding never pushes it to the next line) and grows by its
+     ratio, which keeps every box in the row the same height. The box keeps its ratio; the piece fits inside the
+     padding instead of stretching the box */
   .box {
-    width: 100%;
+    --box-width: calc((100% - (var(--in-row) - 1) * var(--grid-gap)) * var(--row-share));
+    flex: var(--ratio) 1 calc(var(--box-width) - 1px);
     min-width: 0;
     object-fit: contain;
     border-radius: var(--radius-lg);

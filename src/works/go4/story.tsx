@@ -109,6 +109,7 @@ export const story: Story = {
         {
           kind: "grid",
           columns: 3,
+          groups: [3, 3, 2],
           items: [
             {
               src: "/assets/go4/social/fayda-1.jpg",

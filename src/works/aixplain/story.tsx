@@ -75,31 +75,31 @@ export const story: Story = {
           items: [
             {
               src: "/assets/aix/v3/wall-teaser.jpg",
-              alt: "The aiXplain wallpaper: the logo in its pill, with the five marks",
+              alt: "The aiXplain visual: the logo in its pill, with the five marks",
             },
             {
               src: "/assets/aix/v3/wall-discover.jpg",
-              alt: "Discover wallpaper: the mark over its product card, with one line on what it does",
+              alt: "Discover visual: the mark over its product card, with one line on what it does",
             },
             {
               src: "/assets/aix/v3/wall-benchmark.jpg",
-              alt: "Benchmark wallpaper: the mark over its product card, with one line on what it does",
+              alt: "Benchmark visual: the mark over its product card, with one line on what it does",
             },
             {
               src: "/assets/aix/v3/wall-automode.jpg",
-              alt: "AutoMode wallpaper: the mark over its product card, with one line on what it does",
+              alt: "AutoMode visual: the mark over its product card, with one line on what it does",
             },
             {
               src: "/assets/aix/v3/wall-finetune.jpg",
-              alt: "FineTune wallpaper: the mark over its product card, with one line on what it does",
+              alt: "FineTune visual: the mark over its product card, with one line on what it does",
             },
             {
               src: "/assets/aix/v3/wall-design.jpg",
-              alt: "Design wallpaper: the mark over its product card, with one line on what it does",
+              alt: "Design visual: the mark over its product card, with one line on what it does",
             },
           ],
           caption:
-            "Each product as a wallpaper: its mark and name in its color, a card from the product, one line on what it does.",
+            "Each product as a visual: its mark and name in its color, a card from the product, one line on what it does.",
         },
         { kind: "custom", node: <ProductMarks suite="new" note="Every color in every symbol." /> },
         {
@@ -650,8 +650,24 @@ export const story: Story = {
                 pad: "5%",
               },
             ],
+            [
+              {
+                src: "/assets/aix/v3/dg-agentic-pipelines.png",
+                alt: "Agentic pipelines: an LLM, a decision and assets",
+                ratio: 2.3715,
+                bg: "#FFFFFF",
+                pad: "5%",
+              },
+              {
+                src: "/assets/aix/v3/dg-bel-esprit.jpg",
+                alt: "Bel Esprit: mentalist, inspector, pipeline builder and matchmaker over the marketplace",
+                ratio: 1.7787,
+                bg: "#FFFFFF",
+              },
+            ],
           ],
-          caption: "A team agent, and one built for a real tool.",
+          groups: [2],
+          caption: "A team agent, and one built for a real tool. Pipelines and Bel Esprit, in the same grammar.",
         },
         {
           kind: "boxes",
@@ -685,28 +701,8 @@ export const story: Story = {
               },
             ],
           ],
+          groups: [2],
           caption: "Every workflow in dark and in light.",
-        },
-        {
-          kind: "boxes",
-          rows: [
-            [
-              {
-                src: "/assets/aix/v3/dg-agentic-pipelines.png",
-                alt: "Agentic pipelines: an LLM, a decision and assets",
-                ratio: 2.3715,
-                bg: "#FFFFFF",
-                pad: "5%",
-              },
-              {
-                src: "/assets/aix/v3/dg-bel-esprit.jpg",
-                alt: "Bel Esprit: mentalist, inspector, pipeline builder and matchmaker over the marketplace",
-                ratio: 1.7787,
-                bg: "#FFFFFF",
-              },
-            ],
-          ],
-          caption: "Pipelines and Bel Esprit, in the same grammar.",
         },
         {
           kind: "boxes",
@@ -839,6 +835,7 @@ export const story: Story = {
               },
             ],
           ],
+          groups: [2],
           caption: "Chat on the App Store: one brand color per screen, eight screens.",
         },
       ],

@@ -49,7 +49,11 @@
     --container: 960px; /* the one column everything sits in */
     --page-margin: var(--space-4); /* the least space between the column and the screen edge */
     --grid-columns: 12; /* 12 columns of 58px with 24px gaps make 960px */
-    --grid-gap: var(--space-6);
+    /* gaps follow the device (Ceren, Dec 21): one unit, 8px on phones and 12px from 768px, and every gap between
+       pieces is that unit once or twice. On a phone the gap between two pieces equals the page margin */
+    --gap-1x: var(--space-2);
+    --gap-2x: var(--space-4);
+    --grid-gap: var(--gap-2x); /* between columns, and between the pieces of a row: 16px, 24px from 768px */
     --nav-top: var(--space-6); /* the nav pill's distance from the top */
     --nav-height: var(--space-12);
     --page-top: calc(var(--nav-top) + var(--nav-height) + var(--space-12)); /* where a page's content starts */
@@ -61,7 +65,7 @@
     --intro-gap: var(--space-10); /* from a page's intro to its content */
     --stage-pad: var(--space-6); /* the padding of a stage: a colored ground with pieces on it */
     --frame-pad: var(--space-8); /* the whitespace around a piece centred on a card */
-    --set-gap: var(--space-2); /* between the small pieces of a set */
+    --set-gap: var(--gap-1x); /* between the small pieces of a set: 8px, 12px from 768px */
     --color-row-tall: var(
       --space-40
     ); /* a tall color row (the first of a block): what aiXplain's eight need for their details */
@@ -182,7 +186,8 @@
       --title-gap: var(--space-6);
       --intro-gap: var(--space-14);
       --stage-pad: var(--space-10);
-      --set-gap: var(--space-3);
+      --gap-1x: var(--space-3);
+      --gap-2x: var(--space-6);
       --display-size: var(--text-56);
       --display-line: 60px;
       --lede-size: var(--text-24);

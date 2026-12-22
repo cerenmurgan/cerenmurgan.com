@@ -1,5 +1,5 @@
 @layer components {
-  /* phones: the first tile is wide and leads, the others sit two a row under it */
+  /* phones: two a row; three or more tiles are a strip to swipe */
   .tiles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8,7 +8,7 @@
   .tiles img {
     width: 100%;
     aspect-ratio: 1;
-    padding: 18%;
+    padding: calc(var(--box-width, 100%) * 0.18);
     object-fit: contain;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-card);
@@ -18,14 +18,6 @@
   }
   .wide img {
     aspect-ratio: 4 / 3;
-  }
-  @media (max-width: 639px) {
-    /* the wide first tile: padding is measured on the width, so it is kept thin */
-    .tiles:not(.wide) img:first-child {
-      grid-column: 1 / -1;
-      aspect-ratio: 2 / 1;
-      padding: 6% 28% !important;
-    }
   }
   @media (min-width: 640px) {
     .tiles {

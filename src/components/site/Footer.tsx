@@ -29,7 +29,7 @@ export function Footer() {
         <p className={`${styles.line} type-lede`}>
           If your brand has to grow faster than your design team, I'd love to talk.
         </p>
-        <Button href={site.linkedin} color="linkedin" event="contact_linkedin" icon={<LinkedIn />}>
+        <Button href={site.linkedin} isNewTab color="linkedin" event="contact_linkedin" icon={<LinkedIn />}>
           Contact on LinkedIn
         </Button>
       </div>
