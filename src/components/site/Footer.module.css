@@ -20,53 +20,14 @@
     background-size: var(--cell) var(--cell);
     background-position: calc(50% + var(--cell) / 2) top;
   }
+  /* the button belongs to the whole message, not to the line: it sits twice as far from the line as the line
+     sits from the title (Ceren, Dec 21) */
   .line {
-    margin-bottom: var(--space-6);
+    margin-bottom: calc(2 * var(--title-gap));
   }
-  /* LinkedIn blue; the glyph in its own square cell, a line, then the text (Ceren, Dec 19) */
-  .button {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    height: var(--space-12);
-    padding-right: var(--space-5);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background: var(--color-linkedin);
-    color: #fff;
-    text-decoration: none;
-  }
-  .button svg {
-    box-sizing: content-box;
-    flex: none;
-    width: var(--space-6);
-    height: var(--space-6);
-    padding: var(--space-3);
-    margin-right: var(--space-4);
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  /* only the text area darkens, fading in and out; the icon cell keeps LinkedIn blue */
-  .button::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 calc(var(--space-12) + 1px);
-    z-index: -1;
-    background: var(--color-linkedin-hover);
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .button:hover::after {
-    opacity: 1;
-  }
-  .button:focus-visible {
-    outline-color: var(--color-linkedin);
-  }
-
   /* the words are set like a page's header (Ceren, Dec 21): the display size and the lede.
-     From 768px: 3 cells above and 3 below; where the line fits on one row the words are 6 cells
-     (60 + 24 + 36 + 24 + 48 = 192px). The script rounds any other height up to whole cells */
+     From 768px: 3 cells above and 3 below; where the line fits on one row the words are
+     (60 + 24 + 36 + 48 + 48 = 216px, rounded up to 7 cells). The script rounds any other height up to whole cells */
   @media (min-width: 768px) {
     .footer {
       padding-top: calc(3 * var(--cell));

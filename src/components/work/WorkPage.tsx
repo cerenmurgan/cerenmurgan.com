@@ -7,6 +7,7 @@ import { works } from "~/content/works";
 import { pageMeta } from "~/lib/meta";
 import { cx } from "~/lib/hooks";
 import { Lit } from "./Lit";
+import { Share } from "./Share";
 import { WorkPager } from "./WorkPager";
 import styles from "./WorkPage.module.css";
 
@@ -31,13 +32,15 @@ export function workMeta(id: string, story: Story) {
   });
 }
 
-/** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, previous and next work. */
+/** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, the share row, previous and next work. */
 export function WorkPage({ id, story }: { id: string; story: Story }) {
   const last = story.chapters.length - 1;
   return (
     <article className="container">
       <header>
-        <h1 className="type-display mb-title">{story.hero.title}</h1>
+        <Lit isLitAtStart>
+          <h1 className="type-display mb-title">{story.hero.title}</h1>
+        </Lit>
         <p className="type-lede">
           <Prose>{story.hero.lede}</Prose>
         </p>
@@ -61,6 +64,7 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
         <Chapter key={chapter.slug} chapter={chapter} credit={k === last ? story.credit : undefined} />
       ))}
 
+      <Share />
       <WorkPager id={id} />
     </article>
   );

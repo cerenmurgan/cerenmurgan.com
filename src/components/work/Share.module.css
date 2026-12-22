@@ -1,0 +1,22 @@
+@layer components {
+  /* a row under a hairline, like the credit row above it: the line on the left, the button on the right */
+  .share {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-16);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-line);
+  }
+  .words {
+    display: grid;
+    justify-items: center;
+  }
+  .words > * {
+    grid-area: 1 / 1;
+  }
+  .off {
+    visibility: hidden;
+  }
+}

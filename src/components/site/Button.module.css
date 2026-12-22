@@ -1,0 +1,60 @@
+@layer components {
+  .button {
+    --height: var(--space-12);
+    --icon: var(--space-6);
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: var(--height);
+    padding-right: var(--space-5);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg);
+    color: #fff;
+    text-decoration: none;
+  }
+  .ink {
+    --bg: var(--color-ink);
+    --bg-hover: var(--color-text);
+  }
+  .linkedin {
+    --bg: var(--color-linkedin);
+    --bg-hover: var(--color-linkedin-hover);
+  }
+  .small {
+    --height: var(--space-10);
+    --icon: var(--space-4);
+    padding-right: var(--space-4);
+  }
+  /* the glyph's cell is a square as tall as the button, with a line on its right */
+  .button svg {
+    box-sizing: content-box;
+    flex: none;
+    width: var(--icon);
+    height: var(--icon);
+    padding: calc((var(--height) - var(--icon)) / 2);
+    margin-right: var(--space-4);
+    border-right: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .small svg {
+    margin-right: var(--space-3);
+  }
+  /* only the words' side darkens, fading in and out; the glyph's cell keeps its color */
+  .button::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 calc(var(--height) + 1px);
+    z-index: -1;
+    background: var(--bg-hover);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .button:hover::after {
+    opacity: 1;
+  }
+  .button:focus-visible {
+    outline-color: var(--bg);
+  }
+}

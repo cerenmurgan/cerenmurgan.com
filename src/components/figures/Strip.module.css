@@ -2,7 +2,8 @@
 @layer components {
   @media (max-width: 639px) {
     .strip.strip {
-      --in-view: 2;
+      /* one piece and half of the next: the cut piece at the edge says there is more (Ceren, Dec 21) */
+      --in-view: 1.5;
       display: flex;
       /* the strip runs to both screen edges, so the next piece shows at the edge and invites a swipe */
       margin-inline: calc(-1 * var(--page-margin));

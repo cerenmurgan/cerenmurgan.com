@@ -13,7 +13,7 @@ interface WorkCardProps {
   isFeatured?: boolean;
 }
 
-/** One work as a card: its logo on its color, one line about it, and its details (on hover, or always on touch screens).
+/** One work as a card: its logo on its color, one line about it, and its details (on hover; on touch screens always, in a row above the line).
     Used on Home. */
 export function WorkCard({ work, isFeatured }: WorkCardProps) {
   const { card } = work;

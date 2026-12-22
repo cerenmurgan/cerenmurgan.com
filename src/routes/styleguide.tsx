@@ -4,6 +4,7 @@
 import { Figure } from "~/components/figures/Figure";
 import { Prose } from "~/components/site/Prose";
 import { Tag } from "~/components/site/Tag";
+import { Share } from "~/components/work/Share";
 import { WorkGrid } from "~/components/work/WorkGrid";
 import type { Figure as FigureData } from "~/content/types";
 import { works } from "~/content/works";
@@ -259,6 +260,11 @@ export default function Styleguide() {
               </a>
             </p>
             <p className="type-body">
+              <a className="link" href="https://ozanilbey.com" target="_blank" rel="noopener">
+                A link that opens in a new tab
+              </a>
+            </p>
+            <p className="type-body">
               <Prose>A name from src/content/people.ts becomes a link by itself (the Prose component): Ozan.</Prose>
             </p>
           </div>
@@ -281,6 +287,13 @@ export default function Styleguide() {
           The cards above also use <Name>.surface</Name> (white) and <Name>.shadow-card</Name>. <Name>.clip</Name> cuts
           what runs over an element's edge.
         </p>
+      </Part>
+
+      <Part
+        title="Buttons"
+        note="Button: a glyph in its own cell, then the words. Ink or LinkedIn's blue; 48px, or 40px with isSmall. The share row (Share) sits at the end of every work."
+      >
+        <Share />
       </Part>
 
       <Part title="Work cards" note="WorkGrid and WorkCard. On Home the first card is the featured one.">
