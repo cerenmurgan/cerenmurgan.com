@@ -11,5 +11,5 @@ export const site = {
       Where to get it: DEPLOY.md, "Analytics". */
   analyticsToken: "",
   description:
-    "Ceren Murgan is a brand designer in San Francisco. She gives companies a brand built as a system, so it gets clearer as they grow.",
+    "Ceren Murgan is a brand designer in San Francisco. She designs identities and the systems around them for technology companies.",
 } as const;

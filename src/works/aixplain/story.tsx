@@ -13,8 +13,8 @@ import { ThumbnailLoop } from "./ThumbnailLoop";
 
 export const story: Story = {
   hero: {
-    title: "What happens after the logo?",
-    lede: "aiXplain promised enterprises freedom without chaos: any AI model or tool, without losing safety. I joined in December 2022, in the middle of its rebrand, as the only designer on a three-person marketing team. The new logo and palette were ready. Almost nothing that used them existed yet. By the time I left, about 2,000 pieces had shipped, and sales, product and executives were making their own decks.",
+    title: "From a logo and a palette to a working brand system.",
+    lede: "aiXplain is an AI infrastructure company: one platform to build with any AI model or tool without giving up control. I joined in December 2022, during its rebrand, as the only designer on a three-person marketing team. The logo and the palette were ready. My job for the next three years was to turn them into a working system: product brands across two generations of the platform, a diagram language, more than 130 templates and 24 campaigns.",
     meta: [
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },
       { label: "Years", value: ["2022–2026"] },
@@ -38,8 +38,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "Eight colors for everyone who builds with AI.",
-      text: "The identity I joined with went public in May 2023 with one mission: AI for everyone. Its eight colors stand for the whole range of people building with AI, from no-code builders to AI scientists, and the X stretches because the field never sits still. Ozan and I gave every color a job and every typeface a role, and I designed and built the first brand guidelines page.",
+      title: "Eight colors, each with a job.",
+      text: "The rebrand launched in May 2023 around the company's mission: AI for everyone. The eight colors stand for the range of people who build with AI, from no-code builders to AI scientists, and the X stretches to signal flexibility. We gave every color a function and every typeface a role: Gilroy for the brand, Inter for the interface and Noto Kufi Arabic for Arabic. I designed and built the first brand guidelines page.",
       figures: [
         { kind: "custom", node: <LogoVersions />, caption: "The logo and the brandmark in four versions. Dark leads." },
         {
@@ -66,7 +66,7 @@ export const story: Story = {
       name: "Product brands",
       slug: "product-brands",
       title: "The palette followed the product.",
-      text: "The first platform had six products, each with its own mark and its own color. When they merged into Studio, their colors merged too. Ozan and I drew the new family as vertical bars in all eight colors on one grid, one silhouette per product. Each mark then grew into a small brand of its own: a wallpaper, a card, a cover.",
+      text: "On the first platform, every product had a mark and a color of its own. When the products merged into Studio, their colors merged too. We drew the second family as vertical bars in all eight colors on one shared grid, with one silhouette per product. Each mark comes with a small kit: a product visual, a card and a striped cover.",
       figures: [
         { kind: "custom", node: <ProductMarks suite="legacy" note="One color per product." /> },
         {
@@ -128,8 +128,8 @@ export const story: Story = {
     {
       name: "Audiences",
       slug: "audiences",
-      title: "One platform, three people.",
-      text: "aiXplain spoke to developers, AI scientists and executives at once, and each of them wanted something different. I gave each one a character, a color and the icon of their work: turquoise and code for the developer, coral and a chart for the scientist, orange and a briefcase for the executive. The three carried banners, teasers and a landing page each, and every landing page explained the product in the same dark diagram style.",
+      title: "A persona for each audience.",
+      text: "aiXplain addressed developers, AI scientists and executives at the same time, and each needed a different message. I gave each audience a persona with a color and an icon: turquoise and code for the developer, coral and a chart for the scientist, orange and a briefcase for the executive. Each persona had a banner, a teaser and a landing page, and all three landing pages explain the product in the same dark diagram style.",
       figures: [
         {
           kind: "videoWithImages",
@@ -216,8 +216,8 @@ export const story: Story = {
     {
       name: "Studio",
       slug: "studio",
-      title: "Dear Agent Builder,",
-      text: "Marketing handed me a date and a promotion: Studio would launch around Valentine's Day 2026, with free credits to give away. I gave back an idea, a love letter to agent builders. It ran through everything: the launch logo, the animations, the landing page, six Product Hunt images and a LinkedIn carousel.",
+      title: "A love letter to agent builders.",
+      text: "Studio launched around Valentine's Day 2026 with free credits as the promotion, and I had about three weeks. I turned the brief into one concept: a love letter to agent builders. The concept ran through the whole launch: the logo, the animations, the landing page, six Product Hunt images and a LinkedIn carousel.",
       figures: [
         {
           kind: "browser",
@@ -240,8 +240,8 @@ export const story: Story = {
     {
       name: "Social",
       slug: "social",
-      title: "More than 40 templates, one feed.",
-      text: "I also ran aiXplain's social media, more than two thousand posts. More than 40 templates kept it in one piece: every kind of post had a frame of its own, so a set reads as a set and the whole feed still reads as one brand. The blog covers share one duotone and one brand color each, and the YouTube thumbnails share one layout with the X. On the blog and some of the posts, I worked with AI-generated imagery too.",
+      title: "More than 100 social templates, one feed.",
+      text: "I ran aiXplain's social channels on more than 100 templates. Each post type has a frame, so a series reads as a series and the feed reads as one brand. Blog covers share a duotone treatment with one brand color each, and YouTube thumbnails share one layout built around the X. I made some of the blog and social imagery with AI tools.",
       figures: [
         { kind: "custom", node: <BlogWall />, caption: "One duotone, one brand color per cover, in color order." },
         {
@@ -538,8 +538,8 @@ export const story: Story = {
     {
       name: "Print",
       slug: "print",
-      title: "The brand in the room.",
-      text: "Off the screen, the same parts went onto walls and desks: a reception desk in three panels, business cards, a brochure, a sticker set of the product symbols and a Bel Esprit T-shirt.",
+      title: "The system at physical scale.",
+      text: "The same colors and symbols work in print and in a room: a reception desk in three panels, business cards, a brochure, a sticker set of the product symbols and a Bel Esprit T-shirt.",
       figures: [
         {
           kind: "boxes",
@@ -602,10 +602,10 @@ export const story: Story = {
     {
       name: "Templates",
       slug: "templates",
-      title: "Made to work without me.",
-      text: "Email got five intents, each with its own color and illustration, so transactional email could be automated and still feel designed. One whitepaper template became every whitepaper after it. One case study template became every case study. Sales, product and executives, and now and then engineering, science and ops, shipped their own decks and docs without waiting for a designer. The decks that mattered most still got a last look: I reviewed executive keynotes and external decks before they went out.",
+      title: "Templates that let other teams ship.",
+      text: "Much of the system was built for people who are not designers. I defined five email intents, among them info, success, warning and fail, each with a color and an illustration, so transactional email could be automated and still look designed. One whitepaper template and one case study template produced the documents that followed. Sales, product and executives built their own decks, proposals and documents from Google Slides, Docs and Gamma templates, and I reviewed executive keynotes and external decks before they went out.",
       figures: [
-        { kind: "custom", node: <SlideWall />, caption: "The deck that left the building." },
+        { kind: "custom", node: <SlideWall />, caption: "The presentation template for external decks." },
         {
           kind: "custom",
           node: <DocWall />,
@@ -621,15 +621,15 @@ export const story: Story = {
             { src: "/assets/aix/email-warning.jpg", alt: "Warning email: Attention! Password reset request." },
             { src: "/assets/aix/email-fail.jpg", alt: "Fail email: Oh snap! Your FineTune job has failed to execute." },
           ],
-          caption: "Four of the five intents. Same layout, different mood.",
+          caption: "Four of the five email intents: one layout, with a color and an illustration for each.",
         },
       ],
     },
     {
       name: "Diagrams",
       slug: "diagrams",
-      title: "One language for how agents work.",
-      text: "Agents are hard to picture, so the diagrams got a language of their own: the same boxes, lines and labels everywhere, blue for agents, color only where it means something. Every workflow came in dark and in light, one for decks and one for the blog.",
+      title: "A diagram language for agent architectures.",
+      text: "Agent systems are abstract, so I defined a diagram language inside the brand: fixed shapes, stroke weights and labels, blue for agents, and color only where it has a meaning. Every workflow exists in a dark and a light version, one for decks and one for the blog.",
       figures: [
         {
           kind: "boxes",
@@ -728,15 +728,15 @@ export const story: Story = {
               },
             ],
           ],
-          caption: "And the infographics that tie it all together.",
+          caption: "Infographics in the same language.",
         },
       ],
     },
     {
       name: "Campaigns",
       slug: "campaigns",
-      title: "A small brand for every launch.",
-      text: "As the only designer on the team, I launched three products, and each one got an idea and a small brand of its own. RFP Streamliner answers a slow job buried in paper, so it got a condensed wordmark and an illustrated crowd drowning in documents, then the brand colors to show the way out, in English and in Arabic. Voice Translation became Clone Your Voice: one red microphone and the sound waves around it. The third was Studio.",
+      title: "A compact identity for each product launch.",
+      text: "I took 24 campaigns from concept to launch. Three were standalone products, Studio, RFP Streamliner and Voice Translation, and each got a compact identity. RFP Streamliner automates a slow, paper-heavy job, so I gave it a condensed wordmark and an illustrated crowd buried in documents, with the brand colors marking the way out. The campaign ran in English and Arabic. Voice Translation became Clone Your Voice: one red microphone and the sound waves around it. For the Chat app, each App Store screen takes one brand color.",
       figures: [
         {
           kind: "boxes",
@@ -757,7 +757,7 @@ export const story: Story = {
               },
             ],
           ],
-          caption: "The crowd again, on the infographic and the posts.",
+          caption: "RFP Streamliner: the illustrated crowd on the infographic and the posts.",
         },
         {
           kind: "boxes",
@@ -843,8 +843,8 @@ export const story: Story = {
     {
       name: "Results",
       slug: "results",
-      title: "When sales stopped waiting.",
-      text: "The result that matters most has no number: teams outside design shipped decks and docs from my templates without a designer.",
+      title: "A system other teams could run.",
+      text: "The clearest result is adoption: sales, product and executive teams produced decks and documents from the templates without a designer.",
       figures: [],
       stats: [
         { value: "24", label: "campaigns, from concept to launch" },

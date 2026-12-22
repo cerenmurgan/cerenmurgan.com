@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Making cyber risk readable.",
-    lede: "Black Kite rates the cyber risk of companies and their vendors from the outside, the way an attacker would see them, and gives each one a letter grade from A to F. I joined in November 2020 as its only designer, when the company was still called NormShield, and stayed through its rebrand to Black Kite. My job was to carry the brand into everything the company published: the website, the reports, the icons, the diagrams and the charts.",
+    title: "A visual language for cyber risk.",
+    lede: "Black Kite rates the cyber risk of companies and their vendors from the outside, the way an attacker would see them, and gives each one a letter grade from A to F. I joined in November 2020 as the company's only designer, when it was still called NormShield, and stayed through its rebrand to Black Kite. My work was the visual language for those ratings: score graphics, charts, diagrams, icons, reports and most of the new website.",
     meta: [
       { label: "Role", value: ["Marketing Designer"] },
       { label: "Years", value: ["2020–2023"] },
@@ -25,8 +25,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "A network in the shape of a bird.",
-      text: "The company is named after the black kite, a bird. The logo joins three ideas: a cyber network, the bird soaring, and an upward direction for growth and progress. The bird is built from three chevrons, every line ending in a node. The logo has three colors: dark, green and light. The website sits on two dark greys, with white text. Five grade colors, from deep green to dark red, carry the ratings, one for each grade from A to F. Rift sets the headlines and Roboto everything else.",
+      title: "The identity I worked within.",
+      text: "The company is named after the black kite, a bird. Its logo combines three ideas: a cyber network, the bird in flight and an upward direction for growth. The bird is drawn as three chevrons, with every line ending in a node. The system runs on two dark greys with white text and one green, and five grade colors from deep green to dark red mark the ratings. Rift sets the headlines and Roboto everything else.",
       figures: [
         {
           kind: "boxes",
@@ -130,8 +130,8 @@ export const story: Story = {
     {
       name: "Scoring",
       slug: "scoring",
-      title: "A grade from A to F.",
-      text: "Black Kite sells a score. Technical risk becomes a letter grade from A to F, financial risk a dollar range from minimum to maximum, and compliance a percentage. Each has its own visual in the five grade colors: the letter inside a segmented ring, bars that grow from A to F, a marker that lands on the risk scale, and rings that fill to the compliance level. The parser shows, step by step, how a security questionnaire becomes a compliance rating. A rating also breaks risk into twenty categories, from patch management to DDoS resiliency, each with its own tile around the bird.",
+      title: "A visual for each kind of score.",
+      text: "Black Kite reports risk as three scores, and I designed a visual for each in the five grade colors. Technical risk is a letter grade from A to F, shown inside a segmented ring and as bars that grow from A to F. Financial risk is a dollar range, with a marker that lands on the risk scale. Compliance is a percentage, shown as rings that fill to the level. The parser diagram shows step by step how a security questionnaire becomes a compliance rating, and the twenty risk categories each have a tile around the bird.",
       figures: [
         {
           kind: "boxes",
@@ -226,8 +226,8 @@ export const story: Story = {
     {
       name: "Industries",
       slug: "industries",
-      title: "Risk, industry by industry.",
-      text: "For the website, the product was drawn simpler: the dashboard reduced to its findings and scores. The same charts scale up to whole industries: the financial risk of each kind of vendor, from minimum to maximum on one scale, and the Ransomware Susceptibility Index, one curve per industry.",
+      title: "The same charts, at industry scale.",
+      text: "For the website I reduced the dashboard to its findings and scores. The same chart vocabulary scales from one company to whole industries: the financial risk of each kind of vendor on one scale, and the Ransomware Susceptibility Index with one curve per industry.",
       figures: [
         {
           kind: "boxes",
@@ -276,8 +276,8 @@ export const story: Story = {
     {
       name: "Diagrams",
       slug: "diagrams",
-      title: "Behind a single grade.",
-      text: "The diagrams explain what happens behind one letter: where the data comes from, how the assets of a domain are found, and how risk turns into dollars with the FAIR model. They share the same boxes, lines and colors, on the website's black.",
+      title: "What sits behind a grade.",
+      text: "The diagrams explain how a grade is produced: where the data comes from, how a domain's assets are discovered, and how risk is converted into dollars with the FAIR model. I drew them with one set of boxes, lines and colors, on the website's black.",
       figures: [
         {
           kind: "boxes",
@@ -314,8 +314,8 @@ export const story: Story = {
     {
       name: "Motion",
       slug: "motion",
-      title: "Explainers that draw themselves.",
-      text: "On the website the explainers move. The indicators circle ransomware, the venn of technical, financial and compliance risk comes together around the bird, and the illustrations build themselves piece by piece.",
+      title: "Explainers that build step by step.",
+      text: "I designed the website's explainers as animations. The indicators circle ransomware, the venn of technical, financial and compliance risk forms around the bird, and the illustrations assemble piece by piece.",
       figures: [
         {
           kind: "boxes",
@@ -368,8 +368,8 @@ export const story: Story = {
     {
       name: "Icons",
       slug: "icons",
-      title: "One line, about fifty icons.",
-      text: "I drew about 50 icons for the website, all in the same white line with a green gradient, on black. Here are 28 of them: shields, planes, people, documents and the tools of the trade.",
+      title: "About 50 icons in one line style.",
+      text: "I drew about 50 icons for the website in one style: a white line with a green gradient, on black. Shown here are 28 of them, from shields and aircraft to people, documents and tools.",
       figures: [
         {
           kind: "iconGrid",
@@ -410,8 +410,8 @@ export const story: Story = {
     {
       name: "Website",
       slug: "website",
-      title: "Every page, one system.",
-      text: "I redesigned about 40 pages of the website and kept them consistent through the rename: black pages, green accents, Rift headlines. I also ran the Lighthouse audits and fixes, which took the site from red and yellow to 100, or within two points of it, in all four categories.",
+      title: "About 40 pages on one system.",
+      text: "I designed most of the new website, about 40 pages, and kept them consistent through the rename: black pages, green accents and Rift headlines. The same system covers the mega menu, the about-page illustrations and the covers for research, product pages and case studies. I also ran the Lighthouse audits and fixes twice, on the old site and again on the new one, raising Performance, Accessibility, Best Practices and SEO from red and yellow to 95 or higher, and moved the site's analytics to the new domain.",
       figures: [
         {
           kind: "boxes",
@@ -509,8 +509,8 @@ export const story: Story = {
     {
       name: "Reports",
       slug: "reports",
-      title: "One template, ten reports.",
-      text: "I built one report template, and about ten technical research reports came out of it: ransomware risk by industry, and third-party risk for credit unions. Black covers with a green bracket, grade colors inside, and a data kit of charts for each launch.",
+      title: "One template, about ten reports.",
+      text: "I built one report template, and about ten technical research reports were produced from it, covering ransomware risk by industry and third-party risk for credit unions. Each has a black cover with a green bracket, the grade colors inside, and a data kit of charts for its launch.",
       figures: [
         {
           kind: "fades",
@@ -611,7 +611,7 @@ export const story: Story = {
       name: "Results",
       slug: "results",
       title: "One designer, the whole rollout.",
-      text: "I was the only designer the whole time, from the rebrand to the last report.",
+      text: "Everything the rebrand needed, from the website to the last report, came from one designer.",
       figures: [],
       stats: [
         { value: "~40", spoken: "About 40", label: "pages in the new website" },

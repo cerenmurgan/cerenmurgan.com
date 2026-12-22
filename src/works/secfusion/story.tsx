@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Always alert, all in one.",
-    lede: "SecFusion brings a company's security vulnerabilities into one platform and automates how they are handled. Its brand had to say two things at a glance: stay alert, and keep it all together. We built the identity on those two ideas and carried it onto the website, and I took it into print.",
+    title: "An identity built on alertness and consolidation.",
+    lede: "SecFusion is a unified vulnerability management platform: it brings a company's security findings into one place and automates how they are handled. The identity had to hold two ideas at once, constant alertness and consolidation. We built the mark and the wordmark on those two ideas and extended the system to a responsive website and a printed brochure.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Year", value: ["2020"] },
@@ -25,8 +25,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "A signal, and a name made one.",
-      text: "The mark is a beacon sending out its signal, always on. In the wordmark, the crossbar of the f reaches into the c and ends in a dot: the beacon again, turned on its side, and the point where sec and fusion become one word. One red carries the alert, and a quiet scale of greys holds everything else.",
+      title: "A beacon in the mark, a join in the name.",
+      text: "The mark is a beacon that is always transmitting. In the wordmark, the crossbar of the f extends into the c and ends in a dot: the beacon again, turned on its side, and the point where sec and fusion become one word. A single red signals the alert, and a restrained scale of greys does everything else. Cera Pro sets the name and the headlines, and Barlow Semi Condensed the rest.",
       figures: [
         {
           kind: "image",
@@ -100,8 +100,8 @@ export const story: Story = {
     {
       name: "Website",
       slug: "website",
-      title: "One platform, one page at a time.",
-      text: "The website makes the same promise the product does: everything in one place. Each page opens on a single idea and keeps the red for what needs attention. It was designed to be responsive and multilingual from the start.",
+      title: "Red only where it matters.",
+      text: "The website keeps the product's promise of everything in one place: each page opens on a single idea, and red is reserved for what needs attention. We designed it to be responsive and multilingual from the start.",
       figures: [
         {
           kind: "browser",
@@ -126,7 +126,7 @@ export const story: Story = {
       name: "Print",
       slug: "print",
       title: "Process, technology, people.",
-      text: "The brochure takes the system to paper, in Turkish. The front says what SecFusion is and the problem it solves, the inside lays out every feature, and the back draws the whole workflow as one diagram, each stage in its own color. The banner sums it all up in one equation: process plus technology plus people equals SecFusion.",
+      text: "I took the system into print with a brochure in Turkish. The front states what SecFusion is and the problem it solves, the inside sets out every feature, and the back shows the whole workflow as one diagram, with a color for each stage. A banner reduces the pitch to one equation: process plus technology plus people equals SecFusion.",
       figures: [
         {
           kind: "image",

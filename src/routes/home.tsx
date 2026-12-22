@@ -42,12 +42,13 @@ export default function Home() {
     <section className="container" aria-labelledby="home-title">
       <Lit isLitAtStart>
         <h1 id="home-title" className="type-display mb-title">
-          I design brands that scale.
+          I design brand systems for technology companies.
         </h1>
       </Lit>
       <p className="type-lede mb-intro">
-        I'm Ceren, a brand designer in San Francisco. I give companies a brand built as a system, so it gets clearer as
-        they grow instead of noisier. Every team ships faster, and everything they ship feels like one company.
+        I'm Ceren, a brand designer in San Francisco with 11 years inside marketing teams. I design identities and build
+        the systems around them: product families, templates, diagram languages and websites that teams keep using on
+        their own.
       </p>
       <WorkGrid works={works} hasFeatured />
     </section>

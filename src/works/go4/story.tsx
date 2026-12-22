@@ -4,12 +4,12 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Performance and energy, one studio.",
-    lede: "GO4, short for GO4Pilates, is a Pilates studio. Its colors had to carry performance and energy, and its face is the studio's owner, Gulcin Ozbay, whom I drew by hand.",
+    title: "A studio identity drawn around its owner.",
+    lede: "GO4, short for GO4Pilates, is a Pilates and workout studio. The identity sets one electric lime against a near-black ground and puts a hand drawing of the studio's owner, Gulcin Ozbay, inside the logo. I also designed its social media posts.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Years", value: ["2020–2022"] },
-      { label: "Scope", value: ["Identity, illustration"] },
+      { label: "Scope", value: ["Identity, illustration, social media"] },
     ],
   },
   opener: [
@@ -25,8 +25,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "A dark ground, one electric green.",
-      text: "The colors show performance and energy: a near-black ground, white for the name, and electric green for the 4.",
+      title: "A dark ground and one electric lime.",
+      text: "The palette has to show performance and energy, so we built it on contrast: a near-black ground, white for the name and one electric lime, used first on the 4. The typefaces are Metropolis and Barlow Condensed.",
       figures: [
         {
           kind: "boxes",
@@ -55,7 +55,7 @@ export const story: Story = {
               ],
             },
           ],
-          caption: "Electric green for energy; near-black and white for everything else.",
+          caption: "Electric lime for energy, with near-black and white for everything else.",
         },
         {
           kind: "specimens",
@@ -76,7 +76,7 @@ export const story: Story = {
       name: "Illustration",
       slug: "illustration",
       title: "The owner, drawn by hand.",
-      text: "The woman in the illustration is the studio's owner, Gulcin Ozbay, and I drew her by hand in the scorpion pose. She is drawn in greys with an electric green top, so she belongs to the logo's colors, and she sits inside its O.",
+      text: "The figure is the studio's owner, Gulcin Ozbay. I drew her by hand in the scorpion pose, in greys with an electric lime top so she shares the logo's palette, and she sits inside its O.",
       figures: [
         {
           kind: "boxes",
@@ -103,8 +103,8 @@ export const story: Story = {
     {
       name: "Social",
       slug: "social",
-      title: "Two grounds, every post.",
-      text: "The posts keep to the two grounds. Near-black carries the benefits of Pilates, with the words that matter in electric green, and the motivation posts. Electric green carries the quotes, each in a speech bubble, and the messages from members, which close on the logo.",
+      title: "Two grounds for every post.",
+      text: "I designed every post on one of two grounds. Benefit and motivation posts are near-black, with the key words in electric lime. Quotes and members' messages are electric lime: each quote sits in a speech bubble, and each message closes on the logo.",
       figures: [
         {
           kind: "grid",

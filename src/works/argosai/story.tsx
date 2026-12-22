@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "The eye that never sleeps.",
-    lede: "ArgosAI watches airport airsides with AI-powered cameras, looking for foreign objects and irregularities. It had a few very large customers, major-city airports, and no real brand or website. As a freelance brand designer, I worked with Ozan on the identity and the product family, and the identity carried into the website.",
+    title: "A black and white identity for a field with no room for error.",
+    lede: "ArgosAI inspects airport airsides with AI-powered cameras, detecting foreign objects and irregularities. Its customers were major-city airports, and it needed an identity and a website of the same standing. As a freelance brand designer I worked on the identity, a family of four products, an icon system, stationery and the website. The identity is still in use five years on.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
       { label: "Year", value: ["2021"] },
@@ -20,8 +20,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "A myth, a camera, one mark.",
-      text: 'The name comes from Argos (most famously Argus Panoptes, "the all-seeing"), the watcher of Greek myth. So the logo is a camera and an eye at once, and the white inside it also reads as the body of a figure standing watch. ArgosAI works in airside inspection, a highly regulated vertical with no tolerance for risk: no room for error, everything ones and zeros. So the brand is black and white.',
+      title: "A lens that is also an eye.",
+      text: "The name comes from Argus Panoptes, the all-seeing watcher of Greek myth, so the mark is a camera lens and an eye at once. The white inside it also reads as a figure standing watch. Airside inspection is a regulated field with no tolerance for error, where a result is either right or wrong. We made the palette binary to match: black and white, named Zero and One. All text is set in Barlow Semi Condensed.",
       figures: [
         {
           kind: "tiles",
@@ -70,8 +70,8 @@ export const story: Story = {
     {
       name: "Products",
       slug: "products",
-      title: "Four names, one family.",
-      text: "A-PASS, A-FOD, A-FOD+ and A-CAM were named before we arrived. We made them a family: one signal color per product, and lockups that carry the short names.",
+      title: "A lockup system for four products.",
+      text: "A-PASS, A-FOD, A-FOD+ and A-CAM already had their names. We built the family around them: each product has a symbol and a color, and the lockups use the short names.",
       figures: [
         {
           kind: "image",
@@ -116,8 +116,8 @@ export const story: Story = {
     {
       name: "Symbols",
       slug: "symbols",
-      title: "One lens, many signs.",
-      text: "Every product symbol is the lens with one sign inside it, in its product's color. The same rings, brackets and frames make the concept icons, the interface icons and the decorators.",
+      title: "An icon system built from the lens.",
+      text: "Each product symbol is the lens with one sign inside it, in the product's color. We used the same rings, brackets and frames to build the rest of the set: concept icons, interface icons and decorators.",
       figures: [
         {
           kind: "symbolRows",
@@ -165,8 +165,8 @@ export const story: Story = {
     {
       name: "Website",
       slug: "website",
-      title: "Black and white, all the way out.",
-      text: "The website carries the system online: a black hero, the quote held between the frame decorators, and each product shown with its symbol in a frame and its lockup.",
+      title: "A homepage that opens on a runway scan.",
+      text: "The website opens on the product at work: a scan marks foreign objects, birds and water on the runway before a plane takes off. Below it, a quote sits between the frame decorators, and each product appears with its framed symbol and its lockup.",
       figures: [
         {
           kind: "browser",
@@ -192,8 +192,8 @@ export const story: Story = {
     {
       name: "Stationery",
       slug: "stationery",
-      title: "Black and white, on paper.",
-      text: "The corporate identity keeps to the two colors: a white letterhead and envelope, a black folder, and a business card that is white on one side and black on the other.",
+      title: "Zero and One on paper.",
+      text: "The stationery keeps to the two colors: a white letterhead and envelope, a black folder, and a business card that is white on one side and black on the other.",
       figures: [
         {
           kind: "row",

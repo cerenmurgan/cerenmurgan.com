@@ -4,8 +4,8 @@ import { Marks } from "./Marks";
 
 export const story: Story = {
   hero: {
-    title: "Selling a worry nobody had yet.",
-    lede: "SOCRadar sold cyber threat intelligence to enterprises that first had to be convinced they had an attack surface worth worrying about. When I joined as its marketing designer, it had an unrefined logo, no website and no brand. We redesigned the logo, built the identity from scratch and turned three products into one family. I carried it onto every page of the first website and into every whitepaper and report.",
+    title: "The identity SOCRadar went to market with.",
+    lede: "SOCRadar is a cyber threat intelligence company. In 2020 it was at the proof-of-concept stage, with an early logo and no website yet. I worked on the identity as a freelancer, then joined as the company's first designer. Over two years the work grew into a named family of three products, a first website of about 170 pages and about 30 whitepapers, briefs and reports.",
     meta: [
       { label: "Role", value: ["Brand Designer", "Marketing Designer"] },
       { label: "Years", value: ["2020–2022"] },
@@ -25,8 +25,8 @@ export const story: Story = {
     {
       name: "Identity",
       slug: "identity",
-      title: "A radar in the name.",
-      text: "We redesigned the logo: the O of SOC became a radar, sending its signal out in two arcs above and two below. Red carries the signal, a deep navy carries the name, and a warm and a cool set of tints sit under them.",
+      title: "A radar inside the name.",
+      text: "We started the redesign from the name: the O of SOC became a radar, sending its signal out in two arcs above and two below. Red is the signal and a deep navy is the name, with a warm and a cool set of tints beneath them. The typefaces are Isidora Sans and SF Pro Display.",
       figures: [
         {
           kind: "boxes",
@@ -104,8 +104,8 @@ export const story: Story = {
     {
       name: "Illustration",
       slug: "illustration",
-      title: "An attack surface, drawn.",
-      text: "An attack surface is hard to picture, so the illustrations draw the everyday things it is made of: mail, cloud, servers, passwords, cards and domains, flat around the logo and as one isometric scene.",
+      title: "Drawing an attack surface.",
+      text: "An attack surface is an abstract idea, so the illustrations show the ordinary things it is made of: mail, cloud, servers, passwords, cards and domains. We drew them twice, as flat pieces around the logo and as one isometric scene. The application icons follow the same thinking: a browser window with a red sign.",
       figures: [
         {
           kind: "boxes",
@@ -157,8 +157,8 @@ export const story: Story = {
     {
       name: "Products",
       slug: "products",
-      title: "Same shield, three signals.",
-      text: "Three product domains had to look related and still be told apart at a glance. We named them ThreatFusion, RiskPrime and AttackMapper and built all three from one construction: the same rounded square, the same shield, then one icon and one accent color each, an eye in cyan, a hand in green and brackets in magenta, on a deep navy base.",
+      title: "One construction for three products.",
+      text: "Three product domains had to read as one family and still be told apart at a glance. I named them ThreatFusion, RiskPrime and AttackMapper. We built all three on one construction: the same rounded square and shield on a deep navy base, with one icon and one accent color each. ThreatFusion has an eye in cyan, RiskPrime a hand in green and AttackMapper brackets in magenta.",
       figures: [
         {
           kind: "grid",
@@ -219,8 +219,8 @@ export const story: Story = {
     {
       name: "Website",
       slug: "website",
-      title: "From zero pages.",
-      text: "SOCRadar had no website. I laid out every page and put all the content into WordPress, with an illustration set of the everyday things an attack surface is made of.",
+      title: "The first website, about 170 pages.",
+      text: "SOCRadar's first website had about 170 pages. I designed the layouts and built every page in WordPress with Elementor, illustrated with the attack-surface set.",
       figures: [
         {
           kind: "browser",
@@ -244,8 +244,8 @@ export const story: Story = {
     {
       name: "Resources",
       slug: "resources",
-      title: "Every PDF, one look.",
-      text: "Whitepapers, case studies and reports: I made every one of them, in the same navy and red as the site.",
+      title: "One document system for every PDF.",
+      text: "Whitepapers, solution briefs, case studies and reports share one layout system in the site's navy and red. I designed about 30 of them.",
       figures: [
         {
           kind: "fades",
@@ -272,8 +272,8 @@ export const story: Story = {
     {
       name: "Marketing",
       slug: "marketing",
-      title: "Out to the market.",
-      text: "Past the documents, the same navy and red went into what marketing and sales put in front of people: banners for the webinars, shared on social, and a map of every product, service and integration for the sales team.",
+      title: "A map of the whole offering for sales.",
+      text: "The same navy and red went into the material for marketing and sales: webinar banners for social, and one map of every product, service and integration for the sales team.",
       figures: [
         {
           kind: "image",
@@ -296,7 +296,7 @@ export const story: Story = {
       name: "Results",
       slug: "results",
       title: "Still in use, seven years on.",
-      text: "The company still uses the brand, after raising over $30M and reaching over 25,000 customers.",
+      text: "SOCRadar still uses the brand, after raising over $30M and reaching over 25,000 customers in 150 countries.",
       figures: [],
       stats: [
         { value: "3", label: "products named and branded" },
