@@ -37,7 +37,8 @@
     letter-spacing: -0.02em;
     color: var(--color-pink);
   }
-  /* a work: its Home card without the line. The logo keeps the width it has on the card, measured on 720px */
+  /* a work: its Home card without the line. The logo keeps the proportion it has on the card, measured on 900px
+     (720px at first; Ceren asked for 25% bigger, Dec 21) */
   .work {
     background: var(--card-bg);
   }
@@ -51,26 +52,28 @@
   .work img {
     position: relative;
     z-index: 1;
-    width: calc(var(--logo-width) * 7.2px);
-    max-height: 240px;
+    width: calc(var(--logo-width) * 9px);
+    max-height: 300px;
     object-fit: contain;
   }
   .whiten {
     filter: brightness(0) invert(1);
   }
-  /* an icon: the drawing whole, at its own proportions, in the middle of a white square. With padding it takes 60%
-     of the height; without, 90% */
+  /* an icon: the drawing whole, at its own proportions, in the middle of a square.
+     bare: no background, the drawing as tall as the square. padded: on white, the drawing 60% of the height */
   .icon {
     display: grid;
     place-items: center;
     width: var(--size);
     height: var(--size);
-    background: #fff;
   }
   .icon img {
     width: auto;
     max-width: none;
-    height: calc(var(--size) * 0.9);
+    height: var(--size);
+  }
+  .padded {
+    background: #fff;
   }
   .padded img {
     height: calc(var(--size) * 0.6);

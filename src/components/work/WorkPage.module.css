@@ -47,12 +47,21 @@
     color: rgb(255 255 255 / 0.72);
   }
 
+  /* the end of a work: the share card, and 32px under it the tools and the credit, with no line (Ceren, Dec 21) */
+  .end {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-16);
+  }
   .colophon {
     display: grid;
     gap: var(--space-2);
-    margin-top: var(--space-8);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--color-line);
+  }
+  /* from 640px the lines start where the share card's corner ends: its radius in from each side (Ceren, Dec 21) */
+  @media (min-width: 640px) {
+    .colophon {
+      padding-inline: var(--radius-xl);
+    }
   }
   .colophon > div {
     display: grid;

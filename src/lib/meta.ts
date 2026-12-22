@@ -17,7 +17,8 @@ interface PageMeta {
   data?: Record<string, unknown>;
 }
 
-export const SHARE_IMAGE = { home: "/assets/share/home.jpg", width: 1200, height: 600 };
+// the files are twice the drawn size (1200 x 600), so they are sharp on sharp screens
+export const SHARE_IMAGE = { home: "/assets/share/home.jpg", width: 2400, height: 1200 };
 
 /** Ceren, as structured data: who made the site and every work on it. */
 export const person = {

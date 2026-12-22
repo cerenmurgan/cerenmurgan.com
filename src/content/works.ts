@@ -8,7 +8,7 @@ export const works: Work[] = [
     summary: "Enterprise AI platform",
     info: "Identity and brand system",
     years: "2022–2026",
-    card: { bg: "#7B8C9D", logo: "/assets/logo-aixplain.png", logoWidth: 69 },
+    card: { bg: "#7B8C9D", logo: "/assets/logo-aixplain.png", logoWidth: 69, logoLarge: "/assets/aix/v-logo-dark.png" },
     showcase: {
       bg: "#262D33",
       slides: [
@@ -27,7 +27,7 @@ export const works: Work[] = [
     summary: "AI inspection for airports",
     info: "Identity and product family",
     years: "2021",
-    card: { bg: "#444444", logo: "/assets/logo-argosai.png", logoWidth: 55 },
+    card: { bg: "#444444", logo: "/assets/logo-argosai.png", logoWidth: 55, logoLarge: "/assets/ag/logo-h.png" },
   },
   {
     id: "socradar",
@@ -35,7 +35,7 @@ export const works: Work[] = [
     summary: "Cyber threat intelligence",
     info: "Identity and product family",
     years: "2020–2022",
-    card: { bg: "#434260", logo: "/assets/logo-socradar.png", logoWidth: 54 },
+    card: { bg: "#434260", logo: "/assets/logo-socradar.png", logoWidth: 54, logoLarge: "/assets/soc/logo.png" },
   },
   {
     id: "secfusion",
@@ -43,7 +43,7 @@ export const works: Work[] = [
     summary: "Unified vulnerability management",
     info: "Identity and print",
     years: "2020",
-    card: { bg: "#FF2101", logo: "/assets/logo-secfusion.png", logoWidth: 59 },
+    card: { bg: "#FF2101", logo: "/assets/logo-secfusion.png", logoWidth: 59, logoLarge: "/assets/sf/logo.png" },
   },
   {
     id: "blackkite",

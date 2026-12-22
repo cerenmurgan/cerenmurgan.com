@@ -213,5 +213,6 @@ export const story: Story = {
       ],
     },
   ],
+  tools: "Sketch, WordPress, Underscores (_s)",
   credit: "In collaboration with Ozan.",
 };

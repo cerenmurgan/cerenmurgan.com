@@ -139,5 +139,6 @@ export const story: Story = {
       ],
     },
   ],
+  tools: "Sketch, Procreate",
   credit: "Identity in collaboration with Ozan.",
 };

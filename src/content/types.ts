@@ -17,6 +17,8 @@ export interface Work {
     logoWidth: number;
     /** the logo file is already white; otherwise the card whitens it */
     logoIsWhite?: boolean;
+    /** a larger file of the same logo, for the share image (the card's own file is enough for the card) */
+    logoLarge?: string;
   };
   /** the slides shown on the featured (first) card */
   showcase?: { bg: string; slides: string[] };
@@ -138,7 +140,6 @@ export interface Chapter {
   figures: Figure[];
   stats?: { value: string; spoken?: string; label: string }[];
   after?: { title: string; text: string };
-  colophon?: { label: string; text: string }[];
 }
 
 export interface Story {
@@ -146,6 +147,7 @@ export interface Story {
   /** figures between the hero and the first chapter */
   opener: Figure[];
   chapters: Chapter[];
-  /** one line at the end of the page */
+  /** the two lines at the end of the page, under the share card: what the work was made with, and who shares the credit */
+  tools?: string;
   credit?: string;
 }

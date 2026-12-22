@@ -11,7 +11,7 @@ export const handle = { hasNoFooter: true };
     and saves it as a file; run it after adding a work or changing a card's color or logo (Ceren, Dec 21).
     Share images are 1200 x 600. Home: her drawing and her name, in pink. A work: its Home card, logo on its color. */
 export default function Share() {
-  const avatar = assetUrl("/assets/avatar.png");
+  const avatar = assetUrl("/assets/avatar.svg"); // her drawing as a vector, so it is sharp at every size
   return (
     <div className={styles.sheet}>
       <figure>
@@ -28,16 +28,21 @@ export default function Share() {
             className={`${styles.image} ${styles.work}`}
             style={{ "--card-bg": work.card.bg, "--logo-width": work.card.logoWidth } as React.CSSProperties}
           >
-            <img src={assetUrl(work.card.logo)} alt="" className={work.card.logoIsWhite ? undefined : styles.whiten} />
+            <img
+              src={assetUrl(work.card.logoLarge ?? work.card.logo)}
+              alt=""
+              className={work.card.logoIsWhite ? undefined : styles.whiten}
+            />
           </div>
           <figcaption className="type-caption text-weak">{work.name}</figcaption>
         </figure>
       ))}
-      {ICONS.map(([name, size, isPadded, use]) => (
+      {ICONS.map(([name, size, kind, use]) => (
         <figure key={name}>
           <div
             data-icon={name}
-            className={`${styles.icon} ${isPadded ? styles.padded : ""}`}
+            data-bare={kind === "bare" || undefined}
+            className={`${styles.icon} ${styles[kind]}`}
             style={{ "--size": size + "px" } as React.CSSProperties}
           >
             <img src={avatar} alt="" />
@@ -51,11 +56,12 @@ export default function Share() {
   );
 }
 
-/** name, size, with padding on all sides, where it is used */
+/** name, size, kind, where it is used.
+    bare: the drawing alone, no background (the browser tab; Ceren, Dec 21). padded: on white, with padding on all sides. */
 const ICONS = [
-  ["favicon-32", 32, false, "the browser tab (favicon.ico)"],
-  ["favicon-96", 96, false, "the browser tab, sharp screens"],
-  ["apple-touch-icon", 180, true, "the home screen of an iPhone or iPad"],
-  ["icon-192", 192, true, "the home screen on Android"],
-  ["icon-512", 512, true, "the home screen on Android, large"],
+  ["favicon-32", 32, "bare", "the browser tab (favicon.ico)"],
+  ["favicon-96", 96, "bare", "the browser tab, sharp screens"],
+  ["apple-touch-icon", 180, "padded", "the home screen of an iPhone or iPad"],
+  ["icon-192", 192, "padded", "the home screen on Android"],
+  ["icon-512", 512, "padded", "the home screen on Android, large"],
 ] as const;

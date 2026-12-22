@@ -49,7 +49,10 @@ export function workMeta(id: string, story: Story) {
 
 /** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, the share row, previous and next work. */
 export function WorkPage({ id, story }: { id: string; story: Story }) {
-  const last = story.chapters.length - 1;
+  const colophon = [
+    ...(story.tools ? [{ label: "Tools", text: story.tools }] : []),
+    ...(story.credit ? [{ label: "Credit", text: story.credit }] : []),
+  ];
   return (
     <article className="container">
       <header>
@@ -75,18 +78,32 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
 
       {story.opener.length > 0 && <Figures figures={story.opener} className="mt-16" opener />}
 
-      {story.chapters.map((chapter, k) => (
-        <Chapter key={chapter.slug} chapter={chapter} credit={k === last ? story.credit : undefined} />
+      {story.chapters.map((chapter) => (
+        <Chapter key={chapter.slug} chapter={chapter} />
       ))}
 
-      <Share />
+      {/* the end of the work: the share card, then what it was made with and who shares the credit */}
+      <footer className={styles.end}>
+        <Share />
+        {colophon.length > 0 && (
+          <dl className={cx(styles.colophon, "type-small")}>
+            {colophon.map((item) => (
+              <div key={item.label}>
+                <dt className="text-weak">{item.label}</dt>
+                <dd>
+                  <Prose>{item.text}</Prose>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </footer>
       <WorkPager id={id} />
     </article>
   );
 }
 
-function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string }) {
-  const colophon = [...(chapter.colophon ?? []), ...(credit ? [{ label: "Credit", text: credit }] : [])];
+function Chapter({ chapter }: { chapter: ChapterData }) {
   return (
     <section id={chapter.slug} className={`${styles.chapter} mt-section`} aria-labelledby={chapter.slug + "-title"}>
       <hgroup>
@@ -133,18 +150,6 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
             <Prose>{chapter.after.text}</Prose>
           </p>
         </div>
-      )}
-      {colophon.length > 0 && (
-        <dl className={cx(styles.colophon, "type-small")}>
-          {colophon.map((item) => (
-            <div key={item.label}>
-              <dt className="text-weak">{item.label}</dt>
-              <dd>
-                <Prose>{item.text}</Prose>
-              </dd>
-            </div>
-          ))}
-        </dl>
       )}
     </section>
   );

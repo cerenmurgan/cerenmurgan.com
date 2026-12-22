@@ -20,7 +20,7 @@ function figureWords(figure: Figure) {
   return { caption: figure.caption, shown };
 }
 
-function chapterText(chapter: Chapter, credit?: string) {
+function chapterText(chapter: Chapter) {
   const lines = [`## ${chapter.name}: ${chapter.title}`, ""];
   if (chapter.text) lines.push(chapter.text, "");
   for (const figure of chapter.figures) {
@@ -31,14 +31,11 @@ function chapterText(chapter: Chapter, credit?: string) {
   if (chapter.figures.length) lines.push("");
   if (chapter.stats) lines.push(...chapter.stats.map((stat) => `- ${stat.spoken ?? stat.value}: ${stat.label}`), "");
   if (chapter.after) lines.push(`${chapter.after.title}: ${chapter.after.text}`, "");
-  const colophon = [...(chapter.colophon ?? []), ...(credit ? [{ label: "Credit", text: credit }] : [])];
-  if (colophon.length) lines.push(...colophon.map((item) => `- ${item.label}: ${item.text}`), "");
   return lines;
 }
 
 /** One work as text: what its page says, in the same order. */
 export function workText(work: Work, story: Story) {
-  const last = story.chapters.length - 1;
   return [
     `# ${work.name}: ${story.hero.title}`,
     "",
@@ -49,7 +46,10 @@ export function workText(work: Work, story: Story) {
     ...story.hero.meta.map((item) => `- ${item.label}: ${item.value.join(" / ")}`),
     `- Page: ${site.url}/${work.id}`,
     "",
-    ...story.chapters.flatMap((chapter, k) => chapterText(chapter, k === last ? story.credit : undefined)),
+    ...story.chapters.flatMap((chapter) => chapterText(chapter)),
+    ...(story.tools ? [`- Tools: ${story.tools}`] : []),
+    ...(story.credit ? [`- Credit: ${story.credit}`] : []),
+    "",
     `All work: ${site.url}/llms.txt`,
     "",
   ].join("\n");

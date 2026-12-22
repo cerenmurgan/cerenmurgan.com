@@ -847,21 +847,13 @@ export const story: Story = {
       text: "The result that matters most has no number: teams outside design shipped decks and docs from my templates without a designer.",
       figures: [],
       stats: [
-        {
-          value: "3",
-          label: "launches as the marketing team's only designer: Studio, RFP Streamliner and Voice Translation",
-        },
-        {
-          value: "~2,000",
-          spoken: "About 2,000",
-          label: "pieces across social, web, product, documents, diagrams, campaigns, events and print",
-        },
-        { value: "4×", label: "LinkedIn followers, 3,000 to 12,000, with no ad budget" },
-      ],
-      colophon: [
-        { label: "Tools", text: "Sketch, Figma, Google Slides and Docs, Gamma, WordPress" },
-        { label: "Credit", text: "Company and product identities are shared work with Ozan." },
+        { value: "24", label: "campaigns, from concept to launch" },
+        { value: "~2,000", spoken: "About 2,000", label: "pieces across every channel" },
+        { value: "4×", label: "LinkedIn followers, with no ad budget" },
       ],
     },
   ],
+  tools:
+    "Sketch, Figma, Photoshop, Procreate, Nano Banana, Google Slides, Google Docs, Gamma, WordPress, Underscores (_s), Google Tag Manager, Google Analytics, Yoast SEO, HTML, CSS",
+  credit: "Company and product identities are shared work with Ozan.",
 };

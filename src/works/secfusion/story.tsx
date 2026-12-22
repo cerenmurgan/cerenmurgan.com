@@ -161,5 +161,6 @@ export const story: Story = {
       ],
     },
   ],
+  tools: "Sketch, HTML, CSS",
   credit: "In collaboration with Ozan.",
 };
