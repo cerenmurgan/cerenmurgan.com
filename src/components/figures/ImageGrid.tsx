@@ -22,8 +22,8 @@ function layout(columns: number, style: Props["style"]) {
 }
 
 /** Images in equal columns. One group, or several with `groups` (how many items each takes, in order).
-    On phones a group of three or more that sits several a row is one strip to swipe (see strip.ts); "pairs" and
-    "cards" are read as one piece and stay whole. */
+    On phones a group of three or more that sits several a row is one strip to swipe (see strip.ts); a smaller group
+    wraps two a row. "pairs" and "cards" are read as one piece and stay whole. */
 export function ImageGrid({ columns, style, items, groups }: Props) {
   const cols = layout(columns, style);
   const share = sizes({ base: 1 / cols.base, sm: 1 / cols.sm, md: 1 / cols.md });
@@ -37,14 +37,17 @@ export function ImageGrid({ columns, style, items, groups }: Props) {
   }
   const all = sets.map((set, g) => {
     const swipe = strip(swipes ? set.map((item) => item.span ?? 1) : []);
+    // a group too small to swipe wraps two a row on phones (Ceren, Dec 21), at the size and gap of a swipe row
+    const isWrapped = swipes && set.length < 3;
+    const base = isWrapped ? 2 : cols.base;
     return (
       <div
         key={g}
         className={cx(
           styles.grid,
-          `columns-${cols.base} sm:columns-${cols.sm} md:columns-${cols.md}`,
+          `columns-${base} sm:columns-${cols.sm} md:columns-${cols.md}`,
           style && styles[style],
-          cols.base > 1 && !swipe.row.className && styles.tight,
+          cols.base > 1 && !swipe.row.className && !isWrapped && styles.tight,
           named && styles.named,
           swipe.row.className,
         )}
