@@ -1,0 +1,10 @@
+@layer components {
+  /* the uneven padding centres the capitals optically and takes back the last letter's spacing */
+  .tag {
+    width: fit-content;
+    padding: 5.5px 4.5px 4.5px 6.75px;
+    border: 1.5px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    opacity: 0.25;
+  }
+}

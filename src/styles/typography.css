@@ -84,6 +84,9 @@
   }
 
   /* color */
+  .text-inherit {
+    color: inherit;
+  }
   .text-ink {
     color: var(--color-ink);
   }
@@ -132,5 +135,16 @@
   }
   .link:hover {
     color: var(--color-link-hover);
+  }
+
+  /* a text style from 640px up, for text that must be smaller on phones: sm:type-title */
+  @media (min-width: 640px) {
+    .sm\:type-title {
+      font-size: var(--title-size);
+      line-height: var(--title-line);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-title);
+      text-wrap: balance;
+    }
   }
 }

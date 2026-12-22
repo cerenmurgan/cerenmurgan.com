@@ -44,10 +44,4 @@
     white-space: nowrap;
     text-overflow: ellipsis;
   }
-  .tag {
-    width: fit-content;
-    padding: 5.5px 4.5px 4.5px 6.75px;
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-md);
-  }
 }

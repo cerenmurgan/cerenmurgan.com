@@ -1,0 +1,33 @@
+@layer components {
+  .pager {
+    margin-top: var(--space-32);
+  }
+  /* the name is ink and takes the link color on hover */
+  .link {
+    display: grid;
+    /* label to name: 12px on phones, and 16px from 640px, where the name is larger (the same as a chapter's tag to its headline) */
+    gap: var(--space-3);
+    width: fit-content;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .link:hover {
+    color: var(--color-link);
+  }
+  /* isAtEnd */
+  .atEnd {
+    margin-left: auto;
+    justify-items: end;
+    text-align: right;
+  }
+  /* the label's letter spacing leaves a gap after its last letter; take it back so label and name end on one line */
+  .atEnd > :first-child {
+    margin-right: calc(-1 * var(--tracking-caps));
+  }
+  @media (min-width: 640px) {
+    .link {
+      gap: var(--space-4);
+    }
+  }
+}

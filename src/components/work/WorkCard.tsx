@@ -7,13 +7,19 @@ import { cx, useInView, useReducedMotion, useTicker } from "~/lib/hooks";
 import { sizes } from "~/lib/media";
 import styles from "./WorkCard.module.css";
 
-/** One work as a card: its logo on its color, one line about it, and its details on hover.
-    Used on Home and under "Next work". `featured` is the wide first card with the slides beside the logo. */
-export function WorkCard({ work, featured }: { work: Work; featured?: boolean }) {
+interface WorkCardProps {
+  work: Work;
+  /** the wide first card on Home, with the slides beside the logo */
+  isFeatured?: boolean;
+}
+
+/** One work as a card: its logo on its color, one line about it, and its details (on hover, or always on touch screens).
+    Used on Home. */
+export function WorkCard({ work, isFeatured }: WorkCardProps) {
   const { card } = work;
   return (
     <Link
-      className={cx(styles.card, featured && styles.featured)}
+      className={cx(styles.card, isFeatured && styles.featured)}
       to={"/" + work.id}
       style={{ "--card-bg": card.bg, "--logo-width": card.logoWidth + "%" } as React.CSSProperties}
       aria-label={`${work.name}: ${work.summary}. ${work.info}, ${work.years}`}
@@ -27,7 +33,7 @@ export function WorkCard({ work, featured }: { work: Work; featured?: boolean })
           sizes={sizes({ base: 1, sm: 1 / 2, md: 1 / 3 })}
         />
       </span>
-      {featured && work.showcase && <Showcase bg={work.showcase.bg} slides={work.showcase.slides} />}
+      {isFeatured && work.showcase && <Showcase bg={work.showcase.bg} slides={work.showcase.slides} />}
       <span className={`${styles.band} type-small weight-medium`}>
         <span className={styles.summary}>{work.summary}</span>
         <span className={styles.details} aria-hidden="true">

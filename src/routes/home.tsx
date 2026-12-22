@@ -33,7 +33,7 @@ export default function Home() {
         I'm Ceren, a brand designer in San Francisco. I give companies a brand built as a system, so it gets clearer as
         they grow instead of noisier. Every team ships faster, and everything they ship feels like one company.
       </p>
-      <WorkGrid works={works} featured />
+      <WorkGrid works={works} hasFeatured />
     </section>
   );
 }

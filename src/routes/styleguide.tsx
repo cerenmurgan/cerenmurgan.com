@@ -3,6 +3,7 @@
 // is added or changed, this page should show it.
 import { Figure } from "~/components/figures/Figure";
 import { Prose } from "~/components/site/Prose";
+import { Tag } from "~/components/site/Tag";
 import { WorkGrid } from "~/components/work/WorkGrid";
 import type { Figure as FigureData } from "~/content/types";
 import { works } from "~/content/works";
@@ -246,11 +247,7 @@ export default function Styleguide() {
               <p>
                 <Name>.{name}</Name> <span className="type-caption text-weak">{spec}</span>
               </p>
-              {name === "type-label" ? (
-                <p className={`${name} ${styles.tag}`}>{sample}</p>
-              ) : (
-                <p className={`${name} text-ink`}>{sample}</p>
-              )}
+              {name === "type-label" ? <Tag>{sample}</Tag> : <p className={`${name} text-ink`}>{sample}</p>}
             </div>
           ))}
           <div className="stack gap-2">
@@ -288,7 +285,7 @@ export default function Styleguide() {
       </Part>
 
       <Part title="Work cards" note="WorkGrid and WorkCard. On Home the first card is the featured one.">
-        <WorkGrid works={works.slice(0, 3)} featured />
+        <WorkGrid works={works.slice(0, 3)} hasFeatured />
       </Part>
 
       <Part

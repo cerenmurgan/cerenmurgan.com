@@ -1,12 +1,13 @@
 import { Figures } from "~/components/figures/Figure";
 import type { WorkHandle } from "~/components/site/Nav";
 import { Prose } from "~/components/site/Prose";
+import { Tag } from "~/components/site/Tag";
 import type { Chapter as ChapterData, Story } from "~/content/types";
 import { works } from "~/content/works";
 import { pageMeta } from "~/lib/meta";
 import { cx } from "~/lib/hooks";
 import { Lit } from "./Lit";
-import { WorkGrid } from "./WorkGrid";
+import { WorkPager } from "./WorkPager";
 import styles from "./WorkPage.module.css";
 
 const find = (id: string) => works.find((w) => w.id === id)!;
@@ -30,12 +31,8 @@ export function workMeta(id: string, story: Story) {
   });
 }
 
-/** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, next work. */
+/** A case study page. Every work uses this one template: hero (title, lede, meta), opener figures, chapters, previous and next work. */
 export function WorkPage({ id, story }: { id: string; story: Story }) {
-  const at = works.findIndex((w) => w.id === id);
-  const next = [1, 2]
-    .map((step) => works[(at + step) % works.length])
-    .filter((w, i, all) => w.id !== id && all.indexOf(w) === i);
   const last = story.chapters.length - 1;
   return (
     <article className="container">
@@ -64,12 +61,7 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
         <Chapter key={chapter.slug} chapter={chapter} credit={k === last ? story.credit : undefined} />
       ))}
 
-      <nav className={styles.next} aria-labelledby="next-work">
-        <h2 id="next-work" className={`${styles.tag} type-label mb-5`}>
-          Next work
-        </h2>
-        <WorkGrid works={next} />
-      </nav>
+      <WorkPager id={id} />
     </article>
   );
 }
@@ -79,7 +71,7 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
   return (
     <section id={chapter.slug} className={`${styles.chapter} mt-section`} aria-labelledby={chapter.slug + "-title"}>
       <hgroup>
-        <p className={`${styles.tag} type-label mb-4`}>{chapter.name}</p>
+        <Tag className="mb-4">{chapter.name}</Tag>
         <Lit>
           <h2 id={chapter.slug + "-title"} className="type-title mb-4" tabIndex={-1}>
             {chapter.title}

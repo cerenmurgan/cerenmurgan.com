@@ -101,29 +101,47 @@
       inset 0 0 0 1px rgb(0 0 0 / 0.06),
       inset 0 -1px 0 rgb(255 255 255 / 0.12);
   }
-  .card:hover,
-  .card:focus-visible {
-    box-shadow: var(--shadow-work-hover);
+  /* with a pointer: the swap happens on hover */
+  @media (hover: hover) {
+    .card:hover,
+    .card:focus-visible {
+      box-shadow: var(--shadow-work-hover);
+    }
+    .card:hover::after,
+    .card:focus-visible::after {
+      opacity: 1;
+    }
+    .card:hover .summary,
+    .card:focus-visible .summary {
+      opacity: 0;
+      transform: translateY(-100%);
+      transition:
+        transform 0.22s var(--ease-in),
+        opacity 0.22s var(--ease-in);
+    }
+    .card:hover .details,
+    .card:focus-visible .details {
+      opacity: 1;
+      transform: none;
+      transition:
+        transform 0.32s var(--ease-out) 0.06s,
+        opacity 0.32s var(--ease-out) 0.06s;
+    }
   }
-  .card:hover::after,
-  .card:focus-visible::after {
-    opacity: 1;
-  }
-  .card:hover .summary,
-  .card:focus-visible .summary {
-    opacity: 0;
-    transform: translateY(-100%);
-    transition:
-      transform 0.22s var(--ease-in),
-      opacity 0.22s var(--ease-in);
-  }
-  .card:hover .details,
-  .card:focus-visible .details {
-    opacity: 1;
-    transform: none;
-    transition:
-      transform 0.32s var(--ease-out) 0.06s,
-      opacity 0.32s var(--ease-out) 0.06s;
+  /* on touch screens there is no hover, so both lines are always shown (Ceren, Dec 21): the summary, and under it
+     the details. The band is two lines of 40px */
+  @media (hover: none) {
+    .card {
+      --band: calc(2 * var(--space-10) + 1px);
+    }
+    .summary {
+      inset: 1px 0 50%;
+    }
+    .details {
+      inset: 50% 0 0;
+      opacity: 1;
+      transform: none;
+    }
   }
   .card:focus-visible {
     outline-offset: 4px;
