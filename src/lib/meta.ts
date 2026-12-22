@@ -1,6 +1,6 @@
 // The tags in a page's head: its title, description, link preview, text version and structured data.
 import { site } from "~/content/site";
-import { assetUrl } from "~/lib/media";
+import { assetUrl, mediaInfo } from "~/lib/media";
 
 interface PageMeta {
   /** the page's own title; the site name is added after it */
@@ -17,8 +17,8 @@ interface PageMeta {
   data?: Record<string, unknown>;
 }
 
-// the files are twice the drawn size (1200 x 600), so they are sharp on sharp screens
-export const SHARE_IMAGE = { home: "/assets/share/home.jpg", width: 2400, height: 1200 };
+// Home's image is Ceren's own file; the works' images are made by the tool, at twice the drawn size
+export const SHARE_IMAGE = { home: "/assets/share/home.png" };
 
 /** Ceren, as structured data: who made the site and every work on it. */
 export const person = {
@@ -33,6 +33,7 @@ export const person = {
 export function pageMeta({ title, description, path, image = SHARE_IMAGE.home, text, data }: PageMeta) {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
   const url = site.url + (path === "/" ? "" : path);
+  const size = mediaInfo(image); // the share image file's real size
   return [
     { title: fullTitle },
     { name: "description", content: description },
@@ -47,8 +48,12 @@ export function pageMeta({ title, description, path, image = SHARE_IMAGE.home, t
     { property: "og:description", content: description },
     { property: "og:url", content: url || site.url },
     { property: "og:image", content: site.url + assetUrl(image) },
-    { property: "og:image:width", content: String(SHARE_IMAGE.width) },
-    { property: "og:image:height", content: String(SHARE_IMAGE.height) },
+    ...(size
+      ? [
+          { property: "og:image:width", content: String(size.width) },
+          { property: "og:image:height", content: String(size.height) },
+        ]
+      : []),
     { property: "og:image:alt", content: fullTitle },
     { name: "twitter:card", content: "summary_large_image" },
     ...(data ? [{ "script:ld+json": { "@context": "https://schema.org", ...data } }] : []),
