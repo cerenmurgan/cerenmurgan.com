@@ -5,8 +5,8 @@ interface ButtonProps {
   /** the glyph in the square cell at the start; an svg */
   icon: React.ReactNode;
   children: React.ReactNode;
-  /** ink (the default) or LinkedIn's blue */
-  color?: "ink" | "linkedin";
+  /** ink (the default), Ceren's pink, or LinkedIn's blue */
+  color?: "ink" | "pink" | "linkedin";
   /** 40px tall with small text, instead of 48px */
   isSmall?: boolean;
   /** with an address it is a link; without one, a button */

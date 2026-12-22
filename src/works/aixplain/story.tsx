@@ -858,20 +858,9 @@ export const story: Story = {
         },
         { value: "4×", label: "LinkedIn followers, 3,000 to 12,000, with no ad budget" },
       ],
-      after: {
-        title: "Next time",
-        text: "I'd build it in Figma from day one, so every component and color lives in one shared library. I worked mostly in Sketch.",
-      },
       colophon: [
         { label: "Tools", text: "Sketch, Figma, Google Slides and Docs, Gamma, WordPress" },
-        {
-          label: "Credit",
-          text: "Campaigns and social media are my own. The rest of the brand and its materials were shared work with Ozan, who led the aiXplain brand.",
-        },
-        {
-          label: "Note",
-          text: "aiXplain has a new brand now. I left in April 2026, and this page shows the system as it ran.",
-        },
+        { label: "Credit", text: "Company and product identities are shared work with Ozan." },
       ],
     },
   ],

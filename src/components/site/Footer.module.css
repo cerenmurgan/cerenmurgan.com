@@ -23,7 +23,7 @@
   /* the button belongs to the whole message, not to the line: it sits twice as far from the line as the line
      sits from the title (Ceren, Dec 21) */
   .line {
-    margin-bottom: calc(2 * var(--title-gap));
+    margin-bottom: var(--button-gap);
   }
   /* the words are set like a page's header (Ceren, Dec 21): the display size and the lede.
      From 768px: 3 cells above and 3 below; where the line fits on one row the words are

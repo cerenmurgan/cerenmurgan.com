@@ -23,4 +23,11 @@
       rgb(24 24 27 / 0)
     );
   }
+  /* a page with no footer under it: nothing to close and nothing to cast a shadow on */
+  .last {
+    border-bottom: 0;
+  }
+  .last::after {
+    display: none;
+  }
 }

@@ -292,6 +292,19 @@ export const story: Story = {
         },
       ],
     },
+    {
+      name: "Results",
+      slug: "results",
+      title: "Still in use, seven years on.",
+      text: "I designed the identity as a freelancer, and the team invited me to join as its first designer. The company still uses the brand, after raising over $30M and reaching over 25,000 customers in 150 countries.",
+      figures: [],
+      stats: [
+        { value: "3", label: "products named and branded as one suite: ThreatFusion, RiskPrime and AttackMapper" },
+        { value: "~170", spoken: "About 170", label: "pages in the company's first website" },
+        { value: "~30", spoken: "About 30", label: "marketing resources: whitepapers, one-pagers and solution briefs" },
+        { value: "7", label: "years on, the company still uses the brand" },
+      ],
+    },
   ],
   credit: "In collaboration with Ozan.",
 };

@@ -3,7 +3,8 @@ import { Button } from "~/components/site/Button";
 import styles from "./Share.module.css";
 
 /** The share row at the end of a work, before previous and next (Ceren, Dec 21): one card, with a line on the left and
-    a small button on the right. The button opens the device's own share sheet. Where a browser has no share sheet,
+    a small pink button on the right
+    ("Share" on phones, "Share this work" from 640px). The button opens the device's own share sheet. Where a browser has no share sheet,
     the row is not shown at all (Ceren: copying a link is not sharing). */
 export function Share() {
   const [canShare, setCanShare] = useState(false);
@@ -15,8 +16,11 @@ export function Share() {
   return (
     <div className={`${styles.share} surface rounded-xl shadow-card`}>
       <p className="type-body-lg weight-medium text-ink">Like this work? Share it.</p>
-      <Button isSmall icon={<ShareGlyph />} onClick={share} event="share_work">
-        Share
+      <Button isSmall color="pink" icon={<ShareGlyph />} onClick={share} event="share_work">
+        {/* one piece of text: a button lays its pieces side by side, and a space between two pieces would be lost */}
+        <span>
+          Share<span className={styles.more}> this work</span>
+        </span>
       </Button>
     </div>
   );

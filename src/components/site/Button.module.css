@@ -19,6 +19,10 @@
     --bg: var(--color-ink);
     --bg-hover: var(--color-text);
   }
+  .pink {
+    --bg: var(--color-pink);
+    --bg-hover: var(--color-pink-hover);
+  }
   .linkedin {
     --bg: var(--color-linkedin);
     --bg-hover: var(--color-linkedin-hover);

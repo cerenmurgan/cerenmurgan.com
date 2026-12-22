@@ -111,6 +111,15 @@ export const story: Story = {
           alt: "Screen recording of the SecFusion website: the home, platform, feature and contact pages, scrolled one after another",
           caption: "A visit to the site: Home, Platform, a feature page and Contact.",
         },
+        {
+          kind: "phones",
+          screens: [
+            { src: "/assets/sf/phone-home.webp", alt: "The SecFusion homepage on a phone" },
+            { src: "/assets/sf/phone-platform.webp", alt: "The SecFusion platform page on a phone" },
+            { src: "/assets/sf/phone-feature.webp", alt: "The workflow and ticket management page on a phone" },
+          ],
+          caption: "The same pages on a phone.",
+        },
       ],
     },
     {

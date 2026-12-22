@@ -9,4 +9,13 @@
     margin-top: var(--space-16);
     padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
   }
+  /* the button's longer words, from 640px up */
+  .more {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .more {
+      display: inline;
+    }
+  }
 }

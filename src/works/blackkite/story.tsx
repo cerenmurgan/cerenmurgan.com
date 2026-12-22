@@ -167,6 +167,7 @@ export const story: Story = {
               },
             ],
           ],
+          isSeparate: true,
           caption: "The grade bars, from A to F, and the annual risk landing on its scale.",
         },
         {
@@ -188,6 +189,7 @@ export const story: Story = {
               },
             ],
           ],
+          isSeparate: true,
           caption: "Compliance rings for three frameworks, and compliance across all of them.",
         },
         {
@@ -605,5 +607,23 @@ export const story: Story = {
         },
       ],
     },
+    {
+      name: "Results",
+      slug: "results",
+      title: "One designer, the whole rollout.",
+      text: "I was the only designer the whole time, and rolled the rebrand from NormShield to Black Kite out across the website, the documents and the graphics.",
+      figures: [],
+      stats: [
+        { value: "~40", spoken: "About 40", label: "pages in the new website, most of them my design" },
+        {
+          value: "95+",
+          spoken: "95 or higher",
+          label: "in all four Lighthouse categories, twice: on the old website and again on the new one",
+        },
+        { value: "~10", spoken: "About 10", label: "technical research reports from one template" },
+        { value: "40+", spoken: "Over 40", label: "technical visuals: diagrams, infographics and charts" },
+      ],
+    },
   ],
+  credit: "Ozan wrote the code for the animations and transitions.",
 };

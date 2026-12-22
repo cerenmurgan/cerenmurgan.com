@@ -55,3 +55,21 @@ Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurga
 - Domain: `cerenmurgan.com`, to be registered and managed in the same Cloudflare account. When it is live, change one line: `url` in `src/content/site.ts` (it is used for link previews, the sitemap, and as the place Cloudinary fetches the originals from). Cloudinary then makes its sizes once more for the new address (about 3 credits).
 - Technology: React + React Router on Vite + TypeScript (since 2026-12-21). Node 22 or newer (`.node-version`).
 - Deploy by hand, if ever needed: `npm run deploy` (needs `npx wrangler login` once).
+
+## Analytics
+
+The site uses Cloudflare Web Analytics: free, no cookies, so no consent banner. It counts visits and where they come from.
+It is off until the site has a token. To turn it on:
+
+1. In the Cloudflare dashboard, open **Analytics & Logs**, then **Web Analytics**.
+2. Choose **Add a site**, type the site's address (the one in `src/content/site.ts`) and confirm.
+3. Cloudflare shows a short script. Copy the value of `token` from it (a row of letters and digits).
+4. Put it in `src/content/site.ts` as `analyticsToken`. The token is public (it sits in every page), so it is safe in the repository.
+5. Push. The numbers appear on the same dashboard page.
+
+When the domain changes, add the new address there the same way and replace the token.
+
+## Share images, icons and the text versions
+
+- Share images (1200 x 600) and icons are files in `public/assets/share/` and `public/icons/`. They are drawn on the `/share` page and saved by `node _resources/tools/make-site-images.js` (on Ceren's Mac). Run it after adding a work or changing a card.
+- `/llms.txt` and `/<work id>.md` are written by the build from the same content as the pages. Nothing to run.

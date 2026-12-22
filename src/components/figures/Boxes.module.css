@@ -30,4 +30,10 @@
     max-height: 56%;
     object-fit: contain;
   }
+  /* separate pieces, not a group: on phones each takes the full row */
+  @media (max-width: 639px) {
+    .separate > .box {
+      --box-width: 100%;
+    }
+  }
 }

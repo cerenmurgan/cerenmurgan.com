@@ -137,7 +137,8 @@
     color: var(--color-link-hover);
   }
   /* a link that opens in a new tab carries an upright arrow (Ceren, Dec 21): as tall as the text's x-height (1ex), so it
-     grows with the font size, and in the text's own color. The link and its arrow stay on one line */
+     grows with the font size, and in the text's own color. Its tail ends in the box's lower left corner, so it stands
+     on the text's baseline; it sits an eighth of the font size from the last letter. The link and its arrow stay on one line */
   .link[target="_blank"] {
     white-space: nowrap;
   }
@@ -146,9 +147,9 @@
     display: inline-block;
     width: 1ex;
     height: 1ex;
-    margin-left: 0.2em;
+    margin-left: 0.125em;
     background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.2 8.8 8.8 1.2M2.4 1.2h6.4v6.4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E")
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M.64 9.36 8.8 1.2M2.4 1.2h6.4v6.4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E")
       center / 100% 100% no-repeat;
   }
 

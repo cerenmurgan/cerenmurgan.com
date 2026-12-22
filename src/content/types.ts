@@ -86,8 +86,9 @@ export type Figure = { caption?: string } &
         isTight?: boolean;
       }
     /** rows of boxes with equal heights. `groups`: how many rows each group takes, from the top (every row is its own
-      group if not given). A group is one wrapping box; on phones a group of three or more is one strip to swipe */
-    | { kind: "boxes"; rows: Box[][]; groups?: number[] }
+      group if not given). A group is one wrapping box; on phones a group of three or more is one strip to swipe.
+      `isSeparate`: the boxes are separate pieces, not a group; on phones each runs edge to edge */
+    | { kind: "boxes"; rows: Box[][]; groups?: number[]; isSeparate?: boolean }
     /** equal columns. set: a set of small pieces (social posts). padded: white cards with whitespace.
       cards: each piece on a card in its own color, name under it. pairs: stays two a row on phones.
       `groups`: how many items each group takes, in order (one group if not given); on phones a group of three or

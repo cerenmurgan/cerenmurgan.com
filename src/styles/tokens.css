@@ -22,7 +22,9 @@
       255 255 255 / 0.85
     ); /* the nav pill and its menu: 85% white (Ceren: 80 to 90%) over a blur of what is behind */
     --glass-blur: blur(18px) saturate(170%);
-    --color-link-hover: hsl(310 100% 65%); /* a link under the pointer (Ceren, Dec 21); links themselves are ink */
+    --color-pink: hsl(310 100% 65%); /* Ceren's pink (Dec 21): a link under the pointer, the pink button */
+    --color-pink-hover: hsl(310 100% 50%); /* the same pink, darker: the pink button under the pointer */
+    --color-link-hover: var(--color-pink); /* links themselves are ink */
     --color-linkedin: #0a66c2;
     --color-linkedin-hover: #0858aa;
 
@@ -63,6 +65,7 @@
     --figure-gap: var(--space-6); /* between figures */
     --title-gap: var(--space-4); /* under a page title */
     --intro-gap: var(--space-10); /* from a page's intro to its content */
+    --button-gap: calc(2 * var(--title-gap)); /* from a message to the button under it: twice the title gap */
     --stage-pad: var(--space-6); /* the padding of a stage: a colored ground with pieces on it */
     --frame-pad: var(--space-8); /* the whitespace around a piece centred on a card */
     --set-gap: var(--gap-1x); /* between the small pieces of a set: 8px, 12px from 768px */

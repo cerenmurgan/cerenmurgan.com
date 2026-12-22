@@ -1,0 +1,13 @@
+{
+  "name": "Ceren Murgan",
+  "short_name": "Ceren Murgan",
+  "description": "Ceren Murgan is a brand designer in San Francisco.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4F4F5",
+  "theme_color": "#F4F4F5",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -4,7 +4,8 @@ import { Prose } from "~/components/site/Prose";
 import { Tag } from "~/components/site/Tag";
 import type { Chapter as ChapterData, Story } from "~/content/types";
 import { works } from "~/content/works";
-import { pageMeta } from "~/lib/meta";
+import { site } from "~/content/site";
+import { pageMeta, person } from "~/lib/meta";
 import { cx } from "~/lib/hooks";
 import { Lit } from "./Lit";
 import { Share } from "./Share";
@@ -21,14 +22,28 @@ export function workHandle(id: string, story: Story): WorkHandle {
 /** What a work's route exports as `meta`: the title, description and link preview of its page. */
 export function workMeta(id: string, story: Story) {
   const work = find(id);
-  const first = story.opener.find((f) => f.kind === "image");
   const lede = story.hero.lede,
     cut = lede.indexOf(". ", 110);
+  const description = cut > 0 && cut < 220 ? lede.slice(0, cut + 1) : lede;
+  const image = `/assets/share/${id}.jpg`;
   return pageMeta({
     title: work.name,
-    description: cut > 0 && cut < 220 ? lede.slice(0, cut + 1) : lede,
+    description,
     path: "/" + id,
-    image: first?.kind === "image" ? first.src : undefined,
+    image,
+    text: `/${id}.md`,
+    data: {
+      "@type": "CreativeWork",
+      name: work.name,
+      headline: story.hero.title,
+      description,
+      about: work.summary,
+      genre: work.info,
+      temporalCoverage: work.years.replace("–", "/"),
+      url: `${site.url}/${id}`,
+      image: site.url + image,
+      creator: person,
+    },
   });
 }
 
@@ -90,7 +105,10 @@ function Chapter({ chapter, credit }: { chapter: ChapterData; credit?: string })
       {chapter.figures.length > 0 && <Figures figures={chapter.figures} className="mt-figures" />}
 
       {chapter.stats && (
-        <dl className={`${styles.stats} rounded-xl mt-figures`}>
+        <dl
+          className={`${styles.stats} rounded-xl mt-figures`}
+          style={{ "--count": chapter.stats.length } as React.CSSProperties}
+        >
           {chapter.stats.map((stat) => (
             <div key={stat.label}>
               <dt className="type-body">{stat.label}</dt>

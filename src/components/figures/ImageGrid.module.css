@@ -6,6 +6,7 @@
   }
   /* a post that spans two slides fills its two cells exactly */
   .span {
+    grid-column: span var(--span);
     height: 100%;
     object-fit: cover;
   }
@@ -49,6 +50,10 @@
 
   /* several columns on a phone: a tighter gap and smaller corners */
   @media (max-width: 639px) {
+    /* one piece a row: a piece two slides wide is still one row */
+    .wrapped .span {
+      grid-column: auto;
+    }
     .tight {
       gap: var(--set-gap);
     }

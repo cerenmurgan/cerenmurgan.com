@@ -1,0 +1,78 @@
+/* The share images and icons are artwork drawn at fixed sizes, in their own pixels: they are photographed, not laid out. */
+@layer components {
+  .sheet {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-10);
+    padding: 0 var(--page-margin);
+    overflow-x: auto;
+  }
+  .sheet figure {
+    display: grid;
+    gap: var(--space-2);
+  }
+  /* a share image: 1200 x 600, everything in its middle */
+  .image {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: 1200px;
+    height: 600px;
+    overflow: hidden;
+  }
+  /* Home: the drawing, and her name under it in bold pink, on white */
+  .home {
+    gap: 40px;
+    background: #fff;
+  }
+  .home img {
+    width: auto;
+    height: 300px;
+  }
+  .home p {
+    font-size: 64px;
+    line-height: 64px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-pink);
+  }
+  /* a work: its Home card without the line. The logo keeps the width it has on the card, measured on 720px */
+  .work {
+    background: var(--card-bg);
+  }
+  .work::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 66.667%;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.2), rgb(0 0 0 / 0));
+  }
+  .work img {
+    position: relative;
+    z-index: 1;
+    width: calc(var(--logo-width) * 7.2px);
+    max-height: 240px;
+    object-fit: contain;
+  }
+  .whiten {
+    filter: brightness(0) invert(1);
+  }
+  /* an icon: the drawing whole, at its own proportions, in the middle of a white square. With padding it takes 60%
+     of the height; without, 90% */
+  .icon {
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    background: #fff;
+  }
+  .icon img {
+    width: auto;
+    max-width: none;
+    height: calc(var(--size) * 0.9);
+  }
+  .padded img {
+    height: calc(var(--size) * 0.6);
+  }
+}

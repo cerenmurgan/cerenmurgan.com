@@ -35,7 +35,8 @@ const COLORS = [
   ["--color-text-weak", "captions, meta · .text-weak"],
   ["--color-faint", "separators inside text"],
   ["--color-line", "hairlines"],
-  ["--color-link-hover", "a link under the pointer · .link"],
+  ["--color-pink", "her pink: a link under the pointer · .link, the pink button"],
+  ["--color-pink-hover", "the pink button under the pointer"],
   ["--color-linkedin", "the contact button"],
 ];
 const SPACE = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32, 40];
@@ -49,6 +50,9 @@ const JOBS = [
   ["--figure-gap", "24", "between figures"],
   ["--title-gap · .mb-title", "16 / 24", "under a page title"],
   ["--intro-gap · .mb-intro", "40 / 56", "from a page's intro to its content"],
+  ["--button-gap", "32 / 48", "from a message to the button under it (twice the title gap)"],
+  ["--gap-1x", "8 / 12", "the gap unit: between the small pieces of a set (--set-gap)"],
+  ["--gap-2x", "16 / 24", "twice the unit: between columns and the pieces of a row (--grid-gap)"],
   ["--stage-pad", "24 / 32 / 40 / 48", "the padding of a stage (phones / 640 / 768 / 1024)"],
   ["--frame-pad", "32 / 48 / 72", "the whitespace around a piece centred on a card (phones / 640 / 1024)"],
   ["--set-gap", "8 / 12", "between the small pieces of a set"],
@@ -292,12 +296,15 @@ export default function Styleguide() {
 
       <Part
         title="Buttons"
-        note="Button: a glyph in its own cell, then the words. Ink or LinkedIn's blue; 48px, or 40px with isSmall. The share row (Share) sits at the end of every work, where the browser can share."
+        note="Button: a glyph in its own cell, then the words. Ink, pink or LinkedIn's blue; 48px, or 40px with isSmall. The share row (Share) sits at the end of every work, where the browser can share."
       >
         <div className="row gap-4">
           <Button icon={<ShareGlyph />}>Button</Button>
           <Button icon={<ShareGlyph />} isSmall>
             Small button
+          </Button>
+          <Button icon={<ShareGlyph />} color="pink">
+            Pink button
           </Button>
         </div>
         <Share />

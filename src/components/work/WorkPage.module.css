@@ -26,7 +26,7 @@
     opacity: 1;
   }
 
-  /* results (Ceren, Dec 15): the numbers in a black box; the chapter text stays in the page like every other chapter */
+  /* results (Ceren, Dec 15): the numbers in a black box, two to four of them side by side from 768px; the chapter text stays in the page like every other chapter */
   .stats {
     display: grid;
     padding: 0 var(--space-6);
@@ -83,7 +83,7 @@
       grid-column: 1 / -1;
     }
     .stats {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
       padding: var(--space-10) 0;
     }
     .stats > div {
