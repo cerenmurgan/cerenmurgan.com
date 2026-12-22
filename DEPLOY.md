@@ -10,7 +10,7 @@ Nobody deploys by hand. Hosting is on Cloudflare's free plan and the site never 
 
 Only what the build puts in `dist/client/` is published: the pages (`index.html`, `aixplain/index.html`, ...), their code and styles (`app/`), the images and videos (`assets/`, copied from `public/assets/`), `404.html`, `sitemap.xml` and `robots.txt`. `_resources/` is never in git and never published.
 
-Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurgan.com` is registered).
+Live address: https://cerenmurgan.com (`www.cerenmurgan.com` shows the same pages). The first address, https://cerenmurgan.cerenmurgan-com.workers.dev, keeps working.
 
 ## Addresses
 
@@ -52,22 +52,16 @@ Live address: https://cerenmurgan.cerenmurgan-com.workers.dev (until `cerenmurga
 
 - Cloudflare Worker name: `cerenmurgan` (must match `name` in `wrangler.jsonc`).
 - Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Production branch: `main`.
-- Domain: `cerenmurgan.com`, to be registered and managed in the same Cloudflare account. When it is live, change one line: `url` in `src/content/site.ts` (it is used for link previews, the sitemap, and as the place Cloudinary fetches the originals from). Cloudinary then makes its sizes once more for the new address (about 3 credits).
+- Domain: `cerenmurgan.com`, registered at Namecheap (2026-12-22), with its nameservers set to Cloudflare, where its DNS is managed (free plan). The Worker is connected to it and to `www` by `routes` in `wrangler.jsonc`; the deploy makes the DNS records. The address is `url` in `src/content/site.ts` (used for link previews, the sitemap, and as the place Cloudinary fetches the originals from). After the first deploy on the new address Cloudinary makes its sizes once more (about 3 credits).
 - Technology: React + React Router on Vite + TypeScript (since 2026-12-21). Node 22 or newer (`.node-version`).
 - Deploy by hand, if ever needed: `npm run deploy` (needs `npx wrangler login` once).
 
 ## Analytics
 
 The site uses Cloudflare Web Analytics: free, no cookies, so no consent banner. It counts visits and where they come from.
-It is off until the site has a token. To turn it on:
+Ceren turned it on for `cerenmurgan.com` in the dashboard (**Analytics & Logs**, **Web Analytics**) with automatic setup (2026-12-22): Cloudflare adds its small script to the pages by itself, so the project holds no token and `analyticsToken` in `src/content/site.ts` stays empty. The numbers are on that dashboard page.
 
-1. In the Cloudflare dashboard, open **Analytics & Logs**, then **Web Analytics**.
-2. Choose **Add a site**, type the site's address (the one in `src/content/site.ts`) and confirm.
-3. Cloudflare shows a short script. Copy the value of `token` from it (a row of letters and digits).
-4. Put it in `src/content/site.ts` as `analyticsToken`. The token is public (it sits in every page), so it is safe in the repository.
-5. Push. The numbers appear on the same dashboard page.
-
-When the domain changes, add the new address there the same way and replace the token.
+If the live pages turn out not to carry the script (look for `beacon.min.js` in a page's source): in **Manage site** switch to **Enable with JS Snippet installation**, copy the value of `token` from the script Cloudflare shows, put it in `analyticsToken` and push. Never both ways at once: visits would count twice.
 
 ## Share images, icons and the text versions
 

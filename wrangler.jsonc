@@ -3,6 +3,12 @@
   // The name must match the Worker's name in the Cloudflare dashboard.
   "name": "cerenmurgan",
   "compatibility_date": "2026-12-21",
+  // The site's own addresses. Cloudflare makes their DNS records by itself on deploy.
+  // www shows the same pages; every page names cerenmurgan.com as its one true address (the canonical link).
+  "routes": [
+    { "pattern": "cerenmurgan.com", "custom_domain": true },
+    { "pattern": "www.cerenmurgan.com", "custom_domain": true },
+  ],
   "assets": {
     // Only this folder is published. `npm run build` fills it with the pages, their code and styles, and assets/.
     "directory": "./dist/client",
