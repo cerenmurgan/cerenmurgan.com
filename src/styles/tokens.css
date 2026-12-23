@@ -101,13 +101,22 @@
     --tracking-none: 0em;
     --tracking-caps: 0.12em;
 
-    /* the text styles that change with the screen (see typography.css) */
-    --display-size: var(--text-40);
-    --display-line: 44px;
-    --lede-size: var(--text-20);
-    --lede-line: 28px;
-    --title-size: var(--text-28);
-    --title-line: 32px;
+    /* the text styles that change with the screen (see typography.css). Each one goes down the size scale one step
+       per breakpoint as the screen gets smaller (Ceren, Dec 22): the page title at all three breakpoints, the lede and
+       the chapter headline at two, the reading text at one.
+                            phones   640px   768px   1024px
+         display (h1)       32/36    40/44   48/52   56/60
+         lede               18/24    20/28   24/32   24/32
+         title (h2)         24/28    28/32   32/36   32/36
+         body-lg            16/24    18/28   18/28   18/28 */
+    --display-size: var(--text-32);
+    --display-line: 36px;
+    --lede-size: var(--text-18);
+    --lede-line: 24px;
+    --title-size: var(--text-24);
+    --title-line: 28px;
+    --body-lg-size: var(--text-16);
+    --body-lg-line: 24px;
     --stat-size: var(--text-40);
 
     /* ---------- shape ---------- */
@@ -175,10 +184,18 @@
       --page-margin: var(--space-6);
       --stage-pad: var(--space-8);
       --frame-pad: var(--space-12);
+      --display-size: var(--text-40);
+      --display-line: 44px;
+      --lede-size: var(--text-20);
+      --lede-line: 28px;
+      --title-size: var(--text-28);
+      --title-line: 32px;
+      --body-lg-size: var(--text-18);
+      --body-lg-line: 28px;
     }
   }
 
-  /* md: tablets and up get the full-size type and spacing */
+  /* md: tablets and up get the full-size spacing; the type is one step from full size */
   @media (min-width: 768px) {
     :root {
       --page-margin: var(--space-8);
@@ -191,10 +208,10 @@
       --stage-pad: var(--space-10);
       --gap-1x: var(--space-3);
       --gap-2x: var(--space-6);
-      --display-size: var(--text-56);
-      --display-line: 60px;
+      --display-size: var(--text-48);
+      --display-line: 52px;
       --lede-size: var(--text-24);
-      --lede-line: 36px;
+      --lede-line: 32px;
       --title-size: var(--text-32);
       --title-line: 36px;
       --stat-size: var(--text-48);
@@ -206,6 +223,8 @@
     :root {
       --stage-pad: var(--space-12);
       --frame-pad: var(--space-18);
+      --display-size: var(--text-56);
+      --display-line: 60px;
     }
   }
 }

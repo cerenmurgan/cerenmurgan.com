@@ -42,7 +42,7 @@ export default function Home() {
     <section className="container" aria-labelledby="home-title">
       <Lit isLitAtStart>
         <h1 id="home-title" className="type-display mb-title">
-          I design brand systems for technology companies.
+          I design brand systems for tech companies.
         </h1>
       </Lit>
       <p className="type-lede mb-intro">

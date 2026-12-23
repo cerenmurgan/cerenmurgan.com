@@ -58,10 +58,13 @@ Live address: https://cerenmurgan.com (`www.cerenmurgan.com` shows the same page
 
 ## Analytics
 
-The site uses Cloudflare Web Analytics: free, no cookies, so no consent banner. It counts visits and where they come from.
-Ceren turned it on for `cerenmurgan.com` in the dashboard (**Analytics & Logs**, **Web Analytics**) with automatic setup (2026-12-22): Cloudflare adds its small script to the pages by itself, so the project holds no token and `analyticsToken` in `src/content/site.ts` stays empty. The numbers are on that dashboard page.
+The site uses Cloudflare Web Analytics: free, no cookies, so no consent banner. It counts visits and where they come from. The numbers are in the Cloudflare dashboard: **Analytics & Logs**, then **Web Analytics**.
 
-If the live pages turn out not to carry the script (look for `beacon.min.js` in a page's source): in **Manage site** switch to **Enable with JS Snippet installation**, copy the value of `token` from the script Cloudflare shows, put it in `analyticsToken` and push. Never both ways at once: visits would count twice.
+How it is set up (2026-12-22): in **Manage site** for `cerenmurgan.com` the choice is **Enable with JS Snippet installation**, and the token Cloudflare shows there is `analyticsToken` in `src/content/site.ts`. The token is public (it sits in every page), so it is safe in the repository. The script is in every built page; the live preview (`npm run dev`) leaves it out.
+
+Cloudflare's automatic setup does not work here: the site is served by a Worker, and Cloudflare adds its script only in front of another server. Tried on the first day: the live pages carried no script.
+
+To move to another address: add it under **Web Analytics** the same way and replace the token.
 
 ## Share images, icons and the text versions
 

@@ -9,7 +9,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/cerenmurgan",
   /** Cloudflare Web Analytics: the site's token (it is public: it sits in every page). Empty: no analytics.
       Where to get it: DEPLOY.md, "Analytics". */
-  analyticsToken: "",
+  analyticsToken: "ae4f674cec8a417f9f78e86abc369259",
   description:
     "Ceren Murgan is a brand designer in San Francisco. She designs identities and the systems around them for technology companies.",
 } as const;

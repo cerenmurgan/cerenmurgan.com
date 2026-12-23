@@ -24,7 +24,7 @@ export function Footer() {
   }, []);
   return (
     <footer ref={footer} className={styles.footer}>
-      <div ref={content} className="container">
+      <div ref={content} className={`${styles.content} container`}>
         <h2 className="type-display mb-title">Hiring a brand designer?</h2>
         <p className={`${styles.line} type-lede`}>
           If your brand has to grow faster than your design team, I'd love to talk.

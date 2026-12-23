@@ -130,31 +130,13 @@
         opacity 0.32s var(--ease-out) 0.06s;
     }
   }
-  /* on touch screens there is no hover, so both rows are always shown (Ceren, Dec 21). The band is a column in
-     reverse: the details (kind of work, years) on top, then the summary at the bottom, which keeps the hairline above it */
+  /* on touch screens there is no hover (Ceren, Dec 22): the line stays one row and shows the details (kind of work,
+     years); the summary is hidden */
   @media (hover: none) {
-    .card {
-      --row: var(--space-10);
-      --band: calc(var(--space-12) + 1px + var(--row));
-    }
-    .band {
-      display: flex;
-      flex-direction: column-reverse;
-      border-top: 0;
-      box-shadow: none;
-    }
-    .summary,
-    .details {
-      position: static;
-      flex: none;
-    }
     .summary {
-      height: calc(var(--space-12) + 1px);
-      border-top: var(--hairline);
-      box-shadow: var(--hairline-light);
+      display: none;
     }
     .details {
-      height: var(--row);
       opacity: 1;
       transform: none;
     }

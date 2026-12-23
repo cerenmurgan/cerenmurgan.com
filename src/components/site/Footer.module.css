@@ -20,6 +20,12 @@
     background-size: var(--cell) var(--cell);
     background-position: calc(50% + var(--cell) / 2) top;
   }
+  /* the heading, the line and the button sit in the middle, on every screen (Ceren, Dec 22) */
+  .content {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
   /* the button belongs to the whole message, not to the line: it sits twice as far from the line as the line
      sits from the title (Ceren, Dec 21) */
   .line {
@@ -27,7 +33,7 @@
   }
   /* the words are set like a page's header (Ceren, Dec 21): the display size and the lede.
      From 768px: 3 cells above and 3 below; where the line fits on one row the words are
-     (60 + 24 + 36 + 48 + 48 = 216px, rounded up to 7 cells). The script rounds any other height up to whole cells */
+     (60 + 24 + 32 + 48 + 48 = 212px at 1024px, rounded up to 7 cells). The script rounds any other height up to whole cells */
   @media (min-width: 768px) {
     .footer {
       padding-top: calc(3 * var(--cell));

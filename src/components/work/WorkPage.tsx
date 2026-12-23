@@ -15,6 +15,10 @@ import styles from "./WorkPage.module.css";
 const find = (id: string) => works.find((w) => w.id === id)!;
 
 /** What a work's route exports as `handle`: the nav reads the work's name and its sections from it. */
+/** A title never breaks inside a hyphenated word ("no-hassle"): its hyphens are printed as non-breaking hyphens.
+    Only on the page: the content and the text versions keep the plain hyphen. */
+const unbroken = (title: string) => title.replaceAll("-", "\u2011");
+
 export function workHandle(id: string, story: Story): WorkHandle {
   return { work: id, sections: story.chapters.map(({ name, slug }) => ({ name, slug })) };
 }
@@ -57,7 +61,7 @@ export function WorkPage({ id, story }: { id: string; story: Story }) {
     <article className="container">
       <header>
         <Lit isLitAtStart>
-          <h1 className="type-display mb-title">{story.hero.title}</h1>
+          <h1 className="type-display mb-title">{unbroken(story.hero.title)}</h1>
         </Lit>
         <p className="type-lede">
           <Prose>{story.hero.lede}</Prose>
@@ -110,7 +114,7 @@ function Chapter({ chapter }: { chapter: ChapterData }) {
         <Tag className="mb-4">{chapter.name}</Tag>
         <Lit>
           <h2 id={chapter.slug + "-title"} className="type-title mb-4" tabIndex={-1}>
-            {chapter.title}
+            {unbroken(chapter.title)}
           </h2>
         </Lit>
       </hgroup>

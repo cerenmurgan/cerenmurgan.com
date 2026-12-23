@@ -1,5 +1,6 @@
 /* Type: the text styles. Add the class to any element; the element's own meaning (h1, h2, p) stays separate from its look.
-   Sizes and line heights come from tokens.css. Display, lede and title are smaller below 768px. */
+   Sizes and line heights come from tokens.css. Display, lede, title and body-lg step down on smaller screens:
+   the table is in tokens.css. */
 @layer utilities {
   /* page titles */
   .type-display {
@@ -36,8 +37,8 @@
   }
   /* long reading text */
   .type-body-lg {
-    font-size: var(--text-18);
-    line-height: 28px;
+    font-size: var(--body-lg-size);
+    line-height: var(--body-lg-line);
     letter-spacing: var(--tracking-text);
     text-wrap: pretty;
   }

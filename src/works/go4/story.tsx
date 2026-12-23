@@ -8,7 +8,7 @@ export const story: Story = {
     lede: "GO4, short for GO4Pilates, is a Pilates and workout studio. The identity sets one electric lime against a near-black ground and puts a hand drawing of the studio's owner, Gulcin Ozbay, inside the logo. I also designed its social media posts. The identity is still in use today.",
     meta: [
       { label: "Role", value: ["Brand Designer"] },
-      { label: "Years", value: ["2020–2022"] },
+      { label: "Year", value: ["2020"] },
       { label: "Scope", value: ["Identity, illustration, social media"] },
     ],
   },

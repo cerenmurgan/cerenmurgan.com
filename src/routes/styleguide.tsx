@@ -59,15 +59,27 @@ const JOBS = [
   ["--color-row-tall", "160", "a tall color row (the first row of a color block)"],
 ];
 const TYPE = [
-  ["type-display", "40/44, from 768px 56/60 · semibold", "I design brands that scale."],
-  ["type-title", "28/32, from 768px 32/36 · semibold", "Eight colors for everyone who builds with AI."],
+  [
+    "type-display",
+    "32/36, from 640px 40/44, from 768px 48/52, from 1024px 56/60 · semibold",
+    "I design brands that scale.",
+  ],
+  [
+    "type-title",
+    "24/28, from 640px 28/32, from 768px 32/36 · semibold",
+    "Eight colors for everyone who builds with AI.",
+  ],
   ["type-heading", "20/24 · semibold", "aiXplain Studio"],
   [
     "type-lede",
-    "20/28, from 768px 24/36",
+    "18/24, from 640px 20/28, from 768px 24/32",
     "I give companies a brand built as a system, so it gets clearer as they grow.",
   ],
-  ["type-body-lg", "18/28", "The identity I joined with went public in May 2023 with one mission: AI for everyone."],
+  [
+    "type-body-lg",
+    "16/24, from 640px 18/28",
+    "The identity I joined with went public in May 2023 with one mission: AI for everyone.",
+  ],
   ["type-body", "16/24", "If your brand has to grow faster than your design team, I'd love to talk."],
   ["type-small", "14/20", "The logo and the brandmark in four versions. Dark leads."],
   ["type-caption", "12/16", "Role · Years · Scope · #1C2126"],
