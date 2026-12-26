@@ -175,7 +175,9 @@
     --z-nav: 20;
     --z-menu: 30;
 
-    color-scheme: light;
+    /* The site has one look, the light one. "only" also stops a browser from darkening
+       the pages by itself (Chrome's auto dark theme on phones) (Ceren, 2026-12-25) */
+    color-scheme: only light;
   }
 
   /* sm: large phones, small tablets */

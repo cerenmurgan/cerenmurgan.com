@@ -35,6 +35,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {/* No dark mode: the browser must not darken the pages by itself (Ceren, 2026-12-25) */}
+        <meta name="color-scheme" content="only light" />
         <meta name="theme-color" content="#F4F4F5" />
         <Meta />
         <Links />
